@@ -1,0 +1,1012 @@
+{
+ "G1": {
+  "H0~S1_aux": {
+   "xor_weight_total": 151,
+   "xor_weight_per_word": [
+    18,
+    21,
+    17,
+    19,
+    21,
+    18,
+    19,
+    18
+   ],
+   "equal_words": [],
+   "xor_constant_across_words": false,
+   "hamming_distance_in_words": 8,
+   "min_weight_over_bit_rotations": {
+    "weight": 105,
+    "k": 72,
+    "expected_random": 128
+   },
+   "min_weight_over_cyclic_word_shift_and_rotation": {
+    "weight": 107,
+    "params": [
+     5,
+     5
+    ],
+    "expected_random": 128
+   }
+  },
+  "H0~S1_nonce": {
+   "xor_weight_total": 131,
+   "xor_weight_per_word": [
+    15,
+    15,
+    15,
+    15,
+    19,
+    18,
+    19,
+    15
+   ],
+   "equal_words": [],
+   "xor_constant_across_words": false,
+   "hamming_distance_in_words": 8,
+   "min_weight_over_bit_rotations": {
+    "weight": 109,
+    "k": 60,
+    "expected_random": 128
+   },
+   "min_weight_over_cyclic_word_shift_and_rotation": {
+    "weight": 107,
+    "params": [
+     0,
+     10
+    ],
+    "expected_random": 128
+   }
+  },
+  "H0~S1_challenge": {
+   "xor_weight_total": 136,
+   "xor_weight_per_word": [
+    20,
+    17,
+    11,
+    16,
+    17,
+    20,
+    19,
+    16
+   ],
+   "equal_words": [],
+   "xor_constant_across_words": false,
+   "hamming_distance_in_words": 8,
+   "min_weight_over_bit_rotations": {
+    "weight": 110,
+    "k": 7,
+    "expected_random": 128
+   },
+   "min_weight_over_cyclic_word_shift_and_rotation": {
+    "weight": 104,
+    "params": [
+     5,
+     29
+    ],
+    "expected_random": 128
+   }
+  },
+  "S1_aux~S1_nonce": {
+   "xor_weight_total": 128,
+   "xor_weight_per_word": [
+    15,
+    14,
+    14,
+    16,
+    16,
+    18,
+    18,
+    17
+   ],
+   "equal_words": [],
+   "xor_constant_across_words": false,
+   "hamming_distance_in_words": 8,
+   "min_weight_over_bit_rotations": {
+    "weight": 102,
+    "k": 53,
+    "expected_random": 128
+   },
+   "min_weight_over_cyclic_word_shift_and_rotation": {
+    "weight": 108,
+    "params": [
+     2,
+     21
+    ],
+    "expected_random": 128
+   }
+  },
+  "S1_aux~S1_challenge": {
+   "xor_weight_total": 123,
+   "xor_weight_per_word": [
+    10,
+    16,
+    18,
+    15,
+    16,
+    14,
+    18,
+    16
+   ],
+   "equal_words": [],
+   "xor_constant_across_words": false,
+   "hamming_distance_in_words": 8,
+   "min_weight_over_bit_rotations": {
+    "weight": 109,
+    "k": 28,
+    "expected_random": 128
+   },
+   "min_weight_over_cyclic_word_shift_and_rotation": {
+    "weight": 107,
+    "params": [
+     6,
+     15
+    ],
+    "expected_random": 128
+   }
+  },
+  "S1_nonce~S1_challenge": {
+   "xor_weight_total": 119,
+   "xor_weight_per_word": [
+    15,
+    20,
+    18,
+    9,
+    16,
+    10,
+    14,
+    17
+   ],
+   "equal_words": [],
+   "xor_constant_across_words": false,
+   "hamming_distance_in_words": 8,
+   "min_weight_over_bit_rotations": {
+    "weight": 109,
+    "k": 49,
+    "expected_random": 128
+   },
+   "min_weight_over_cyclic_word_shift_and_rotation": {
+    "weight": 107,
+    "params": [
+     2,
+     8
+    ],
+    "expected_random": 128
+   }
+  },
+  "feedforward_aux": {
+   "weight": 151,
+   "expected_random": 128,
+   "zero_words": []
+  },
+  "feedforward_nonce": {
+   "weight": 131,
+   "expected_random": 128,
+   "zero_words": []
+  },
+  "feedforward_challenge": {
+   "weight": 136,
+   "expected_random": 128,
+   "zero_words": []
+  }
+ },
+ "G2": {
+  "anomalies": {
+   "repeated_words": {
+    "H0": [],
+    "S1_aux": [],
+    "S1_nonce": [],
+    "S1_challenge": []
+   },
+   "word_popcounts": {
+    "H0": [
+     16,
+     19,
+     19,
+     19,
+     16,
+     13,
+     18,
+     16
+    ],
+    "S1_aux": [
+     14,
+     18,
+     18,
+     16,
+     19,
+     17,
+     15,
+     12
+    ],
+    "S1_nonce": [
+     15,
+     26,
+     18,
+     16,
+     9,
+     15,
+     13,
+     15
+    ],
+    "S1_challenge": [
+     16,
+     12,
+     12,
+     17,
+     15,
+     13,
+     13,
+     18
+    ]
+   }
+  },
+  "details": {
+   "repeated_words": {
+    "H0": [],
+    "S1_aux": [],
+    "S1_nonce": [],
+    "S1_challenge": []
+   },
+   "word_popcounts": {
+    "H0": [
+     16,
+     19,
+     19,
+     19,
+     16,
+     13,
+     18,
+     16
+    ],
+    "S1_aux": [
+     14,
+     18,
+     18,
+     16,
+     19,
+     17,
+     15,
+     12
+    ],
+    "S1_nonce": [
+     15,
+     26,
+     18,
+     16,
+     9,
+     15,
+     13,
+     15
+    ],
+    "S1_challenge": [
+     16,
+     12,
+     12,
+     17,
+     15,
+     13,
+     13,
+     18
+    ]
+   }
+  }
+ },
+ "G3": {
+  "1": {
+   "depends": [
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "inert_key_words_by_schedule": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "2": {
+   "depends": [
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "inert_key_words_by_schedule": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "3": {
+   "depends": [
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "inert_key_words_by_schedule": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "4": {
+   "depends": [
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "inert_key_words_by_schedule": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "5": {
+   "depends": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "inert_key_words_by_schedule": [
+    5,
+    6,
+    7
+   ]
+  },
+  "6": {
+   "depends": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "inert_key_words_by_schedule": [
+    6,
+    7
+   ]
+  },
+  "7": {
+   "depends": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "inert_key_words_by_schedule": [
+    7
+   ]
+  },
+  "8": {
+   "depends": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   ],
+   "inert_key_words_by_schedule": []
+  }
+ }
+}

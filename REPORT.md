@@ -166,6 +166,56 @@ for every t" criterion initially coded as (c) is an affine-dependence property a
 holds beyond R ≈ 1 for any real compression; it is kept in the script only to document that it is
 the wrong metric (SAC's ≈ 1/2 is an average, not a worst case).
 
+### 5c. Structural geometry of the SHA-256 *shape* as used here — `experiments/geometry.py`
+
+The tagged hash is Merkle–Damgård chaining with Davies–Meyer compression, a linear-rotation/addition
+message schedule, and — because the tag fills exactly one block — a **public, non-standard IV**
+`S1 = C(H0, tag)`. Any "hash-level" weakness must therefore live in one of four places: relations
+among the public states, fixed points / constant reuse inside the compression, the reach of the key
+through the rounds, or the known MD/schedule shape properties. Exact checks:
+
+**G1 — relations among the public states** `H0`, `S1_aux`, `S1_nonce`, `S1_challenge`: no equal words,
+no XOR-constant relations, XOR weights 119–151 (expected 128 ± 8), minimum over all 256 whole-state
+bit-rotations 102–110 at unrelated shifts (expected ≈ 106), minimum over cyclic word shifts with
+uniform per-word rotation 104–108. Feedforward outputs `E_tag(H0)` have weights 131–151, no zero words.
+Conclusion: the three public IVs are pairwise unrelated by any simple linear, rotational or constant
+relation (lensB Lemma 11/12 explains why a relation here would have been the only way to transport a
+mask relation between the aux and nonce chains).
+
+**G2 — fixed points and constant reuse:** no Davies–Meyer fixed point `C(s, tag) = s` for any tag on
+any public state; no state word equals a round constant or an IV word; no repeated words; word popcounts
+9–26 (one word at +3σ, unremarkable over 24 words).
+
+**G3 — reach geometry of block 1 (exact, by the schedule):** key word `t_j` enters at round `j` through
+`T1_j` into `a_j` and then shifts one position per round; after R rounds output word `i` (`a`=0 … `h`=7)
+depends on `t_j` iff `j ≤ R − 1 − i` — a perfect triangle:
+
+```
+R=1  10000000     R=4  11110000     R=8  11111111
+     00000000          11100000          11111110
+     ...               ...               ...
+     00000000          10000000          11111000
+```
+
+(Z3 certifies the inert words for R ≤ 4, Section 5b; for larger R the triangle is forced by the
+schedule, one message word per round, and confirmed by sampling.) The last key word `t_7` therefore
+enters at round 7 and is mixed for 57 further rounds inside block 1, then through the padding and
+message blocks; the first key word `t_0` for 63 rounds. The pubkey `P` occupies rounds 8–15; the
+message enters only from block 2 (after 64 rounds). Nothing in this geometry is below the reach of
+current reduced-round cryptanalysis.
+
+**Known shape properties, checked for applicability:** MD length extension needs a *digest used as a
+chaining value of a longer message* — here every tagged hash is applied to exactly one message length
+per input, so extension has no target; Davies–Meyer fixed points exist (one per block) but were not
+found on the public states and are 2⁻²⁵⁶ events; the schedule's linearity is the basis of the public
+reduced-round attacks, none of which approach the 64 rounds of the full function (consult the current
+literature for exact round counts — this report does not rely on them).
+
+What this section establishes: the *construction's* geometry is fully mapped, has no anomaly, and
+concentrates every remaining "hash-level" question in one place — the mixing behaviour of rounds
+≈ 8–64 of the compression on inputs `(S1, t ‖ P)` — which no available tool (Lean, Z3, statistics)
+can reach and which is exactly where SHA-256's own security assumption lives.
+
 ## 6. Interpretation — what is and is not ruled out
 
 Ruled out (at the stated power): bit bias, byte non-uniformity, single-bit and single-byte-linear

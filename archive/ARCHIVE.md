@@ -35,6 +35,7 @@ lensD `01a27c04-2ad5-7702-b1f5-f44fa0df4709`. All four finished normally; none w
 | `../experiments/recheck_t3b.py`, `null_t3b.py` | seed replication and synthetic-null calibration of the T3b statistic |
 | `../experiments/z3_structure.py` | Z3 bit-vector model of the tagged hash; per-output-bit affinity/dependency with UNSAT proofs |
 | `../experiments/z3_minweight.py` | Z3 minimum differential weight per input bit and round (UNSAT lower bounds, SAT witnesses) |
+| `../experiments/geometry.py` | exact geometry of the shape: relations among public tag states, fixed points/constant reuse, reach triangle of the key words (results/geometry.json) |
 | `../experiments/results/` | `main.log`, `main.json`, `t3b_seeds.json`, `z3_structure.json`, `z3_minweight.json` |
 | `bip-0340.mediawiki` | the BIP text used as the specification (bips repo, master) |
 | `session-repos/lensC-detection/` also carries the official test vectors CSV copy used by `experiments/test_vectors.py` |
