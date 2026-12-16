@@ -371,7 +371,11 @@ Difference model (proved optima): the free message difference lowers the cross-k
 usable; and from R = 9 the family of possible input differences to block 2 already has support 2⁶⁴ (exact),
 so no public-data "relation family" survives. The tweak's key-recovery floor stays at R = 7; D4's ladder is
 exhausted with the reduction "cross-key nonce collision with message freedom ⇐ a weight-≤ 92 difference path
-for the 8-round compression with prescribed sparse input difference". Read next to D5 rung 2 below, which
+for the 8-round compression with prescribed sparse input difference".
+*Taproot row (measured, `experiments/d4/REPORT.md` §10):* the two signing scalars of one internal key under a real
+BIP-341 tweak (wrap and both normalisations included, real `ΔP`, same aux) give an input XOR difference of mean weight
+128.7 and a paired-statistics floor of **R = 2** (null from R = 3 to 64 at N = 2¹⁷), closing by measurement what §9
+inferred from the weight law. Read next to D5 rung 2 below, which
 is the *same*-message counterpart of this search (input difference only, no `Δm`): 207 bits at R = 8 there
 versus 92–101 here, so D3's message freedom is worth ≈ 105–115 bits at R = 8 by the difference of two
 independent models — and both leave the tweak's floor at R = 7.
@@ -651,3 +655,252 @@ Full-round result (64 rounds, N = 2²² per pair, 41 real runs):
 Reading. At 64 rounds none of the 41 structured pairs shows a prescribed output offset, a collision, or a bit/byte bias above the random-function extreme-value level; the two-block (padding) variants are the same. The detection floor at this N is |bias| ≥ 2⁻¹⁰ (4σ) per bit; the planted two-active-round structure (2⁻⁸ signed, ≈ 2⁻¹¹ XOR) is seen at z ≈ 23 by the identical statistic, so "nothing" here is a measured negative, not an untested one. Any prescribed-offset probability is < 3.7/2²² ≈ 2⁻¹⁹·⁸ per pair (95 %, 0 in 2²²) — by the §15.4 reduction, no two-query distinguisher of advantage ≥ 2⁻¹⁹ exists in this family.
 
 Scope, stated plainly. The probe covers fixed related-block pairs and the statistics above; it does not model adaptive multi-query adversaries, and it says nothing about pair geometries not listed. The assumption remains an assumption: what is now bounded is the structural attack surface we could enumerate — exact structure exists only for ≤ 2 active rounds (deterministic, then 256 equiprobable signed offsets), is absent (p < 2⁻¹⁸·⁴) from the third active round on for the sampled low-bit pair, and at the deployed round counts (≥ 48 active rounds for any block word) the full function is indistinguishable from the null at 2²² states for every structured pair tested. The NMAC PRF assumption on SHA-256 is not refuted; it is consistent with every exact and sampled statement in this report.
+
+---
+
+# Phase 4 — `direction2.md`
+
+Operating rules added (direction2 §0b): a standard assumption is an address, not an exit; derive before
+sampling; one new lens per direction; every measurement on a control construction; width as a scaling
+axis; literature required for positioning. Sessions: `gpt-6.3-astra` (theory) and `gpt-6.1-sol`
+(measurement) under the `codex` skill, **web search enabled** (`codex --search exec`), pure-math briefs
+with a vocabulary gate; repos archived under `archive/session-repos/<name>/`, coordinator material
+(briefs, `CORRECTIONS.md`, `SESSIONS.md`, logs, checks) under `archive/session-repos/_coordination-phase4/`.
+Shared reference: `experiments/arxw.py` (the compression at word width u = 3..32, both rotation
+scalings; `--selftest` checks u = 32 parity with `arx.py`, batch parity, the one-round law at every
+width, the two-round support 256 at u = 32, and exhaustive u = 3). Three sol briefs shaped as
+distinguisher campaigns were refused at the model level and reframed as enumeration/moment tasks; one
+coordinator sweep was withdrawn for a bug (§25); five anchors in my briefs were false and were caught by
+the sessions (`CORRECTIONS.md`). Every number below is labelled exact / sampled / derived.
+
+## 22. F1 — exact signed-offset laws: the two-round mechanism and the three-round law
+
+**The mechanism (coordinator probe, then astra `f1-law`).** The two-active-round law is not "two
+selector bits": for an XOR of rotations `Σ(x) = ⊕_r rotr(x, r)` and a top-bit change `T`,
+`Σ(x ⊕ T) − Σ(x) = Σ_{i∈P} (1 − 2·Σ(x)_i)·2^i` with `P` the projection set — **the sign bits are bits of
+`Σ(x)` itself**, independent fair coins (bits of a linear map at distinct positions). At width 32 `P₁ =
+{6, 20, 25}`, `P₀ = {9, 18, 29}`: 3 + 3 sign bits, plus the two selector top-bits (`Ch` iff `f₃₁ ≠ g₃₁`,
+`Maj` iff `b₃₁ ≠ c₃₁`), give 8 independent bits → **256 equiprobable output offsets**; word `a` has 128
+values (the two selector top bits coincide mod 2³²), word `e` 16. Exact (proved; exhaustive at u = 3, 4;
+sampled 4042/4150/4000 vs 4096 expected at R = 5/9/17). The transition-count heuristic scores the same
+event 35 bits because it charges for the modular representation of masks the signs already fix; the
+exact score is 8.
+
+**Exact law at three active rounds, width 32 (astra, `law3.py`).** Carry-path transfer matrices (the
+XOR image `x ⊕ (x + δ)` over uniform `x`, one chain per set bit), affine sign mixtures conditioned on
+the 256 two-round tags, and a mode certificate (exact prefix search over pivot bits): **support
+714 099 999 582 995 095 104 = 2^69·²⁷, modal mass 2⁻³⁵·¹ (exact fraction in `law3_small_width.json`),
+P₂ = 2⁻⁴³·⁷**. Exact small-width tables (floor / round scaling): u = 3: support 704 / 576, mode 2⁻⁷·⁴²
+both; u = 4: support 4096 / 6272, mode 9/16384 (2⁻¹⁰·⁸) / 11/4096 (2⁻⁸·⁵); u = 4 at four rounds:
+support 2^20·0, mode 2⁻¹⁵·⁷ (sol `f1-smallwidth`, native kernel, all 2^32 states). Projection
+classification at width 32: every bit has projection weight (3, 3) — no singletons; a sign drops out
+(top output position) for `b ∈ {5, 10, 24}` through `Σ₁` and `b ∈ {1, 12, 21}` through `Σ₀`; only the
+top bit is carry-free (`x ⊕ δ = x + δ` for all `x` iff `δ ∈ {0, T}`, proved).
+
+**Independent verification (coordinator, `f1_law_coordinator_check.py`).** At u = 3 the astra machinery
+reproduces an exhaustive 2^24-state enumeration **atom for atom** (max |count difference| 0, both
+scalings); at u = 4 a 2^26-state sample gives support exactly 4096, top-1 0.000557 vs exact 0.000549
+(observed 37 366 vs expected 36 864), P₂ matching to five digits. Three independent computations
+(derivation, native enumeration, numpy sample) agree on every exact table.
+
+**Width as an axis (astra `f4-scaling`; sol `f1-smallwidth`).** Proved at all 60 settings (u = 3..32 ×
+2 scalings): the eight-word bijection of rounds 0–7 (with an explicit inverse), the schedule geometry
+(first expanded reads of `t₀..t₇` at rounds 16, 16, 17, …, 22; full support from round 22), and the
+first complete bit dependence at exactly R = 8 are width-invariant. The **256-point law is not**: it
+holds only at floor-32 and round-24..32; elsewhere `K = 2^(2 + d₁ + d₀)` with `d_k` the GF(2)-rank of
+`Σ_k` restricted below the second-highest bit (the selector absorbs a sign there), giving 16–128
+outcomes (floor 13–23: 128). Rank defects of the projection maps at small widths are tabulated (floor 3:
+rank 1; floor 6, 9, 12 on `Σ₀`: rank 1 — the rotations coincide). The extrapolation criterion is
+explicit (§8 of that derivation): match the active schedule, carry paths, effective masks, sign images
+and selector choices and group by equal outputs — "the exact *formula* transfers; the small-width
+*numbers* do not", and a finite width range cannot certify an asymptotic rate (§7 gives the precise
+shrinkage definitions and shows TV, P₂ and top-1 are not interchangeable tests). The measured width
+fits (u = 3..8, every bit, both scalings): top-1 decays at every position (c = 0.63–2.89, nothing with
+exponent ≥ −1) but **no universal exponential law** — 91 failures of strict decrease across series,
+caused by projection collisions, cancelled rotations and carries. The brief's formula
+`p_max = 2^(−(|P₁|+|P₀|+1))` fails in 62 of 66 exact class checks; the rank form above replaces it.
+
+Reading for the deployed geometry (MuSig2 index byte = bit 24 of word 4): that flip is a carry-chain
+event, not the carry-free one; its two-active-round top-1 is ≈ 2⁻⁹ (§30), and the three-round mode
+2⁻³⁵ is the first exact number beyond two rounds in the whole programme. Nothing here reaches 8 active
+rounds with mass above the sampled bounds of §15.3.
+
+## 23. F2 — bounded-offset systems: the corrected statement (astra `f2-theory`; sol `f2-solver`)
+
+Over `Z/pZ` with `s_j = A_j k_j + B_j Δ_j + C_j x`, `Δ_j ∈ S`, `|S| = q`. **V-indep** (independent
+`k_j`): for every candidate `x` the fibre has exactly `|S|^n` elements — the map from offsets to `k` is
+a bijection onto the fibre — so **no `(n, q)` ever determines `x`**, and under uniform masks the
+transcript is independent of `x`. (With pairwise-distinct `k_j` required, uniqueness becomes possible
+once `C(n, 2) ≥ p − 1`, which is necessary, not sufficient.) **V-reuse** (m = 2, same `(k, Δ)`): every
+guess `d ∈ S` solves the 2×2 with `x(d) = x(0) − βd`, `β = (A₁B₂ − A₂B₁)/(A₁C₂ − A₂C₁)`; with a public
+injective check `g`, `≤ q` solves recover `x` with certainty if the true `Δ ∈ S`; for m ≥ 3 a wrong `d`
+is rejected by the data iff `[A C B]` has rank 3. **V-sum**: requiring cancellation for all `(k, x)`
+forces `λ = 0` — the variant as posed is vacuous; the list model gives expectations `Lⁿ/p`,
+`uLⁿ/p`, `Lⁿ/p` for one target / any of a u-set / one hidden member, and `qⁿ < p` holds through n = 9
+(q = 64, p ≈ 2^57) and fails at 10. **Lattice route closed**: the magnitude-bounded embeddings (two-row
+reuse and free coordinates) always contain a vector of length `R = pH` independent of the planted one,
+so the planted vector is never uniquely shortest; the Gaussian-heuristic inequality has a negative
+right-hand side in both constructions. Exhaustive checks at p = 7, 11, 13 pass (`counting.py`); the
+Lean statements (`STATEMENT.md`, Std only) typecheck with exit 0. Measured (`f2-solver`, p =
+144 115 188 075 855 859): Wagner/ROS tree minimum list sizes 19 / 15 / 12 for n = 4 / 8 / 16 (factors
+1.00 / 1.68 / 1.52 over `p^(1/(1+log₂n))`); the bounded-target variant saves ≤ 2 list bits for
+s ≤ 8 and is unmeasured beyond; both threshold claims in the brief were refuted (the tree has no error
+tolerance — a planted error of 1 can fail; enumeration over a √p-sized set is cheaper than the whole
+field at equal per-candidate cost); explicit ROS lattice embeddings reach 10⁵–10⁶ coordinates at
+tree-sized lists and were not measurable.
+
+This replaces the reading of `musig/REPORT.md` §3 ("only exact offsets count"): what
+`partial_offset_no_collapse` proves is the single-share coefficient pair `(1+b, b)`; what holds across
+sessions is (a) no information about `x` from independent per-session `k_j` for any `q`; (b) `x`
+determined by `≤ q` 2×2 solves under reuse if `Δ ∈ S`; (c) the Wagner cost scales with the identified
+mass only, and no lattice or bounded-target shortcut exists for this system.
+
+## 24. F3.2 — additive characters of Z/2³² on the output offset (sol `f3-spectrum` + coordinator note)
+
+Exact at u = 4 (every bit, both scalings, r ≤ 6), width-3 exact class counts through r = 8, width 32
+sampled (2^20 per cell). The two-round closed form was corrected by the session: `|E e^{2πimΔ_w/2^u}|`
+= `|H(m)| · Π_{i∈Q} cos(2πm2^i/2^u)` with `H(m)` the selector factor and `Q` the *effective*
+projection (odd multiplicity only) — the brief's formula omitted the selector and double-counted
+coincident rotations; the exact zero criterion follows: at width 32 the moment in word `e` vanishes
+exactly for multipliers of valuation `v₂(m) ∈ {0, 5, 10, 24}` and in word `a` for `{0, 1, 5, 10, 12,
+21, 24}`, nonzero otherwise (exact, checked against exhaustive counts to 2·10⁻¹⁶). Floor on the top-bit
+pair: **r = 6** (M1 ratio 467, GF(2) baseline 900); at r ≥ 8 every M1/M3 maximum is within 2.98× the
+uniform scale and every informative bit z ≤ 4.42. The width-32 entry "r = 8, word 7, bits {11, 12},
+ratio 7.69" (replicated on fresh seeds at 8.40, 5.81) is **not** an 8-round detection: output word 7
+at r = 8 is the e-word after round 4 (shift register), and the r = 5 / word 4 statistic has identical
+counts on the same states (coordinator: P = 0.49778, z = −9.07 and 0.49767, z = −9.55 on two 2^22
+seeds) — a 5-active-round bias consistent with §11 and §22. Rule adopted: report the effective active
+rounds `r − j − δ(w)`, `δ = 0, 1, 2, 3` for words `{0,4}, {1,5}, {2,6}, {3,7}`.
+
+## 25. F3.1 — learned classifier on the secret-state pair (sol harness; coordinator sweep)
+
+The delegated session built `gen.py`/`features.py`/`train.py` and a five-seed null calibration (all
+models at chance on independent pairs), then declined the real-map sweep. Coordinator sweep v1 was
+**withdrawn** (injection word pinned at a fixed distance from the end, so every cell measured 1–3
+active rounds and read ≈ 100 %). Sweep v2 (fixed injection word j = 0, top/low bit, and j = 4 at bit
+3u/4; r = total rounds; active rounds recorded; logistic / gradient boosting / MLP on raw, XOR, signed-
+offset and combined features; 5 seeds; N = 2^18, MLP 2^16): anchors verified (1–3 active rounds at
+100 %; at 6 active rounds the GF(2) baseline logistic-on-XOR already reads 0.85 at width 32 in the
+smoke run). Full table: in flight at the time of writing (`f3-learned/results/sweep_v2.jsonl`,
+`summarize_sweep.py`); the floor will be reported in active rounds.
+
+## 26. F3.3–F3.5 — rotation equivariance, nonlinear invariants, functional graph
+
+**RX (sol `f3-rx`).** Both anchors in the brief were false and the session said so: bitwise selectors
+always commute with rotation; modular additions never do (carries do not rotate). Measured: at width 32
+the equivariance defect `D_σ = F(ρS, ρB) ⊕ ρF(S, B)` is non-zero from round 1 for every σ (sampled
+2^20), and the marginal defect-bit biases reach the sampling scale at round 6 — the lens floor is 5
+active rounds, like the GF(2) baseline; the constants control shows the defect is caused entirely by
+the additions. Exhaustive width-4/5 tables are labelled samples (runner provided).
+**Nonlinear invariants (sol `f3-invariants`).** The set of Boolean `g` of degree ≤ 3 with
+`g(F(x)) = g(x) ⊕ c` is a GF(2)-linear space in the ANF coefficients; by exact rank certificates
+(both width-6 subsets agree), its dimension **beyond the constants is 0 for all 64 round constants and
+for 2, 3, 4 rounds at every width 3–6, for both c**; no anti-invariants exist. The brief's parity
+control was false (addition does not preserve word parity) and was replaced. (F4's scaling section 4
+makes this expected at width 32: the signs and selectors leave no low-degree invariant.)
+**Functional graph (sol `f3-funcgraph`).** The brief's "permutation regime for R ≤ 16" is false —
+the feedforward makes `compress(·, B, R)` non-injective already at R = 0 (the same Davies–Meyer fact
+as §29), so every tested map has missing outputs and the random-*mapping* law is the reference.
+Exact census at u = 3 (all 2^24 states; R ∈ {8, 16, 24, 32, 48, 64} × three blocks + constant
+controls): cyclic nodes, number of cycles, longest cycle, tail lengths, in-degree histogram — all
+within the finite-size expectations and variances of the random-mapping law except **one cell,
+the in-degree-0 count at R = 8 with the random block, +6.27 σ** (unreplicated; the constants control
+moves the width-3 statistics but single realisations do not establish an ensemble effect). Width 4
+(4 096 starts, nine round/block combinations, three lazy uniform references) and width 5 (1 024
+starts; 0/1 024 orbits exceed 10^7 distinct steps for every block — consistent with the expected
+cycle length ≈ 2^20). Lens floor: nothing beyond the random-mapping law at R ≥ 16.
+
+## 27. F4 — full-round structure at small width (astra `f4-scaling`; sol `f4-exhaustive`, coordinator finish)
+
+Theory: the width-scaling section of §22. Exact (all 2^24 secrets, four-block layout of §30 with the
+index byte at word 4 of the last block, R rounds per compression, u = 3): the one-bit pair's output
+offset has support 1 at R = 5 (deterministic), **16 at R = 6, 704 at R = 7, 30 202 at R = 8** —
+exactly the two-, three- and four-active-round laws of §22 at u = 3 (the index byte enters with
+R − 4 active rounds), then 4.7 M at R = 10 and saturation from R ≈ 16–24 at **support 6 275 062 of
+2^24 (ratio 0.37402), top mass 28/2^24, P₂ = 4.003 × uniform, entropy 22.274 bits (deficit 1.73),
+0 equal outputs**; the output law of `A(sec, 0)` over all secrets has the same ratios. These are the
+occupancy law of the *random model* for this shape — three Davies–Meyer maps after a bijective first
+block, each `z ↦ π(z) + z` with a permutation core: a direct simulation gives support ratio
+0.3739 (the closed form 1 − e^(−(1 − e^(−(1 − e⁻¹)))) = 0.37408), max load 28, P₂ 4.004 ×, entropy
+deficit 1.73 bits. At the only width where the full round is exactly enumerable, the full function is
+**indistinguishable from the random-composition model in every summary measured** (the "TV from
+uniform ≈ 0.47 / 0.63" cells are the plug-in floor of a non-injective map observed once per point,
+not deviations — §28's session makes the same point). Not run: u = 4 at R = 64 (three 2^32-entry
+histograms ≈ 40 GB, OOM-killed); u = 4 at R = 5, 6 exact (support 1, 16); u = 5 sampled 2^24 (all
+distinct at R = 64, as the sampling density implies). Through the extrapolation criterion of §22:
+the *formula* (occupancy law of a k-fold DM composition) is width-independent and fits u = 3 to four
+digits; the numbers do not transfer, and nothing at u = 3 suggests a full-round deviation to look for
+at u = 32.
+
+## 28. F5 — the GF(2)/Z interface in round 0 (astra `f5-interface`)
+
+**Inertness theorem (exact; Lean formulation machine-checked under Mathlib —
+`_coordination-phase4/f5_first_word_statement.lean`: `same_law_iff` with standard axioms only,
+`pair_inj` axiom-free).** At a fixed state the first-round outputs are
+`(a′, e′) = (A + B + j, d + A + j)` with `j` the read word `t₀ = D₀ ⊕ H₀`; the pair is injective in
+`j`, so **the output law depends on the mask only through the law of `t₀`**. Consequences: with an
+independent uniform `H`, `t` is uniform and the XOR composition equals the concatenation composition in
+law (TV 0 — the interface is inert, the first statement about hypothesis 2 outside the ROM); with a
+uniform counter on 2^s values, TV from uniform is `1 − min(2^s, q)/q`; with the normalisation family
+`H = [n − D]` (a *two-key* object — the XOR image of the additive-inverse map, D4's territory), the read
+word `D ⊕ (n − D)` has an exact non-uniform law: support 1 781 292 at width 32, top mass 2⁻¹⁵, mean
+weight 191.4757 (exact, transfer matrix; the D4 figure 191.5 is this law's mean), and the signed
+offset through the first addend is uniform on the odd residues in the low limb. Exact tables at u =
+4, 5, 6 and sampled 2^20 at u = 32 (`results/`). The two-layer (HMAC-form) composition replaces the
+external mask by a deterministic `M(D)` and is compared in the same tables.
+
+## 29. F6 — preimage cost of the keyed map (astra `f6-mitm`)
+
+The brief's "O(1) inversion for R ≤ 15 from one output" is false for the two-compression map: `y =
+z + P_R(z)` with `z = B_R(t)` is a fixed-point problem, so the bijective prefix is unreachable from
+`y` alone (the session exhibited `H_R` collisions at width 3, R = 15, 16). What holds: an explicit
+inverse of `π` (rounds 0–7) by history reconstruction in `5R + 8` word operations, given `z`; the exact
+schedule dependence (round 16 reads `t₀, t₁`; 17 `t₁, t₂`; 18 `t₀..t₃`; …; full from round 22); and
+the conditional guess-then-invert exponent `g(R) = min(8, R − 15)` in original words / `min(8, R −
+16)` in expanded words, reaching 8 at R = 23 / 24 — measured at u = 3 (R = 17: 64 guesses; 18: 512) and
+u = 4. Meet-in-the-middle across the public interval (rounds 8–15) provably gains nothing: both lists
+are permutations of size q⁸ and only diagonal matches count; the partial-bit determination table shows
+no universally determined bits before the schedule support is covered. Literature position
+(`POSITION.md`): published preimage work reaches 47 steps at 2^255·⁶ with a free-word budget this
+layout does not offer.
+
+## 30. F7 — control constructions and the transfer test (sol `f7-controls` + coordinator note)
+
+Four constructions with a round parameter and verified at full rounds against `hashlib`/`hmac`/RFC
+5869/`sha3_256`: A iterated Davies–Meyer (the reference layout, index byte at word 4 of the last
+block), B HMAC-form (index byte at word 12), C raw-hash expand step (word 4; the keyed expand step
+measured as C-expand), D Keccak-f sponge (24 rounds). Statistics S1–S4 on N = 2^18 secrets against
+eight SHAKE-256 nulls. **Reading, corrected:** the q99.9 cutoff of eight seeds is essentially the null
+maximum (≈ 11 % chance crossings), so the "floors" of 48 and 64 are noise; B's floor of 12 and the
+S4 floors of 8 for A and C are identities (the index byte / counter is unread before that round);
+A's R = 5 and R = 6 anchors are the deterministic `2^24` and the two-active-round carry-chain law
+(top-1 625/2^18 = 2^−8·⁷; `f7_construction_a_check.py`). In active rounds the genuine one-bit floor
+is **6–8** for A, B and C alike (pair biases fire at 6, nothing at 8, N = 2^18); D fires only at own
+R ≤ 3. What "transfers" is a fact about the compression at equal active rounds; the layout decides
+how many active rounds a byte gets.
+
+## 31. F8 — literature position (astra `f8-litmap`, web search, all entries verified)
+
+`LITERATURE_MAP.md` + `refs.bib` (12 techniques × nearest paper / frontier / formula / what the
+secret-state one-bit setting adds). Frontier on SHA-256 compression (total steps): 38-step exhibited
+pairs at the standard IV (2026), 39 semi-free, 52-step free-start estimate re-evaluated at 47;
+preimage 47 at 2^255·⁶; SHACAL-2 related-key 48 before feedforward; ROS polynomial at ℓ ≥ log p,
+lattice regime at ℓ = 192 for 256 bits. **No published analogue** was found for: an exact joint
+signed-offset law of a fixed one-bit block pair beyond two active rounds (§22 is therefore new relative
+to the canon); a nonlinear invariant, rotational relation, impossible offset or integral proved for the
+one-bit experiment on unmodified SHA-256; a learned distinguisher with the block pair fixed and only
+the shared state randomised, or a width-transfer theorem for one; a reduction of these paired
+observations to a hidden-number, independent-list or ROS instance with the hypotheses the published
+bounds need (§23 confirms the last independently).
+
+## 32. Phase-4 verdict (interim, pending §25–§27)
+
+No weakness found; the programme's first exact statements beyond two active rounds now exist and are
+independently verified (§22), the F2 question is closed with a theorem rather than a reading (§23), the
+GF(2)/Z interface is proved inert under the uniform-mask hypothesis and exactly characterised
+otherwise (§28), the MITM idea is closed by a fixed-point obstruction with the real dependence table
+in its place (§29), and the controls turn every earlier "floor" into a statement about active rounds
+(§30). Three lenses (additive characters, rotation equivariance, low-degree invariants) are null
+beyond 5–6 active rounds; the learned classifier and the exhaustive full-round view are in flight.
+Errors in this phase were mine, not the sessions': five false anchors, one vacuous quantifier, one
+withdrawn sweep and one 5-round alias read as an 8-round signal — all recorded in `CORRECTIONS.md`.

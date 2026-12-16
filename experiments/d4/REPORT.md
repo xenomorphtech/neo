@@ -517,3 +517,25 @@ SHA-256 compression, not of the construction.
 Files: `Neo/D4Cross.lean`; `archive/session-repos/d34-{steer-theory,steer-search,rig,family-law}/`
 (REPORT.md, RESULTS.md, code, cells, run.log each); `_coordination-d34/` (brief correction, addition-rule
 verifier, F1/F2 sanity, axioms check).
+
+## 10. Taproot-shaped tweak at reduced rounds (measured, 2026-12-16; `taproot_row.py`, `results/d4_taproot_row*.json`)
+
+§1 and §5 inferred from the weight law that a full-width tweak gives the adversary nothing; this section
+measures it. Pair = the two signing scalars of **one internal key** under BIP-341: `seckey` (even-y
+normalised `d`) and `d_sign` = BIP-340 normalisation of `(seckey + t) mod n`, `t = int(hash_TapTweak(P ‖ h))`
+with `h` 32 random bytes (resampled if `t ≥ n`), wrap included (141/256 keys wrap; 138/256 need no
+BIP-340 flip of `Q`). Same aux and same message for both (the repeated-aux precondition); blocks
+`(seckey ⊕ h_aux) ‖ x(P)` and `(d_sign ⊕ h_aux) ‖ x(Q)`, i.e. the real `ΔP` too. 256 keys, N = 2¹⁷ pairs per R,
+the §2 statistics, three-seed synthetic null (no false positive) and planted calibration (ε = 0.01 caught at
+|z| = 8.05, ε = 0.005 not).
+
+| R | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 12 | 16 | 64 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| flagged | **xor/mod/k** (max\|z\| 362, mean XOR wt 64) | **xor/mod/k** (max\|z\| 50.3, `k` 10.6, per-word repeats 6) | – (3.55) | – | – | – | – | – | – | – | – | – | – (3.38) |
+
+Input XOR weight `seckey ⊕ d_sign`: mean 128.7 (min 105, max 149), as the §1 law predicts for a
+full-width `δ`. **Floor: R = 2** — the difference touches every key word from round 0, so the paired
+statistics lose it at three rounds, versus seven for the single-bit word-7 tweak of §2. This is the same
+floor as phase 1's marginal battery on the whole pipeline and strictly below every other row of this
+direction. The Taproot row is therefore closed by measurement, not inference: with the real tweak, the
+real public keys and even the repeated-aux precondition granted, nothing is visible from R = 3.
