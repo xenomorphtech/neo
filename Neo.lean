@@ -5,6 +5,7 @@ import Neo.Bias
 import Neo.Adversarial
 import Neo.DomainSep
 import Neo.KLaw
+import Neo.Continuity
 import Neo.D4Tweak
 import Neo.Composition
 import Neo.Reduction
