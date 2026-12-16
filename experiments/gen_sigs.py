@@ -122,8 +122,17 @@ def save(name, recs, secrets):
 
 
 def new_key(rng):
-    sk = int.from_bytes(rng.bytes(32), "big") % (N_ORDER - 1) + 1
-    return B.normalized_secret(sk), B.pubkey_bytes(sk)
+    sk = int.from_bytes(rng.randbytes(32), "big") % (N_ORDER - 1) + 1
+    x, y = point_mult(sk)
+    d = sk if y % 2 == 0 else N_ORDER - sk
+    return d, x.to_bytes(32, "big")
+
+
+def key_from(sk):
+    """Structured keys: normalised secret and x-only public key for a given scalar."""
+    x, y = point_mult(sk % N_ORDER)
+    d = sk % N_ORDER if y % 2 == 0 else N_ORDER - sk % N_ORDER
+    return d, x.to_bytes(32, "big")
 
 
 def main():
@@ -134,6 +143,9 @@ def main():
     for _ in range(50):
         kk = rng.randrange(1, N_ORDER)
         assert point_mult(kk) == B.secp256k1_point(kk)
+    for _ in range(3):
+        sk = rng.randrange(1, N_ORDER)
+        assert key_from(sk) == (B.normalized_secret(sk), B.pubkey_bytes(sk))
     assert sign_raw(B.normalized_secret(3), B.pubkey_bytes(3), bytes(32), B.nonce_input(B.normalized_secret(3), bytes(32), B.pubkey_bytes(3), bytes(32))[1])[4] == \
         bytes.fromhex(B._vector0()["signature"])[:32]
     print(f"sanity ok ({time.time()-t0:.1f}s); per-signature cost:", end=" ", flush=True)
@@ -194,7 +206,7 @@ def main():
     structured.append(int.from_bytes(bytes([1]) + bytes(31), "big"))
     structured.append(int.from_bytes(bytes(16) + b"\x01" + bytes(15), "big"))
     for g, sk in enumerate(structured):
-        d = B.normalized_secret(sk % N_ORDER); P = B.pubkey_bytes(sk % N_ORDER)
+        d, P = key_from(sk)
         base = bytes(32)
         msgs = [base] + [base[:i // 8] + bytes([1 << (7 - i % 8)]) + base[i // 8 + 1:] for i in range(256)]
         for m in msgs:

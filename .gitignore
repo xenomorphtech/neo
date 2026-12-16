@@ -2,3 +2,4 @@
 .venv/
 .lake/
 __pycache__/
+experiments/results/sigs/
