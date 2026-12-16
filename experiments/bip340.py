@@ -98,7 +98,7 @@ if __name__ == "__main__":
     d = normalized_secret(sk)
     t, rand = nonce_input(d, aux, P, m)
     k = int.from_bytes(rand, "big") % N
-    sig_R = bytes.fromhex("E907831F80848D1069A5371B402410364BDF1C5F8307B0064C55F1CE2DCA821525")
+    sig_R = bytes.fromhex("E907831F80848D1069A5371B402410364BDF1C5F8307B0064C55F1CE2DCA8215")
     x, _ = secp256k1_point(k)
     print("P      ", P.hex().upper())
     print("t      ", t.hex().upper())
