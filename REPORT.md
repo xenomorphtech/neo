@@ -416,6 +416,36 @@ predicted first-expansion invisibility (Section 5d). Honest scope: these are *st
 not variants with published practical attacks (D5.5's "24/27/28/31-round" generators were not
 built); the floor table is therefore a floor for structural descriptors, not for cryptanalytic ones.
 
+**D5 rung 2 — transition-count path search from the D4 difference (sol-6.2,
+`archive/session-repos/d5c-paths`).** Exact round-offset equations for the ARX round (modular offsets
+of the 8 words; carries cancel in the offset equations, matter only inside selectors/rotations); a
+transition table of 111,637 input-offset rows of signed weight ≤ 2 with exact counts for all
+singleton offsets (87,823 rows exact, the rest stratified-sampled); beam search over states of
+signed weight ≤ 3 from the known round-7 offset `+1` in word 7 through block 1 and all R rounds of
+block 2; Z3 reachability for the selected paths (full-width, 20 s timeout).
+
+| R | best path −log₂ p (heuristic) | signed weights after block 1 / in block 2 | Z3 |
+|---|---|---|---|
+| 8 | **207.3** | 2 / 22322223 | selected path **infeasible** (exact) |
+| 9 | 215.8 | 22 / 232222111 | infeasible |
+| 10 | 291.4 | 222 / 3222211123 | infeasible |
+| 12 | 347.4 | 22232 / 232232221112 | infeasible |
+| 14 | 430.1 | 2223222 / 21112223222211 | – |
+| 16 | 514.9 | 222322221 / 1122232222111222 | – |
+| 20 | 647.5 | – | – |
+| 24 | 783.1 | – | – |
+
+Controls behave as they should (rotation control strictly lower through R = 20; XOR control higher).
+Reading: the schedule expansion makes the message offset nonzero from round 22 onward (anchor
+all-zero, bit 0), so after block 1 round 7 the input difference alone cannot drive a low-weight
+path — every heuristic threshold (2⁻¹⁸·⁴, 2⁻³², 2⁻⁶⁴, 2⁻¹²⁸) is crossed **at R = 8**, by ≈ 190 bits
+at the first threshold, and Z3 shows the selected paths are not even realisable, so the true best
+paths are worse. This is the number D4 §7 asked for: the honest "how far from 64" for the tweak
+family is "8 rounds already; the search has no path to offer". Caveats: the per-round counts
+assume uniform bases within a round (a path conditions the next state; direction of the error not
+proved), and the beam restricts to signed weight ≤ 3 (so the exponent is a lower bound on the best
+path's exponent *within the heuristic model*).
+
 ## 12. D7 — Lean: single oracle, multi-point uniformity, the faithful block
 
 `Neo/DomainSep.lean` (zero `sorry`, standard axioms). Encoding `enc p x = ofNat (512+ℓ) (p·2^ℓ + x)`;
