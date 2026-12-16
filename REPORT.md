@@ -353,9 +353,13 @@ coordinate alone separates inputs. Related keys with the same mask (`d' = d + δ
 distinct inputs (`related_inputs_ne`, `tweak_ne`, `tweak_mod_ne`, `neg_mod_ne`) and independent uniform
 nonces (`related_key_nonce_indep`). Injectivity of `f` is consumed in exactly one place:
 `cross_key_collision_of_not_injective` — two keys with *different* masks collide whenever `f d = f d'`
-and `h' = d' ⊕ d ⊕ h` (the x-only-pubkey shadow). *Honest note:* `experiments/d4/REPORT.md` lists a
-`Neo/D4Reduced.lean` (real SHA-256 rounds on `BitVec 32`, R ≤ 7 inert-word theorem); that file does
-**not** exist in the repository — the reduced-round claim is established only by the Python studies.
+and `h' = d' ⊕ d ⊕ h` (the x-only-pubkey shadow). `Neo/D4Reduced.lean` (checked: builds, 0 `sorry`,
+standard axioms): the *real* SHA-256 round/schedule/R-round compression on `BitVec 32`; for `R ≤ 8`
+masked secrets agreeing on words `< R` give identical nonces for every `S1`, `P`, `M`
+(`nonceR_eq_of_prefix`, `nonceR_eq_of_prefix_anyP`), hence a word-7-confined tweak gives identical
+nonces for `R ≤ 7` (`tweak_nonce_eq_word7`); and `two_sig_recover`: `d = (s' − s − e'δ)/(e' − e)`. The
+evaluable list-state form `compressL` is proved equal to `compressR` and its R = 7/16 values equal
+`sha256_rounds.compress` (re-verified here against the Python model).
 
 ## 10. D3 — nonce-to-nonce relations in Merkle–Damgård (astra-6.2, `archive/session-repos/d3-structure`)
 

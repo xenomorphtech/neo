@@ -26,7 +26,10 @@ Contents
 
 Nothing here is probabilistic; the statements are exact identities of the reduced-round function.
 -/
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Data.Fin.VecNotation
 
 namespace Neo
 namespace Reduced
@@ -163,6 +166,49 @@ theorem two_sig_recover {F : Type*} [Field F] (k d δ e e' : F) (he : e ≠ e') 
   have hne : e' - e ≠ 0 := sub_ne_zero.mpr (Ne.symm he)
   field_simp
   ring
+
+/-! ### Evaluable form
+
+`State` is a function type, and the Lean compiler eta-expands every definition of function type to full
+arity.  Consequently `#eval (rounds s B R) i` recomputes the `let`-bound round values on every index lookup
+and every lookup into the previous state does the same: the cost is ≈ 64^R and `R = 7` does not finish.
+The theorems above are unaffected (they never evaluate), but to *check* that the definitions are SHA-256
+we need a version whose state is data.  `roundsL` keeps the state as a `List W32`; `compressL_eq` proves it
+equals `compressR`, so evaluating `compressL` evaluates the module's compression.  Checked against
+`experiments/sha256_rounds.py` on the "abc" block at R = 7 and R = 16 (`experiments/d4/lean_sanity.lean`). -/
+
+/-- A list of eight words read as a state. -/
+def toFun (l : List W32) : State := fun i => l.getD i.val 0
+
+/-- One round with the resulting state materialised. -/
+def stepL (l : List W32) (k w : W32) : List W32 := List.ofFn (sha256Round (toFun l) k w)
+
+/-- `rounds` with a list-valued state (evaluable in linear time). -/
+def roundsL (l : List W32) (B : Block) (R : ℕ) : List W32 :=
+  (List.range R).foldl (fun l t => stepL l (K ⟨t % 64, Nat.mod_lt _ (by norm_num)⟩) (schedule B t)) l
+
+/-- `compressR` with a list-valued result. -/
+def compressL (s : State) (B : Block) (R : ℕ) : List W32 :=
+  List.ofFn fun i => toFun (roundsL (List.ofFn s) B R) i + s i
+
+theorem toFun_ofFn (f : State) : toFun (List.ofFn f) = f := by
+  funext i
+  simp only [toFun, List.getD_eq_getElem?_getD, List.getElem?_ofFn, dif_pos i.isLt, Option.getD_some]
+
+theorem roundsL_eq (s : State) (B : Block) (R : ℕ) :
+    toFun (roundsL (List.ofFn s) B R) = rounds s B R := by
+  unfold roundsL rounds
+  induction R with
+  | zero => simp only [List.range_zero, List.foldl_nil]; exact toFun_ofFn s
+  | succ n ih =>
+    rw [List.range_succ, List.foldl_append, List.foldl_append]
+    simp only [List.foldl_cons, List.foldl_nil]
+    rw [← ih, stepL, toFun_ofFn]
+
+/-- The evaluable form is the module's compression. -/
+theorem compressL_eq (s : State) (B : Block) (R : ℕ) :
+    toFun (compressL s B R) = compressR s B R := by
+  funext i; simp only [compressL, compressR, toFun_ofFn, roundsL_eq]
 
 end Reduced
 end Neo

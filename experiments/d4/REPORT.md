@@ -238,11 +238,14 @@ model shadow of "two keys with the same x-only public key share a nonce".
 ### 3.1 The non-ROM counterpart (`Neo/D4Reduced.lean`)
 
 `sha256Round`, `schedule`, `rounds`, `compressR` are the *real* SHA-256 round function, message schedule and
-R-round Davies–Meyer compression on `BitVec 32` (computable; `compressR H0 (pad "abc") R` evaluated by `#eval`
-agrees with `sha256_rounds.compress(rounds=R)` at R = 7 and R = 16, see §8 — the schedule is written as the
-plain four-term recurrence, a specification rather than a memoised implementation, so the 64-round `#eval` is
-exponential and was not attempted; the theorems only concern R ≤ 16, where the schedule is the identity on
-the block words).
+R-round Davies–Meyer compression on `BitVec 32`. Evaluation: `State` is a function type and the compiler
+eta-expands function-typed definitions, so `#eval` of `compressR` costs ≈ 64^R (see
+`experiments/d4/task_bxu6o776a.md` for the diagnosis); the module therefore also provides a list-state form
+`compressL` with the theorem `compressL_eq : toFun (compressL s B R) = compressR s B R`, and
+`experiments/d4/lean_sanity.lean` evaluates it on the "abc" block: R = 7 → `4f0ce9e7 e6a9b87a … 80c0d569`,
+R = 16 → `1b0409f5 7bcc0e63 … 7a384f31`, both identical to `sha256_rounds.compress(rounds=R)`. (The schedule
+is the plain four-term recurrence — a specification, not a memoised implementation — so 64 rounds are not
+evaluated; the theorems concern R ≤ 16, where the schedule is the identity on the block words.)
 `nonceR S1 t P M R := compressR (compressR S1 (t ‖ P) R) M R` is the two-block nonce hash with the public tag
 state `S1`.
 
@@ -253,6 +256,9 @@ state `S1`.
 | `nonceR_eq_of_prefix_anyP` | the same with *different* public keys `P ≠ P'` (words 8–15 unread) | — |
 | `tweak_nonce_eq_word7` | `R ≤ 7`, `t_i ⊕ t'_i = 0` for `i < 7` (difference confined to word 7) ⇒ identical nonces | — |
 | `two_sig_recover` | `s = k + e·d`, `s' = k + e'·(d+δ)`, `e ≠ e'` ⇒ `(s' − s − e'·δ)/(e' − e) = d` | any field (ℤ/nℤ, `n` prime) |
+| `toFun_ofFn`, `roundsL_eq`, `compressL_eq` | the list-state evaluable form equals `rounds`/`compressR` | — |
+
+All theorems of the module depend on `[propext, Classical.choice, Quot.sound]` only (checked with `#print axioms`).
 
 Read together with §3: in the ROM (`related_key_nonce_indep`) the two nonces are independent for *every*
 `f`; in the real construction reduced to `R ≤ 7` rounds they are *equal* for every `f` and every message, and
@@ -418,3 +424,4 @@ of §2, is the honest "how far from 64" for the tweak family.
     ../../.venv/bin/python -W ignore reduced_round_study.py --logn 20 --keys 256 --deltas 1 --rounds 8,9 --variants fixedP_1bit_fixedm,fixedP_1bit --tag d4_reduced_round_n20
     ../../.venv/bin/python -W ignore reduced_round_study.py --logn 19 --keys 256 --deltas 1,2^31 --rounds 8,9,10 --variants fixedP_1bit_sign,fixedP_1bit_sign_fixedm --tag d4_reduced_round_sign
     cd ../.. && export PATH="$HOME/.elan/bin:$PATH" && lake build Neo.D4Tweak Neo.D4Reduced
+    lake env lean experiments/d4/lean_sanity.lean      # R=7/16 values + axioms, ~2 s
