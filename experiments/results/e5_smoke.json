@@ -1,0 +1,145 @@
+{
+ "summary": {
+  "N": 65536,
+  "R": 64,
+  "null_runs": 2,
+  "null": {
+   "max_abs_z_bit": {
+    "median": 3.04296875,
+    "max": 3.5
+   },
+   "max_abs_z_mod": {
+    "median": 3.3671875,
+    "max": 3.546875
+   },
+   "max_abs_z_y": {
+    "median": 2.73046875,
+    "max": 2.8984375
+   },
+   "max_abs_z_yp": {
+    "median": 3.05859375,
+    "max": 3.3515625
+   },
+   "max_abs_z_cross": {
+    "median": 3.3558484396647,
+    "max": 3.716692357908216
+   },
+   "max_abs_z_byte_walsh": {
+    "median": 3.63671875,
+    "max": 3.6640625
+   },
+   "modal_count": {
+    "median": 1.0,
+    "max": 1.0
+   },
+   "distinct_differences": {
+    "median": 65536.0,
+    "max": 65536.0
+   }
+  },
+  "real_max": {
+   "max_abs_z_bit": 3.6953125,
+   "max_abs_z_mod": 3.8515625,
+   "max_abs_z_y": 3.84375,
+   "max_abs_z_yp": 3.8203125,
+   "max_abs_z_cross": 3.536270398786458,
+   "max_abs_z_byte_walsh": 3.875,
+   "modal_count": 1
+  },
+  "real_min_distinct": 65536,
+  "total_collisions": 0,
+  "seconds": 0.5
+ },
+ "runs": [
+  {
+   "max_abs_z_bit": 3.0390625,
+   "argmax_bit": 240,
+   "max_abs_z_mod": 3.2265625,
+   "max_abs_z_y": 3.84375,
+   "max_abs_z_yp": 2.9921875,
+   "max_abs_z_cross": 2.8236036602555137,
+   "max_abs_z_byte_walsh": 3.875,
+   "where_byte_walsh": [
+    7,
+    1,
+    230
+   ],
+   "collisions": 0,
+   "modal_count": 1,
+   "modal_value_hex": "0001fae543f473ae6c23efc99494f2e8907239d30612b60e119a5b922cdb2ed0",
+   "distinct_differences": 65536,
+   "name": "random pair 0",
+   "N": 65536,
+   "R": 64,
+   "two_block": false,
+   "seconds": 0.2,
+   "elapsed": 0.4
+  },
+  {
+   "max_abs_z_bit": 3.6953125,
+   "argmax_bit": 136,
+   "max_abs_z_mod": 3.8515625,
+   "max_abs_z_y": 3.1796875,
+   "max_abs_z_yp": 3.8203125,
+   "max_abs_z_cross": 3.536270398786458,
+   "max_abs_z_byte_walsh": 3.6953125,
+   "where_byte_walsh": [
+    4,
+    1,
+    1
+   ],
+   "collisions": 0,
+   "modal_count": 1,
+   "modal_value_hex": "00000bcac3a9e9e5b3e34a0fa7be3bf9681a96e0780d7ee66cb8c2176ca832be",
+   "distinct_differences": 65536,
+   "name": "random pair 0",
+   "N": 65536,
+   "R": 64,
+   "two_block": true,
+   "seconds": 0.3,
+   "elapsed": 0.5
+  },
+  {
+   "max_abs_z_bit": 3.5,
+   "argmax_bit": 139,
+   "max_abs_z_mod": 3.1875,
+   "max_abs_z_y": 2.8984375,
+   "max_abs_z_yp": 3.3515625,
+   "max_abs_z_cross": 3.716692357908216,
+   "max_abs_z_byte_walsh": 3.6640625,
+   "where_byte_walsh": [
+    2,
+    1,
+    212
+   ],
+   "collisions": 0,
+   "modal_count": 1,
+   "modal_value_hex": "0000c044a6ee2616bec2640868bc1bbf02d5510c150e17441a3ccf51a4aa4701",
+   "distinct_differences": 65536,
+   "name": "null",
+   "N": 65536,
+   "elapsed": 0.5
+  },
+  {
+   "max_abs_z_bit": 2.5859375,
+   "argmax_bit": 245,
+   "max_abs_z_mod": 3.546875,
+   "max_abs_z_y": 2.5625,
+   "max_abs_z_yp": 2.765625,
+   "max_abs_z_cross": 2.995004521421184,
+   "max_abs_z_byte_walsh": 3.609375,
+   "where_byte_walsh": [
+    0,
+    3,
+    108
+   ],
+   "collisions": 0,
+   "modal_count": 1,
+   "modal_value_hex": "000044d403081d9e4dc01a94297bf7c90a2f786529348096fffe912d25ef23c2",
+   "distinct_differences": 65536,
+   "name": "null",
+   "N": 65536,
+   "elapsed": 0.5
+  }
+ ]
+}
