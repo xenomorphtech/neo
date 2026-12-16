@@ -171,7 +171,8 @@ theorem two_sig_recover {F : Type*} [Field F] (k d δ e e' : F) (he : e ≠ e') 
 
 `State` is a function type, and the Lean compiler eta-expands every definition of function type to full
 arity.  Consequently `#eval (rounds s B R) i` recomputes the `let`-bound round values on every index lookup
-and every lookup into the previous state does the same: the cost is ≈ 64^R and `R = 7` does not finish.
+and every lookup into the previous state does the same: the cost grows ≈ 8× per additional round (measured:
+0.04 s at R = 3, 12 s at R = 6, 98 s at R = 7 — hence ≈ 10^10 s at R = 16), and `R = 16` does not finish.
 The theorems above are unaffected (they never evaluate), but to *check* that the definitions are SHA-256
 we need a version whose state is data.  `roundsL` keeps the state as a `List W32`; `compressL_eq` proves it
 equals `compressR`, so evaluating `compressL` evaluates the module's compression.  Checked against
