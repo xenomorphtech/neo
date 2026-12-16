@@ -429,11 +429,23 @@ for every `(d, a, sfx)`. **(c)** `stNonce_indep_secret`: with uniform `d`, `Inde
 aux value although its input depends on it. **D7.3** `table_multi_uniform`: for any injective list of
 r distinct points the vector of values is uniform on `(Word n)^r` (shift-bijection proof with an
 explicit inverse) — any number of slices `(P, m)` are jointly independent.
-Not done: D7.2 (adaptive bound, q queries before choosing `a`): statement and proof sketch — the
-adversary's mask depends on `H|_Q`, `|Q| = q`; conditioning on the restriction, the nonce point is
-uniform over the pn-prefixed inputs when `qa ∉ Q` (hit probability ≤ q/N) and injective in `d`
-otherwise (≤ q secrets aimed); given the point is outside Q the value is uniform given the view; hence
-`P[guess = nonce] ≤ 1/N + q/N` — not formalised.
+Not done: D7.2 (adaptive bound) — now **proved on paper** (astra-6.2, `archive/session-repos/d7-theory`,
+Lemmas 1–4, every finite identity confirmed by exhaustive enumeration at w = 2 and w = 3, all 2^24
+width-3 tables): with `q` oracle queries before choosing `a`, in the separate-table model
+`|P[D = d, Y = y] − 1/N²| ≤ q/N²` for every strategy (randomised coins included), and in the
+single-table model `≤ (q+1)/N²` — the `+1` is necessary (Lemma 4: a shared table gives
+`P[Y = y | D = d] = (N−1)/N² + [y = d⊕a]/N` even at `q = 0`, witnessed at w = 2 by 7/16 vs 3/16).
+Any transcript-based guess for `Y` succeeds with probability ≤ `1/N + 2q/N` (Lemma 2). T7 is the
+`q = N` degenerate case where the estimate is vacuous. The proof goes through transcript fibres and
+first-visit charging; a Lean formalisation needs a decision-tree model of adaptive strategies and is
+the remaining open item of D7.
+**D7.4 (done, `Neo/KLaw.lean`, zero `sorry`):** the law of the final scalar under even-output
+normalisation with an independent parity bit: `k_cond_law` `P[k = x ∧ π = b] = (1 + [x_b < r])/2^257`
+(`x_b = x` or `n − x`), `k_law` `P[k = x] = (2 + [x < r] + [n − x < r])/2^257`. Exact TV
+(`experiments/k_tv.py`): **unchanged** by the normalisation, `2^-127.000`, ratio 1.0 — my first
+guess ("doubles the bias") was wrong; the two favoured sets are disjoint and the deviations have
+matching signs. The observer learns nothing exploitable from the parity bit: the conditional
+difference is `|[x < r] − [n − x < r]|/2^256 ≤ 2^-256`.
 
 ## 13. D2 — the attacker's observable: residues `k`, `e`, `s` (sol-6.2, `archive/session-repos/d2-empirics`)
 

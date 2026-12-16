@@ -62,3 +62,11 @@ Build everything: `export PATH="$HOME/.elan/bin:$PATH" && lake build && lake exe
 (Lean 4.37.0, Mathlib v4.37.0; ~10 000 jobs, zero `sorry`).
 Empirics: `cd experiments && ../.venv/bin/python -W ignore study.py --n 22 --n3 14 --trials 256 --studies 1,2,3,4`.
 | `../experiments/check_affinity_py.py`, `check_translation.py` | cross-check of the two reduced-round conventions (tag block reduced vs S1 fixed at 64 rounds); exact translation constants of words b, f |
+
+Phase-2 extension sessions (gpt-6.2): `d7-theory/` (astra — D7.2 adaptive bound Lemmas 1–4, D7.4
+sign-normalisation law, multi-slice TV; `checks.py` exhaustive at w = 2, 3), `d5c-paths/` (sol —
+round-by-round modular-offset transition counts from the D4 single-bit toggle; first brief
+filter-killed, relaunched neutral), `d8-collision/` (sol — reduced-width equal-output cost on the
+fixed layout with a C helper; first run filter-killed mid-way, relaunched). Reproduction: run
+`checks.py` / `run.py` inside each with `/home/sdancer/neo/.venv/bin/python -B`.
+Coordinator: `Neo/KLaw.lean` (D7.4 law of k), `experiments/k_tv.py`, `experiments/d2_check_repeats.py`.
