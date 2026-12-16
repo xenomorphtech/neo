@@ -1,0 +1,160 @@
+# BIP-340 synthetic nonce: formal and empirical search for a structural weakness
+
+Date: 2026-12-16. Tooling: Lean 4.37.0 + Mathlib v4.37.0 (project `Neo`), Python 3.14 (numpy/scipy/z3),
+four astra research sessions (see `archive/ARCHIVE.md`). Specification: `archive/bip-0340.mediawiki`.
+
+## 1. Verdict
+
+**No weakness of BIP-340's nonce construction was found.** Every deviation from an ideal
+random function that we could prove to exist is negligibly small, and each one is now tied to an
+explicit hypothesis in a machine-checked theorem:
+
+| Deviation | Size | Status |
+|---|---|---|
+| modulo-reduction bias of `k' = int(rand) mod n` | TV = r(n−r)/(n·2²⁵⁶) ≈ 1.27·2⁻¹²⁸ | **proved** (T8, kernel-checked bounds); the BIP's footnote figure is exact |
+| nonce/secret dependence when the mask is chosen *after inspecting the hash table* | order 2⁻⁵¹² per evaluation | **proved to exist** (T7, width 2 by `decide`); impossible when the mask is independent of the table (T3, T5) |
+| collision probability of two nonces under a *random compression function* instead of a random oracle | 3/2²⁵⁶ instead of 1/2²⁵⁶ for same key/message, distinct aux | proved by astra (lensB Lemma 3); standard constant-factor indifferentiability loss |
+| empirical deviation of SHA-256 tagged hash from uniform | none at the power of N = 2²² samples, 12 message lengths | measured; detection floor calibrated on planted weaknesses |
+
+The empirical part cannot certify absence of structure (Section 6 explains exactly why), but the
+formal part fixes the boundary: *if* the second hash behaves as a random oracle on the slice
+selected by `(P, m)`, *and* the mask is independent of it, then the nonce is uniform and
+independent of the secret, with no further assumption on SHA-256's algebraic structure.
+
+## 2. The construction, abstracted
+
+BIP-340 "Default Signing" (lines 145–153 of the BIP):
+
+    hash_name(x) = SHA256(SHA256(tag) ‖ SHA256(tag) ‖ x)
+    t    = bytes(d) ⊕ hash_aux(a)                 -- d: secret (even-y normalised), a: 32-byte aux
+    rand = hash_nonce(t ‖ bytes(P) ‖ m)
+    k'   = int(rand) mod n                        -- fail if 0
+
+For fixed `(P, m)` the public key and message only select a slice of the second hash, so the object
+is `nonce h H d = H (d ⊕ h)` with `h = hash_aux(a)` and `H = hash_nonce(·‖P‖m)` (`Neo/Nonce.lean`).
+`experiments/bip340.py` implements the full derivation and reproduces all **8/8 official signing
+vectors** (`experiments/test_vectors.py`), so the empirical work exercises the real construction.
+
+## 3. Formal results (Lean, zero `sorry`, axioms `propext, Classical.choice, Quot.sound` only)
+
+Probability is counting measure on finite spaces (`Neo/Probability.lean`); the oracle is a uniformly
+random table `H : Word w → Word w`; `Word w = BitVec w` (w = 256 for BIP-340).
+
+| # | Theorem (`Neo/Rom.lean`, `Neo/Bias.lean`, `Neo/Adversarial.lean`) | Statement | Hypotheses consumed |
+|---|---|---|---|
+| T1 | `mask_uniform` | `d ⊕ h` is uniform; its law is the same for every `d` | h uniform |
+| T2 | `table_eval_uniform` | `H x` is uniform for fixed `x` | H uniform table |
+| T3 | `nonce_uniform` | `H(d ⊕ h)` uniform for fixed `d` | h, H uniform & **independent** |
+| T4 | `table_pair_uniform`, `nonce_pair_indep` | at `x ≠ x'`, `(H x, H x')` independent uniform; two nonces with distinct masks collide with prob exactly `1/|Word w|` | idem |
+| T5 | `nonce_indep_secret` | `Indep nonceVar secretVar` | d, h, H jointly uniform & independent |
+| T6 | `fixed_mask_uniform` | even a **constant** mask gives a uniform nonce | H uniform table only |
+| T7 | `adversarial_mask_breaks_independence` | with `h = a` and `a := (if G 1 = 0 then 1 else 2)`, `Indep` **fails**: `P[Y=0 ∧ d=0] = 112/1024` vs `P[Y=0]·P[d=0] = (256/1024)²` | — (counterexample, counts by kernel `decide`) |
+| T8 | `nonce_residue_prob`, `tv_eq`, `tv_bounds`, `tv_lt` | `P[k'=k] = (1+[k<r])/2²⁵⁶`, `r = 2²⁵⁶−n`; TV = r(n−r)/(n·2²⁵⁶); `1.27·2⁻¹²⁸ < TV < 1.28·2⁻¹²⁸`; `TV < 2⁻¹²⁷` | rand uniform on `Word 256` (from T3/T6) |
+
+Reading of T7 together with T3/T5: the XOR mask guarantees nothing by itself about secrecy;
+what the construction relies on is that the mask is independent of the oracle — which holds
+for a signer-chosen `a` (BIP: "the normal security properties ... do not depend on the quality of
+the signing-time RNG", line 161), but is a genuine hypothesis, not a vacuous one. The bias T7
+exhibits is of order `2^-|Word|`, i.e. vacuous at w = 256, but it is *not zero*, which is exactly
+the kind of statement a proof should make precise.
+
+T8 uses the earlier-session fibre lemma `Reduction.digest_fiber` (`Neo/Reduction.lean`): for
+`y < n`, `x ∈ [0,2²⁵⁶)` with `x mod n = y` is `x = y` or (`y < r` and `x = n + y`).
+
+## 4. What astra contributed (four independent lenses, pure-math briefs, no web search)
+
+- **lensA (random-oracle model, finite counting measure).** Proves the single- and two-evaluation
+  uniformity theorems and identifies every assumption (A1–A5) with counterexamples for each. Two
+  findings sharpen the standard argument: (i) *Theorem 9*: if the chooser may select `a` after
+  inspecting the full table, independence from the secret fails — formalised here as T7;
+  (ii) *Theorem 15/Corollary 16*: what the XOR mask buys over concatenation is a **weaker-assumption**
+  route to key-independence: with a *deterministic* first hash, conditional uniformity of the pad
+  alone makes every deterministic function of `(t, R)` independent of the secret, with no
+  randomness assumption on the second hash. No such relaxation exists for the plain composition.
+- **lensB (iterated structure).** Exact trace of the data path: the first secret-dependent
+  compression input is outer block 1 (`t ‖ P`), 512 bits after the public tag block. With a
+  *uniformly random compression function* (not a random oracle) two nonces with distinct aux
+  collide with probability `1 − (1 − 2⁻²⁵⁶)³` rather than `2⁻²⁵⁶` (inner collision, data-block
+  collision, final-block collision); key-dependence of order 2⁻²⁵⁶ exists for measure-2⁻²⁵⁶ public
+  tag setups. A composition theorem with explicit loss `ε + (C(K+1,2) + C(r,2))/N` is given, and
+  three 8-bit toy compression functions with planted weaknesses are enumerated exhaustively
+  (balanced marginals, yet t-collisions / output bias / perfect bit correlation).
+- **lensC (detection theory).** Six tests with power analysis and exact p-values; planted
+  generators validate the suite. Reduced-round SHA-256 is caught from 4096 rows for R ≤ 4 (the
+  altered-schedule full-round variant **passes every test**). Their honest conclusion: passing the
+  suite cannot certify structure. Independent finding: the planted-linear generator's bias is 3/8,
+  not 1/4 as briefed.
+- **lensD (Lean, core + Std).** An independent Mathlib-free formalisation of T1–T5 with exact
+  rational TV and `decide +kernel` bounds; it corrected the (1 − 1/n) factor in my brief to
+  (1 − r/n). Rebuilt here: `lake build` succeeds, 0 `sorry`, `lake exe maskedoracle` prints the
+  exact fraction. My Mathlib version (T1–T8) agrees and adds T6, T7 and the real order.
+
+## 5. Empirical results (`experiments/study.py`, N = 2²² = 4 194 304 samples, 1024 real keys)
+
+Sample = (random key, random aux, random message of length in {0,1,31,32,33,55,56,57,64,65,200,1000});
+7.3 µs/sample. Null: `rand` uniform on 256 bits, independent of `t`, `a`, `d`.
+
+| Test | Statistic | Result | Null expectation |
+|---|---|---|---|
+| T1 bit bias (256 bits) | max\|z\| / χ² | **3.57** / p = 0.36 | ≈ 3 / uniform |
+| T1 per message length (12 × 256 bits) | max\|z\| | 2.69 – 3.76 | ≈ 3 |
+| T2 byte χ² (32 × 255 df) | χ² | 8087 on df 8160, p = 0.71 | 8160 |
+| T3 rand×t bit-pair (65 536) | max\|z\| / frac\|z\|>3 | **4.65** / 0.0026 | 4.7 / 0.0027 |
+| T3 rand×a, rand×d bit-pair | max\|z\| | 4.53, 4.34 | 4.7 |
+| T3b byte-level affine, 8192 statistics | max z | 5.12; seeds 7/8/9: 5.27/5.01/5.24 at **different** argmax each | synthetic null (numpy): 5.00/4.83/4.89 — see below |
+| T4 collisions | count | 0 | 7.6·10⁻⁶⁵ |
+| T5 serial (rand_i ⊕ rand_{i+1}) | χ²(256) | p = 0.073 | uniform |
+| T6 stuck bits | min minority count | 2 093 500 vs 2 092 950 expected | all bits both values |
+| SAC / influence (256 trials × 12 lengths) | per-pair flip\|z\|, per-input-bit influence | χ²/df 0.987–1.012; influence ∈ [0.4926, 0.5059] (sd 0.0020) | 1 / 0.5 |
+| mod-reduction formula | exhaustive (w ≤ 16) and MC (w = 32) | exact on 25 instances; MC z = 2.0 vs model, 14.2 vs uniform | — |
+
+**T3b calibration note.** The brief's "expected max ≈ 4.25" (`sqrt(2 ln 8192)`) is not the mean of the
+maximum of the 8192 statistics. Running the *identical* statistic on a synthetic true null
+(`null_t3b.py`: uniform bits and bytes from numpy's RNG) gives 4.83–5.00. The real construction gives
+5.01–5.27, with the argmax moving across seeds. It is therefore consistent with the null; the apparent
+excess was a mis-calibrated expectation, not a signal. (Lesson recorded: calibrate against a synthetic
+null, not an asymptotic formula.)
+
+**Ground truth (study 3).** Planted weaknesses with known structure, same tests:
+
+| Generator | n | detected by |
+|---|---|---|
+| SHA-256 + planted linear bit (P[rand₀ = t₀] = 3/4) | 16384 | T3, z = 96 |
+| reduced rounds R = 1 | 16384 | T1 (z = 107), T2, T3 (z = 65), T6 |
+| reduced rounds R = 2 | 16384 | T3 only (z = 64) |
+| reduced rounds R = 3, 4, 6, 8 | 16384 | **nothing** |
+| reduced rounds R = 12, 24; altered σ₀ rotations, 64 rounds | 4096 | **nothing** |
+
+So with the tag-prefix layout the battery sees only the two most broken variants; three rounds of
+SHA-256's compression already hide everything these tests look for. lensC's more sensitive scan
+reaches R = 4 on the single-block layout, and also cannot see a full-round altered schedule.
+
+## 6. Interpretation — what is and is not ruled out
+
+Ruled out (at the stated power): bit bias, byte non-uniformity, single-bit and single-byte-linear
+correlation between `rand` and `(t, a, d)`, serial dependence, stuck bits, dead or "always-on"
+input bits in the masked key at any tested message length, collision-level entropy compression.
+The floor is explicit: anything that survives three rounds of a SHA-256-like compression is invisible
+to this battery at 2¹⁴–2²² samples.
+
+Not ruled out, and why: (i) algebraic structure of SHA-256 that only manifests after 64 rounds
+(no test can see it; only a proof could, and none exists either way); (ii) entropy compression of the
+output space by a factor < 2³⁰ (needs > 2¹¹³ samples to see via collisions); (iii) any deviation of
+size < 2⁻¹¹ (the per-test resolution at N = 2²²). The formal theorems make clear that (i)–(iii) would
+have to *break the random-oracle hypothesis on the (P,m)-slice* in order to matter — the
+construction adds no compositional weakness of its own beyond the 2⁻²⁵⁶ constant factors of lensB.
+
+With respect to the three hypotheses in `desc.md`: (1) hash-level — not tested beyond Section 5 and
+not provable with these tools; (2) construction-level — **examined formally**: the composition
+consumes exactly "mask independent of oracle" (T3/T5) and nothing else; the mask's benefit over
+concatenation is a weaker-assumption path to key-independence (lensA Thm 15), not extra security;
+(3) distribution-level — the only distributional deviations are those in the table of Section 1.
+
+## 7. Reproduction
+
+    export PATH="$HOME/.elan/bin:$PATH"; lake build && lake exe neo        # Lean, ~10k jobs, 0 sorry
+    cd experiments && ../.venv/bin/python -W ignore sha256_rounds.py test_vectors.py bip340.py
+    ../.venv/bin/python -W ignore study.py --n 22 --n3 14 --trials 256 --studies 1,2,3,4
+    ../.venv/bin/python -W ignore recheck_t3b.py 20 7 8 9 ; ../.venv/bin/python -W ignore null_t3b.py 20
+
+astra repos and their own reproduction commands: `archive/ARCHIVE.md`.

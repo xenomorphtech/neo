@@ -1,0 +1,47 @@
+[
+ {
+  "seed": 7,
+  "n": 1048576,
+  "statistics": 8192,
+  "max_abs_bias": 0.00514984130859375,
+  "argmax_(bit, byte, u)": [
+   168,
+   10,
+   30
+  ],
+  "max_z": 5.2734375,
+  "expected_max_z": 4.245212208424754,
+  "frac_z_above_3": 0.499267578125,
+  "expected_frac_above_3": 0.0027
+ },
+ {
+  "seed": 8,
+  "n": 1048576,
+  "statistics": 8192,
+  "max_abs_bias": 0.0048923492431640625,
+  "argmax_(bit, byte, u)": [
+   192,
+   12,
+   149
+  ],
+  "max_z": 5.009765625,
+  "expected_max_z": 4.245212208424754,
+  "frac_z_above_3": 0.4964599609375,
+  "expected_frac_above_3": 0.0027
+ },
+ {
+  "seed": 9,
+  "n": 1048576,
+  "statistics": 8192,
+  "max_abs_bias": 0.005115509033203125,
+  "argmax_(bit, byte, u)": [
+   235,
+   8,
+   98
+  ],
+  "max_z": 5.23828125,
+  "expected_max_z": 4.245212208424754,
+  "frac_z_above_3": 0.5025634765625,
+  "expected_frac_above_3": 0.0027
+ }
+]

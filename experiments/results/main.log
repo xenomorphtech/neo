@@ -1,0 +1,40 @@
+# run 2026-12-16 06:34:28 args={'n': 22, 'n3': 14, 'trials': 256, 'keys': 1024, 'seed': 20260101, 'studies': '1,2,3,4', 'tag': 'main'}
+[study1] keys 1024 (67.8s), samples 4194304 (30.5s, 7.3 us/sample)
+[study1] T1 bit bias: max|z|=3.57 (expect ~3), chi2 p=0.363
+[study1] T2 byte chi2: total chi2=8087 df=8160 p=0.714; positions outside 0.1%-99.9% band: 0/32
+[study1] T3 rand x t bit-pair corr: max|z|=4.65 (expect ~4.71), frac|z|>3=0.0026 (5.8s)
+[study1] T3 rand x a bit-pair corr: max|z|=4.53, frac|z|>3=0.0026
+[study1] T3 rand x d bit-pair corr: max|z|=4.34, frac|z|>3=0.0028 (d from 1024 keys)
+[study1] T3 t x a max|z|=4.58; t x d max|z|=4.47
+[study1] T3b byte-level affine rand x t: max|bias|=0.00250 max z=5.12 (expect ~4.25) over 8192 stats (118.8s)
+[study1] T6 stuck bits: min minority count=2093500 at bit 195 (mean expectation ~2092952); all bits take both values: True
+[study1] T5 serial (rand_i xor rand_i+1): max|z|=3.24, p=0.073
+[study1] T4 collisions: 0 (expected 7.6e-65)
+[study1] T1 per message length max|z|: {"0": 3.759261117332857, "1": 2.7529974063045395, "31": 2.696384920463394, "32": 2.6930577489346983, "33": 2.8042787180103113, "55": 2.7042105699360195, "56": 2.7181242146803615, "57": 3.1647006188085998, "64": 3.257163178152433, "65": 2.748097578054984, "200": 3.390887439714791, "1000": 2.751452466481187}
+[study2] |m|=   0: a->t max|z|=4.50 chi2/df=0.997 infl/bit in [0.4950,0.5050] (sd 0.0020) | t->rand max|z|=4.50 chi2/df=1.000 infl/bit in [0.4951,0.5047] (sd 0.0020)
+[study2] |m|=   1: a->t max|z|=4.38 chi2/df=1.003 infl/bit in [0.4931,0.5053] (sd 0.0020) | t->rand max|z|=5.25 chi2/df=1.005 infl/bit in [0.4950,0.5055] (sd 0.0020)
+[study2] |m|=  31: a->t max|z|=4.50 chi2/df=0.987 infl/bit in [0.4933,0.5040] (sd 0.0020) | t->rand max|z|=4.12 chi2/df=1.010 infl/bit in [0.4937,0.5064] (sd 0.0020)
+[study2] |m|=  32: a->t max|z|=4.38 chi2/df=1.012 infl/bit in [0.4955,0.5060] (sd 0.0020) | t->rand max|z|=4.38 chi2/df=0.999 infl/bit in [0.4943,0.5043] (sd 0.0020)
+[study2] |m|=  33: a->t max|z|=4.38 chi2/df=0.993 infl/bit in [0.4944,0.5048] (sd 0.0020) | t->rand max|z|=4.38 chi2/df=0.995 infl/bit in [0.4939,0.5045] (sd 0.0020)
+[study2] |m|=  55: a->t max|z|=5.00 chi2/df=0.989 infl/bit in [0.4948,0.5063] (sd 0.0020) | t->rand max|z|=4.62 chi2/df=0.994 infl/bit in [0.4939,0.5060] (sd 0.0020)
+[study2] |m|=  56: a->t max|z|=4.25 chi2/df=0.997 infl/bit in [0.4937,0.5056] (sd 0.0020) | t->rand max|z|=4.25 chi2/df=0.997 infl/bit in [0.4962,0.5048] (sd 0.0020)
+[study2] |m|=  57: a->t max|z|=4.62 chi2/df=1.010 infl/bit in [0.4950,0.5059] (sd 0.0020) | t->rand max|z|=4.12 chi2/df=0.997 infl/bit in [0.4947,0.5057] (sd 0.0020)
+[study2] |m|=  64: a->t max|z|=4.38 chi2/df=1.000 infl/bit in [0.4950,0.5055] (sd 0.0020) | t->rand max|z|=4.38 chi2/df=1.000 infl/bit in [0.4946,0.5048] (sd 0.0020)
+[study2] |m|=  65: a->t max|z|=4.62 chi2/df=1.012 infl/bit in [0.4954,0.5056] (sd 0.0020) | t->rand max|z|=4.12 chi2/df=0.991 infl/bit in [0.4929,0.5049] (sd 0.0020)
+[study2] |m|= 200: a->t max|z|=4.50 chi2/df=0.997 infl/bit in [0.4951,0.5051] (sd 0.0020) | t->rand max|z|=4.50 chi2/df=0.994 infl/bit in [0.4935,0.5049] (sd 0.0020)
+[study2] |m|=1000: a->t max|z|=4.50 chi2/df=1.000 infl/bit in [0.4926,0.5052] (sd 0.0020) | t->rand max|z|=4.25 chi2/df=0.996 infl/bit in [0.4946,0.5055] (sd 0.0020)
+[study3] SHA-256 (real)                                          n= 16384     7.1us | T1 max|z|=  2.95 log10p=   -1.9 | T2 log10p=   -1.9 | T3 max|z|=  4.12 log10p=   -4.7 | T6 min=  8003 | detected=False
+[study3] reduced rounds R=1                                      n= 16384   238.0us | T1 max|z|=107.48 log10p= -300.0 | T2 log10p= -300.0 | T3 max|z|= 64.64 log10p= -909.5 | T6 min=  1313 | detected=True
+[study3] reduced rounds R=2                                      n= 16384   248.2us | T1 max|z|=  2.69 log10p=   -0.0 | T2 log10p=   -0.0 | T3 max|z|= 64.20 log10p= -897.3 | T6 min=  8020 | detected=True
+[study3] reduced rounds R=3                                      n= 16384   256.2us | T1 max|z|=  3.12 log10p=   -0.0 | T2 log10p=   -0.2 | T3 max|z|=  4.59 log10p=   -5.7 | T6 min=  7992 | detected=False
+[study3] reduced rounds R=4                                      n= 16384   276.9us | T1 max|z|=  3.03 log10p=   -1.7 | T2 log10p=   -0.4 | T3 max|z|=  4.23 log10p=   -4.9 | T6 min=  7998 | detected=False
+[study3] reduced rounds R=6                                      n= 16384   285.8us | T1 max|z|=  2.72 log10p=   -0.2 | T2 log10p=   -0.8 | T3 max|z|=  4.58 log10p=   -5.6 | T6 min=  8018 | detected=False
+[study3] reduced rounds R=8                                      n= 16384   294.5us | T1 max|z|=  3.08 log10p=   -0.4 | T2 log10p=   -0.1 | T3 max|z|=  4.38 log10p=   -5.2 | T6 min=  7995 | detected=False
+[study3] reduced rounds R=12                                     n=  4096   337.3us | T1 max|z|=  2.53 log10p=   -0.1 | T2 log10p=   -0.0 | T3 max|z|=  4.16 log10p=   -4.8 | T6 min=  1967 | detected=False
+[study3] reduced rounds R=24                                     n=  4096   434.3us | T1 max|z|=  3.66 log10p=   -0.2 | T2 log10p=   -0.7 | T3 max|z|=  4.19 log10p=   -4.9 | T6 min=  1931 | detected=False
+[study3] 64 rounds, altered sigma0 rotations (near-miss)         n=  4096   740.0us | T1 max|z|=  2.88 log10p=   -0.2 | T2 log10p=   -0.0 | T3 max|z|=  4.50 log10p=   -5.5 | T6 min=  1956 | detected=False
+[study3] SHA-256 + planted linear bit (P[rand_0 = t_0] = 3/4)    n= 16384    10.2us | T1 max|z|=  2.95 log10p=   -0.3 | T2 log10p=   -1.1 | T3 max|z|= 96.36 log10p=-2018.6 | T6 min=  8003 | detected=True
+[study4] exhaustive: formula exact on 25 (w, r) instances up to w=16 (all counts match, TV matches to 1e-15)
+[study4] MC w=32: #{k<r}=290 predicted(mod model)=258 if-uniform=129; z(mod model)=2.00, z(uniform)=14.2
+[study4] real n: r = 2^128.346, TV = 2^-127.654 (BIP-340 footnote: 1.27*2^-128 = 2^-127.655); samples needed ~ 2^255.3
+# done

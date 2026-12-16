@@ -1,0 +1,10 @@
+name = "MaskedOracle"
+version = "0.1.0"
+defaultTargets = ["maskedoracle"]
+
+[[lean_lib]]
+name = "MaskedOracle"
+
+[[lean_exe]]
+name = "maskedoracle"
+root = "Main"

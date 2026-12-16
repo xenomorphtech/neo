@@ -1,0 +1,29 @@
+# run 2026-12-16 06:34:06 args={'n': 12, 'n3': 10, 'trials': 8, 'keys': 32, 'seed': 20260101, 'studies': '1,2,4', 'tag': 'smoke'}
+[study1] keys 32 (2.1s), samples 4096 (0.0s, 7.3 us/sample)
+[study1] T1 bit bias: max|z|=2.62 (expect ~3), chi2 p=0.494
+[study1] T2 byte chi2: total chi2=8155 df=8160 p=0.514; positions outside 0.1%-99.9% band: 0/32
+[study1] T3 rand x t bit-pair corr: max|z|=4.62 (expect ~4.71), frac|z|>3=0.0026 (0.0s)
+[study1] T3 rand x a bit-pair corr: max|z|=4.41, frac|z|>3=0.0020
+[study1] T3 rand x d bit-pair corr: max|z|=4.00, frac|z|>3=0.0025 (d from 32 keys)
+[study1] T3 t x a max|z|=4.59; t x d max|z|=4.88
+[study1] T3b byte-level affine rand x t: max|bias|=0.08008 max z=5.12 (expect ~4.25) over 8192 stats (2.7s)
+[study1] T6 stuck bits: min minority count=1964 at bit 120 (mean expectation ~1917); all bits take both values: True
+[study1] T5 serial (rand_i xor rand_i+1): max|z|=2.98, p=0.096
+[study1] T4 collisions: 0 (expected 7.2e-71)
+[study1] T1 per message length max|z|: {}
+[study2] |m|=   0: a->t max|z|=2.83 chi2/df=0.999 infl/bit in [0.4531,0.5303] (sd 0.0110) | t->rand max|z|=2.83 chi2/df=0.998 infl/bit in [0.4683,0.5474] (sd 0.0110)
+[study2] |m|=   1: a->t max|z|=2.83 chi2/df=1.001 infl/bit in [0.4692,0.5337] (sd 0.0110) | t->rand max|z|=2.83 chi2/df=0.997 infl/bit in [0.4683,0.5347] (sd 0.0110)
+[study2] |m|=  31: a->t max|z|=2.83 chi2/df=1.000 infl/bit in [0.4668,0.5347] (sd 0.0110) | t->rand max|z|=2.83 chi2/df=0.998 infl/bit in [0.4653,0.5327] (sd 0.0110)
+[study2] |m|=  32: a->t max|z|=2.83 chi2/df=1.000 infl/bit in [0.4736,0.5381] (sd 0.0110) | t->rand max|z|=2.83 chi2/df=0.995 infl/bit in [0.4727,0.5293] (sd 0.0110)
+[study2] |m|=  33: a->t max|z|=2.83 chi2/df=1.005 infl/bit in [0.4575,0.5322] (sd 0.0110) | t->rand max|z|=2.83 chi2/df=1.000 infl/bit in [0.4707,0.5288] (sd 0.0110)
+[study2] |m|=  55: a->t max|z|=2.83 chi2/df=1.001 infl/bit in [0.4702,0.5342] (sd 0.0110) | t->rand max|z|=2.83 chi2/df=0.995 infl/bit in [0.4551,0.5278] (sd 0.0110)
+[study2] |m|=  56: a->t max|z|=2.83 chi2/df=1.012 infl/bit in [0.4673,0.5332] (sd 0.0110) | t->rand max|z|=2.83 chi2/df=1.001 infl/bit in [0.4668,0.5308] (sd 0.0110)
+[study2] |m|=  57: a->t max|z|=2.83 chi2/df=1.003 infl/bit in [0.4658,0.5264] (sd 0.0110) | t->rand max|z|=2.83 chi2/df=1.000 infl/bit in [0.4673,0.5322] (sd 0.0110)
+[study2] |m|=  64: a->t max|z|=2.83 chi2/df=0.993 infl/bit in [0.4717,0.5303] (sd 0.0110) | t->rand max|z|=2.83 chi2/df=1.005 infl/bit in [0.4741,0.5273] (sd 0.0110)
+[study2] |m|=  65: a->t max|z|=2.83 chi2/df=0.992 infl/bit in [0.4702,0.5312] (sd 0.0110) | t->rand max|z|=2.83 chi2/df=1.005 infl/bit in [0.4663,0.5312] (sd 0.0110)
+[study2] |m|= 200: a->t max|z|=2.83 chi2/df=1.009 infl/bit in [0.4736,0.5259] (sd 0.0110) | t->rand max|z|=2.83 chi2/df=0.996 infl/bit in [0.4707,0.5317] (sd 0.0110)
+[study2] |m|=1000: a->t max|z|=2.83 chi2/df=1.009 infl/bit in [0.4683,0.5391] (sd 0.0110) | t->rand max|z|=2.83 chi2/df=0.999 infl/bit in [0.4634,0.5283] (sd 0.0110)
+[study4] exhaustive: formula exact on 25 (w, r) instances up to w=16 (all counts match, TV matches to 1e-15)
+[study4] MC w=32: #{k<r}=290 predicted(mod model)=258 if-uniform=129; z(mod model)=2.00, z(uniform)=14.2
+[study4] real n: r = 2^128.346, TV = 2^-127.654 (BIP-340 footnote: 1.27*2^-128 = 2^-127.655); samples needed ~ 2^255.3
+# done
