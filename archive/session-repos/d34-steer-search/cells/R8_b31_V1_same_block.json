@@ -1,0 +1,26 @@
+{
+  "R": 8,
+  "b": 31,
+  "layout": "V1",
+  "control": "same_block",
+  "status": "unsat",
+  "lower_bound": null,
+  "witness": null,
+  "queries": [
+    {
+      "bound": null,
+      "sat": false,
+      "seconds": 3.918100264854729e-05
+    }
+  ],
+  "model": "independent_xor_differences",
+  "cnf_sha256": "e4b497797bc538dbe0540983f6e1fddce0385a45dd49e458fbc9d07035b69486",
+  "variables": 13795,
+  "clauses": 42420,
+  "weight_positions": 2496,
+  "phase": "done",
+  "wall_seconds": 0.0935735700186342,
+  "cpu_seconds": 0.08751899999999999,
+  "budget_seconds": 10.0,
+  "exitcode": 0
+}

@@ -1,0 +1,129 @@
+{
+  "seed": 3544188950,
+  "measurements": [
+    {
+      "tag": "witness_R8_b0_V1",
+      "R": 8,
+      "b": 0,
+      "layout": "V1",
+      "N": 4194304,
+      "count": 0,
+      "probability": 0.0,
+      "interval95": [
+        0.0,
+        8.794970111690689e-07
+      ],
+      "W": 101,
+      "model_probability": 3.944304526105059e-31,
+      "lengths": [
+        32,
+        32
+      ],
+      "B": [
+        "59e06679",
+        "97ce9ab0",
+        "a5085139",
+        "0c46149e",
+        "7c365045",
+        "a7c03267",
+        "401ceef1",
+        "32c8bdc9",
+        "80000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000500"
+      ],
+      "B_prime": [
+        "1dc062f9",
+        "16cc9aa0",
+        "a5085139",
+        "0c46149f",
+        "381654c5",
+        "a7c03267",
+        "401ceef1",
+        "32c8bdc9",
+        "80000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000500"
+      ],
+      "input_difference": "modular",
+      "interpretation": "fixed chosen pair; no supremum estimate"
+    },
+    {
+      "tag": "same_block",
+      "R": 8,
+      "b": 0,
+      "N": 1048576,
+      "count": 0,
+      "probability": 0.0,
+      "interval95": [
+        0.0,
+        3.5179834035890408e-06
+      ],
+      "B": [
+        "1d0f774f",
+        "466f2afd",
+        "fdc60395",
+        "54462fdb",
+        "0634cf04",
+        "759d445d",
+        "526cd279",
+        "6d5e0f3a",
+        "80000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000500"
+      ],
+      "B_prime": [
+        "1d0f774f",
+        "466f2afd",
+        "fdc60395",
+        "54462fdb",
+        "0634cf04",
+        "759d445d",
+        "526cd279",
+        "6d5e0f3a",
+        "80000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000500"
+      ]
+    },
+    {
+      "tag": "random_pairs",
+      "R": 8,
+      "b": 0,
+      "N": 67108864,
+      "pairs": 65536,
+      "states_per_pair": 1024,
+      "count": 0,
+      "probability": 0.0,
+      "interval95": [
+        0.0,
+        5.496858585965173e-08
+      ],
+      "interval_note": "At zero hits, the binomial zero-hit upper bound also conservatively bounds the mean conditional rate for these independently sampled states and fixed pairs; rates need not be equal across pairs."
+    }
+  ],
+  "agreements": 0,
+  "scalar_verified": true,
+  "wall_seconds": 46.39864031900652,
+  "cpu_seconds": 46.252629174
+}

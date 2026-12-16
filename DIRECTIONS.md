@@ -184,6 +184,17 @@ the secret block **without controlling aux** (compare D1).
 non-negligible probability, feeding D1/D5; any T1–T6 theorem that silently depended on `P`
 being independent of `d`.
 
+**Follow-up, D4 × D3 (2026-12-16, `experiments/d4/REPORT.md` §9; `Neo/D4Cross.lean`).** The rung
+"hand-over to D5's SAT search seeded with the tweak difference" (Task 2 / §7 of the D4 report) is
+exhausted, and the combination with D3 that neither direction had run — the two related keys on
+*different* messages, i.e. D3's message freedom applied to D4's tweak difference in block 2 — is
+answered: exact (`R = 8` law, identical-nonce regime ends at exactly `R = 8`, no block pair gives
+agreement for `R ≤ 7`, same-message agreement impossible for `R ≤ 8`) and quantitative (proved optima
+of the difference model: steered cross-key collision at 2⁻¹⁰¹ / 2⁻⁹² for `R = 8`, 2⁻¹⁴⁸ for `R = 9`;
+from `R = 9` the family of input differences to block 2 has support 2⁶⁴). Reduction: *cross-key nonce
+collision with message freedom ⇐ a difference path of weight ≤ 92 for the 8-round compression with
+prescribed sparse input difference*. Key-recovery floor for the tweak stays at `R = 7`.
+
 ---
 
 ## D5. Right algebra, right tools: raise the ground-truth floor from R = 3 to the literature's limit

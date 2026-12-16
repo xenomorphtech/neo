@@ -239,8 +239,9 @@ model shadow of "two keys with the same x-only public key share a nonce".
 
 `sha256Round`, `schedule`, `rounds`, `compressR` are the *real* SHA-256 round function, message schedule and
 R-round Davies–Meyer compression on `BitVec 32`. Evaluation: `State` is a function type and the compiler
-eta-expands function-typed definitions, so `#eval` of `compressR` costs ≈ 64^R (see
-`experiments/d4/task_bxu6o776a.md` for the diagnosis); the module therefore also provides a list-state form
+eta-expands function-typed definitions, so `#eval` of `compressR` grows ≈ 8× per round (measured: 0.04 s
+at R = 3, 12 s at R = 6, 98 s at R = 7 — hence ≈ 10^10 s at R = 16; see `experiments/d4/task_bxu6o776a.md`
+for the diagnosis); the module therefore also provides a list-state form
 `compressL` with the theorem `compressL_eq : toFun (compressL s B R) = compressR s B R`, and
 `experiments/d4/lean_sanity.lean` evaluates it on the "abc" block: R = 7 → `4f0ce9e7 e6a9b87a … 80c0d569`,
 R = 16 → `1b0409f5 7bcc0e63 … 7a384f31`, both identical to `sha256_rounds.compress(rounds=R)`. (The schedule
@@ -423,5 +424,96 @@ of §2, is the honest "how far from 64" for the tweak family.
     ../../.venv/bin/python -W ignore reduced_round_study.py --logn 17 --keys 256 --deltas 1,2^31,2^255 --rounds 8,9,10,12,16,64 --variants fixedP_1bit_fixedm --tag d4_reduced_round_fixedm
     ../../.venv/bin/python -W ignore reduced_round_study.py --logn 20 --keys 256 --deltas 1 --rounds 8,9 --variants fixedP_1bit_fixedm,fixedP_1bit --tag d4_reduced_round_n20
     ../../.venv/bin/python -W ignore reduced_round_study.py --logn 19 --keys 256 --deltas 1,2^31 --rounds 8,9,10 --variants fixedP_1bit_sign,fixedP_1bit_sign_fixedm --tag d4_reduced_round_sign
-    cd ../.. && export PATH="$HOME/.elan/bin:$PATH" && lake build Neo.D4Tweak Neo.D4Reduced
+    cd ../.. && export PATH="$HOME/.elan/bin:$PATH" && lake build Neo.D4Tweak Neo.D4Reduced Neo.D4Cross
     lake env lean experiments/d4/lean_sanity.lean      # R=7/16 values + axioms, ~2 s
+
+## 9. Follow-up (D3 × D4): related keys across *different* messages
+
+Session of 2026-12-16 (Hermes; codex astra-6.3 for theory, sol-6.1 for measurement, briefs and logs in
+`archive/session-repos/d34-*`). Question: D4 above pairs the two related keys on the *same* message, and
+D5 §3 rules out local-collision characteristics because the nonce layout leaves "no message freedom".
+But D3 (REPORT §10, R1/R2) notes that the adversary may sign *different* messages under the two keys, and
+every message block after the chaining value `S₂` is attacker-chosen in all 16 words. So D3 × D4 is a
+**related-state, free-message-difference** setting in block 2: input state difference fixed by the tweak,
+`Δm` free, target `rand = rand'` (equal nonces across keys on different messages, hence `d` by
+`two_sig_recover`, which does not need the messages to agree). This is the one place the two directions
+could combine, and it had not been run.
+
+### 9.1 What is exact (Lean: `Neo/D4Cross.lean`, builds, 0 `sorry`, all 15 theorems on `propext,
+Classical.choice, Quot.sound` only; numerics N = 2¹⁶ agree)
+
+* `rounds_tweakBlock_eight`: after block 1 with `+α` in word 7, the two chaining values differ by **exactly**
+  `(α, 0, 0, 0, α, 0, 0, 0)` at `R = 8` (signed modular, for every base state and block; words 8–15 unread).
+* `rounds_tweakBlock_shift`: for `R = 9, 10, 11` words `(R−8, R−4)` differ by exactly `α`; from `R = 12` no
+  word is determined (astra Lemma 4, finite witnesses for `R = 12…64`).
+* `tweakBlock_entry_ne`: the identical-nonce regime of `tweak_nonce_eq_word7` ends at **exactly `R = 8`**;
+  `tweak_coincide`: for `R ≤ 7` both keys process *every* message list from the same state (`mdR_append` is
+  the abstract continuation identity, D3 R1).
+* Same message: agreement **impossible for `R ≤ 8`** (astra Lemmas 1–3: the six shifted output words of the
+  last step force `Δa, Δb, Δc, Δe, Δf, Δg` to vanish at its input, which back-propagates to `Δa[0] = α ≠ 0`;
+  also **unsat** in the difference model, cell `R8_b31_V1_same_block`). For `R ≥ 9` it is a fixed-block
+  collision with a prescribed difference — no freedom, ≈ `2^-256` (0 in 2²⁰ samples) — not a theorem.
+* **No block pair works for `R = 1…7`**, even with unrestricted round words (astra Lemma 2): `P_R = 0`.
+* `two_meas_fiber`: two measurements linked by a public relation `k' = f k` are compatible with exactly the
+  fibre of `k ↦ f k − a·k` (D3 Lemma 7 with the tweak term); `f = id` gives the unique pair (`two_meas_fiber_id`).
+
+### 9.2 What the free message difference buys (difference model, Lipmaa–Moriai-type addition rule verified
+exhaustively to width 7, `lmrule.py`; Ch/Maj exact identities; weight W = −log₂ p under independence)
+
+`P_R := sup over block pairs of Pr[agreement over uniform S₂]`. Minimum weight of a steered path from
+`(α,0,0,0,α,0,0,0)` to equal outputs, exact CNF (`d34-steer-search/cells`):
+
+| R | b | layout | optimum W | status |
+|---|---|---|---|---|
+| 8 | 0 | same length / different lengths | **101** | proved optimal (both) |
+| 8 | 31 | same length / different lengths | **92** | proved optimal (both) |
+| 9 | 31 | same length | **148** | proved optimal |
+| 9, 10 | 0 | — | ≥ 65 | lower bound (session killed at write-up) |
+| 8 | 0, 31 | "difference rides the shift register, re-injected at round 7 only" | **impossible** | unsat — parity: the forced pre-final difference is `H = α`, so `Δw₇ = −2α`, not a one-bit XOR (astra Lemma 3) |
+| 8 | 31 | same block | **unsat** | = §9.1 |
+
+Monte-Carlo at R = 8 with the optimal witness pattern: 0 agreements in 2²² states (95% bound `p ≤ 8.8·10^-7`;
+the model value 2⁻¹⁰¹ is far below any sampling floor, as expected). Greedy pattern search on 2¹⁸ states per
+cell: no gradient (all candidates score 0). Rig: 0/2¹⁸ agreements for every strategy at `R = 8..12`.
+
+**Reading.** The D3 freedom is real and quantifiable: it lowers the cross-key nonce-collision cost from
+≈ 2⁻²⁵⁶ (same block) to 2⁻⁹²…2⁻¹⁰¹ at `R = 8` and ≥ 2⁻¹⁴⁸ at `R = 9` — and that is all it does. It is not
+an attack (D4's key-recovery floor stays at `R = 7`); it is the honest statement of *how far* message freedom
+reaches: **155–164 bits of help at `R = 8`, fewer at every further round**, with the per-round cost rising
+fast (astra Lemma 7: `P_R ≤ 1/3 + (2/3)·4^-(32−b)` for `R ∈ {8, 9}`).
+
+### 9.3 Why nothing survives `R = 9` in the real layout: the known-difference horizon
+
+At `R = 9` block-1 word 8 is read, and its copy-1 value carries the public `ΔP₀ = ω`. The exact family of
+the block-1 output difference is `V = (Q+P, α, 0, 0, Q, α, 0, 0)` with `P, Q` given bit-level by carry runs,
+rotated signs and the Ch/Maj selectors (`d34-rig` REPORT; `d34-family-law` Lemma 1; checked on 98,304 rows).
+Its support is **exactly 2⁶⁴ at `b = 0`** (constructive: `A = E = all-ones` lets both heads range freely) and
+≥ 2⁵⁸ at `b = 31`; first-hand, 64,787 distinct vectors in 2¹⁶ samples, top mass 2⁻¹⁴. So from `R = 9` on the
+adversary who knows only public data cannot list the possible input differences to block 2 at any useful
+resolution: the "relation family" has no horizon beyond `D = 0` (family-law: last successful depth 0 for both
+`b`). Selecting among `q` public related keys helps only through `ω`: mean waiting time `2^32/G` for
+weight-`≤ w` `ω` (2³² for `w = 0`, 2¹⁷ for `w = 4`).
+
+### 9.4 Corrections made along the way
+
+The briefs asserted "same block ⇒ impossible because the round chain is a bijection". That is false as a
+theorem (`compress` is not injective: at `R = 1` word `b` of the output is `2·b`); astra found the error
+independently and *proved* the statement for `R ≤ 8` by other means; a `CORRECTION.md` was committed into all
+four session repos mid-run. Two brief expectations were also wrong and reported as such by the sessions: the
+linearised-Ch/Maj control does **not** produce frequent agreements (the modular additions remain), and summed
+local weights are a model score, not a probability (astra Lemma 8: the round reuses `t1`, so independence
+fails). The steer-search session was killed by the provider's content filter at the write-up stage, after all
+experiments; its cells are archived and the numbers above are read from them.
+
+### 9.5 Status against DIRECTIONS
+
+D4's escalation ladder is now exhausted: the statistical rung ended at seven diffusion rounds (§2), the
+differential-search rung seeded with the tweak difference is answered for the only layout where it could
+matter (`R = 8`: 2⁻⁹²; `R = 9`: ≥ 2⁻¹⁴⁸) and is structurally closed beyond by the 2⁶⁴ family. The reduction
+to write down is: *cross-key nonce collision with message freedom ⇐ a difference path of weight ≤ 92 for
+the 8-round Davies–Meyer compression with prescribed sparse input difference* — a property of the real
+SHA-256 compression, not of the construction.
+
+Files: `Neo/D4Cross.lean`; `archive/session-repos/d34-{steer-theory,steer-search,rig,family-law}/`
+(REPORT.md, RESULTS.md, code, cells, run.log each); `_coordination-d34/` (brief correction, addition-rule
+verifier, F1/F2 sanity, axioms check).

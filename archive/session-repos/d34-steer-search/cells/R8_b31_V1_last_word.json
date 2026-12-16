@@ -1,0 +1,25 @@
+{
+  "R": 8,
+  "b": 31,
+  "layout": "V1",
+  "control": "last_word",
+  "status": "unsat",
+  "lower_bound": null,
+  "witness": null,
+  "queries": [
+    {
+      "bound": null,
+      "sat": false,
+      "seconds": 4.388397792354226e-05
+    }
+  ],
+  "model": "independent_xor_differences",
+  "phase": "done",
+  "wall_seconds": 0.08614304900402203,
+  "cpu_seconds": 0.08342899999999999,
+  "variables": 13795,
+  "clauses": 42388,
+  "weight_positions": 2496,
+  "budget_seconds": 30.0,
+  "exitcode": 0
+}

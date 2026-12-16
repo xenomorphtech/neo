@@ -1,0 +1,3821 @@
+OpenAI Codex v0.177.4
+--------
+workdir: /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 01a27d2c-aab9-7442-8cea-1fcd93ce6e07
+--------
+user
+# Pure mathematics: the exact law of a word-wise modular difference one and two rounds after a one-bit modular change meets a known word-wise XOR change in an ARX step
+
+You are a mathematician. Work only inside this git repository; read only files in it (`arxref.py` is the
+reference module; run `python arxref.py` first — it must pass its self-test). Do NOT use web search.
+Python: `/home/sdancer/neo/.venv/bin/python` (numpy, sympy). Commit as you go. No reductions, lattice
+computations or long searches need to be run: exhaustive checks at reduced word width (write a
+width-parametrised copy of the step, n = 6..12 bits, all base words) and Monte-Carlo at 32 bits
+(N ≤ 2^21) are enough. Treat everything as mathematics about the given map; no external product,
+protocol or standard names.
+
+## The step
+
+State S = (a, b, c, d, e, f, g, h) of 8 words; one round with block word w and constant k:
+
+    S1 = e▷6 ⊕ e▷11 ⊕ e▷25      Ch = (e ∧ f) ⊕ (¬e ∧ g)      t1 = h + S1 + Ch + k + w
+    S0 = a▷2 ⊕ a▷13 ⊕ a▷22      Maj = (a∧b) ⊕ (a∧c) ⊕ (b∧c)   t2 = S0 + Maj
+    (a,b,c,d,e,f,g,h) ↦ (t1 + t2, a, b, c, d + t1, e, f, g)          (sums mod 2^n; ▷ = rotate right)
+
+## Setting
+
+Two copies of the state before a round. Copy 1 differs from copy 0 by +α (mod 2^n, α = 2^b) in words a
+and e only; the other six words agree. The block word of this round is w in copy 0 and w ⊕ ω in copy 1,
+where w and ω are known constants (so Ω := (w ⊕ ω) − w mod 2^n is a known constant), and the base
+words x := e and y := a of copy 0 are uniform and unknown. Everything is word-wise mod 2^n. Take
+b = 0 and b = n − 1 first, then general b.
+
+After the round, words b and f differ by exactly +α and words c, d, g, h agree (prove it), while
+
+    E := e' − e = [Σ1(x+α) − Σ1(x)] + [Ch(x+α, f, g) − Ch(x, f, g)] + Ω,
+    A := a' − a = (t1' − t1) + [Σ0(y+α) − Σ0(y)] + [Maj(y+α, b, c) − Maj(y, b, c)],
+
+with t1' − t1 = [Σ1(x+α) − Σ1(x)] + [Ch(x+α, f, g) − Ch(x, f, g)] + Ω (h agrees).
+
+## Questions
+
+Q1 (one round, exact joint law). Express E and A as functions of the base words (and the public
+constants). Show that the dependence on x reduces to: the carry/borrow run at bit b (its length r has
+probability 2^−r, r ≥ 0, up to the width), the bits of Σ1(x) at the ≤ 3(1 + r) rotated positions of the
+run, and the bit b of f ⊕ g; similarly for y with Σ0 and the bit b of b ⊕ c. Give an exact algorithm
+(dynamic programming over bit positions, or a transfer matrix as used for carry chains) that computes,
+for given (n, b, Ω): the number of possible pairs (A, E), the probability of the most likely pair, and
+the total mass of the top-k pairs for k = 4, 16, 64. Give closed forms for the dominant terms (the
+no-carry case) and for the most likely value of A ⊕ E (as a function of b and Ω).
+
+Q2 (two rounds). One more round follows with equal block words (ω = 0) in that round. After it, which
+words still differ by exactly +α, and what are the support size and the top masses of the pair of
+free words? Same algorithm, same tables.
+
+Q3 (horizon). After D further rounds, how do the support size and the top probability scale with D?
+Conclude the largest D for which an observer who knows only public data can list a set of ≤ 2^16
+candidate difference vectors whose total probability is ≥ 1/2 (give the numbers for b = 0 and b = n−1).
+
+Q4 (selection among candidates). If ω is not given but the observer may choose among q independent
+candidates (ω uniform in 2^n each): the exact probability that some candidate has Hamming weight ≤ w
+(w = 0, 1, 2, 4), the expected q needed for each, and the probability that some candidate makes the
+most likely value of Q1 have probability ≥ 2^−k (k = 4, 8).
+
+## Validation (mandatory)
+
+Exhaustive at n = 6, 8, 10 over all base words (x, y, b, c, f, g — note h does not matter): the
+empirical joint law of (A, E) must match Q1 exactly. At n = 32, N = 2^21 Monte-Carlo: the top masses
+within their binomial error bars. Put the numbers in `RESULTS.md`.
+
+## Deliverables
+
+`REPORT.md` (numbered lemmas with proofs; exact vs sampled clearly marked), `family.py` (the algorithm),
+`RESULTS.md`, `results.json`.
+
+codex
+I’ll run the reference self-test first, then check which parts of the proposed law follow from the step and which depend on how the base words are distributed.
+exec
+/usr/bin/zsh -lc '/home/sdancer/neo/.venv/bin/python arxref.py' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 12ms:
+arxref.self_test: all assertions passed
+
+exec
+/usr/bin/zsh -lc 'git status --short --branch && git ls-files && cat arxref.py' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+## master
+.model
+PROMPT.md
+arxref.py
+lmrule.py
+"""Reference module: a 256-bit-state ARX compression function and a two-block iteration (pure math).
+
+State  S        : 8 words of 32 bits, (a, b, c, d, e, f, g, h).
+Block  B        : 16 words of 32 bits.
+Round r (no feed-forward):
+    S1 = e rotr 6 ^ e rotr 11 ^ e rotr 25          Ch  = (e & f) ^ (~e & g)
+    t1 = h + S1 + Ch + K[r] + w[r]                  (mod 2^32)
+    S0 = a rotr 2 ^ a rotr 13 ^ a rotr 22          Maj = (a & b) ^ (a & c) ^ (b & c)
+    t2 = S0 + Maj                                   (mod 2^32)
+    (a, b, c, d, e, f, g, h) -> (t1 + t2, a, b, c, d + t1, e, f, g)
+Schedule (words 16..63):
+    w[t] = w[t-16] + (w[t-15] rotr 7 ^ w[t-15] rotr 18 ^ w[t-15] >> 3)
+                  + w[t-7]  + (w[t-2] rotr 17 ^ w[t-2] rotr 19 ^ w[t-2] >> 10)     (mod 2^32)
+Davies-Meyer feed-forward:  compress(S, B, R) = rounds(S, B, R) + S   (word-wise mod 2^32).
+Two-block iteration:       out(S, B1, B2, R) = compress(compress(S, B1, R), B2, R).
+Padding of an L-byte payload (0 <= L <= 55) into one block: payload words, then 0x80000000,
+zero words, and the bit length (prefix + L) * 8 in word 15, where `prefix` bytes were hashed
+before the payload (default 128 = two leading blocks).
+`K`, `IV` are the standard public constants. Everything here is computation about this map.
+"""
+import numpy as np
+
+K = [0x428A2F98, 0x71374491, 0xB5C0FBCF, 0xE9B5DBA5, 0x3956C25B, 0x59F111F1, 0x923F82A4, 0xAB1C5ED5,
+     0xD807AA98, 0x12835B01, 0x243185BE, 0x550C7DC3, 0x72BE5D74, 0x80DEB1FE, 0x9BDC06A7, 0xC19BF174,
+     0xE49B69C1, 0xEFBE4786, 0x0FC19DC6, 0x240CA1CC, 0x2DE92C6F, 0x4A7484AA, 0x5CB0A9DC, 0x76F988DA,
+     0x983E5152, 0xA831C66D, 0xB00327C8, 0xBF597FC7, 0xC6E00BF3, 0xD5A79147, 0x06CA6351, 0x14292967,
+     0x27B70A85, 0x2E1B2138, 0x4D2C6DFC, 0x53380D13, 0x650A7354, 0x766A0ABB, 0x81C2C92E, 0x92722C85,
+     0xA2BFE8A1, 0xA81A664B, 0xC24B8B70, 0xC76C51A3, 0xD192E819, 0xD6990624, 0xF40E3585, 0x106AA070,
+     0x19A4C116, 0x1E376C08, 0x2748774C, 0x34B0BCB5, 0x391C0CB3, 0x4ED8AA4A, 0x5B9CCA4F, 0x682E6FF3,
+     0x748F82EE, 0x78A5636F, 0x84C87814, 0x8CC70208, 0x90BEFFFA, 0xA4506CEB, 0xBEF9A3F7, 0xC67178F2]
+IV = [0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19]
+KNP = np.array(K, dtype=np.uint32)
+
+# ---------- scalar (python ints) ----------
+M32 = 0xFFFFFFFF
+
+
+def rotr(x, n):
+    return ((x >> n) | (x << (32 - n))) & M32
+
+
+def schedule(w):
+    w = list(w)
+    for t in range(16, 64):
+        s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >> 3)
+        s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >> 10)
+        w.append((w[t - 16] + s0 + w[t - 7] + s1) & M32)
+    return w
+
+
+def rounds(S, B, R):
+    w = schedule(B)
+    a, b, c, d, e, f, g, h = S
+    for t in range(R):
+        S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)
+        ch = (e & f) ^ (~e & g)
+        t1 = (h + S1 + ch + K[t] + w[t]) & M32
+        S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)
+        maj = (a & b) ^ (a & c) ^ (b & c)
+        t2 = (S0 + maj) & M32
+        a, b, c, d, e, f, g, h = (t1 + t2) & M32, a, b, c, (d + t1) & M32, e, f, g
+    return [a, b, c, d, e, f, g, h]
+
+
+def compress(S, B, R):
+    return [(x + y) & M32 for x, y in zip(rounds(S, B, R), S)]
+
+
+def inverse_rounds(Sout, B, R):
+    """Invert R rounds given the block (the round chain is a bijection of the state)."""
+    w = schedule(B)
+    A, Bc, C, D, E, F, G, H = Sout
+    for t in reversed(range(R)):
+        # new = (t1 + t2, a, b, c, d + t1, e, f, g)  =>  old a,b,c = new[1..3], old e,f,g = new[5..7]
+        a, b, c, e, f, g = Bc, C, D, F, G, H
+        t1 = (A - _t2(a, b, c)) & M32
+        d = (E - t1) & M32
+        S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)
+        ch = (e & f) ^ (~e & g)
+        h = (t1 - S1 - ch - K[t] - w[t]) & M32
+        A, Bc, C, D, E, F, G, H = a, b, c, d, e, f, g, h
+    return [A, Bc, C, D, E, F, G, H]
+
+
+def _t2(a, b, c):
+    S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)
+    return (S0 + ((a & b) ^ (a & c) ^ (b & c))) & M32
+
+
+# ---------- numpy (uint32), vectorised over a leading axis ----------
+def _rotr(x, n):
+    return (x >> np.uint32(n)) | (x << np.uint32(32 - n))
+
+
+def compress_np(S, B, R):
+    """S: (..., 8) uint32 ; B: (..., 16) uint32 (broadcastable). Returns (..., 8) uint32."""
+    w = [B[..., i] for i in range(16)]
+    for t in range(16, min(64, R)):
+        s0 = _rotr(w[t - 15], 7) ^ _rotr(w[t - 15], 18) ^ (w[t - 15] >> np.uint32(3))
+        s1 = _rotr(w[t - 2], 17) ^ _rotr(w[t - 2], 19) ^ (w[t - 2] >> np.uint32(10))
+        w.append(w[t - 16] + s0 + w[t - 7] + s1)
+    a, b, c, d, e, f, g, h = [S[..., i] for i in range(8)]
+    for t in range(R):
+        S1 = _rotr(e, 6) ^ _rotr(e, 11) ^ _rotr(e, 25)
+        ch = (e & f) ^ (~e & g)
+        t1 = h + S1 + ch + KNP[t] + w[t]
+        S0 = _rotr(a, 2) ^ _rotr(a, 13) ^ _rotr(a, 22)
+        maj = (a & b) ^ (a & c) ^ (b & c)
+        t2 = S0 + maj
+        a, b, c, d, e, f, g, h = (t1 + t2), a, b, c, (d + t1), e, f, g
+    out = np.stack([a, b, c, d, e, f, g, h], axis=-1)
+    return out + S
+
+
+def two_block_np(S, B1, B2, R):
+    return compress_np(compress_np(S, B1, R), B2, R)
+
+
+def payload_block(payload: bytes, prefix: int = 128) -> list:
+    """Pad a 0..55-byte payload into one 16-word block; `prefix` bytes were hashed before it
+    (the length word is (prefix + L) * 8)."""
+    assert 0 <= len(payload) <= 55
+    data = payload + b"\x80" + b"\x00" * (55 - len(payload)) + ((len(payload) + prefix) * 8).to_bytes(8, "big")
+    assert len(data) == 64
+    return [int.from_bytes(data[i:i + 4], "big") for i in range(0, 64, 4)]
+
+
+def words_to_bytes(Wd) -> bytes:
+    return b"".join(int(x).to_bytes(4, "big") for x in Wd)
+
+
+def bytes_to_words(data: bytes) -> list:
+    return [int.from_bytes(data[i:i + 4], "big") for i in range(0, len(data), 4)]
+
+
+def self_test():
+    import hashlib
+    msg1 = bytes(range(64)); pay = b"hello world, this is a payload of 32 by"
+    out = compress(compress(IV, bytes_to_words(msg1), 64), payload_block(pay, prefix=64), 64)
+    assert words_to_bytes(out) == hashlib.sha256(msg1 + pay).digest(), "R=64 mismatch vs hashlib"
+    Sn = np.array([IV], dtype=np.uint32)
+    B1 = np.array([bytes_to_words(msg1)], dtype=np.uint32)
+    B2 = np.array([payload_block(pay, prefix=64)], dtype=np.uint32)
+    assert np.array_equal(two_block_np(Sn, B1, B2, 64)[0].astype(np.int64), np.array(out, dtype=np.int64))
+    for R in (1, 7, 8, 16, 23, 24, 40):
+        assert np.array_equal(two_block_np(Sn, B1, B2, R)[0].astype(np.int64),
+                              np.array(compress(compress(IV, bytes_to_words(msg1), R), payload_block(pay, prefix=64), R))), R
+    # round chain is a bijection: inverse_rounds inverts rounds
+    for R in (1, 8, 17, 40):
+        S = [0x01020304, 0x11121314, 0x21222324, 0x31323334, 0x41424344, 0x51525354, 0x61626364, 0x71727374]
+        assert inverse_rounds(rounds(S, bytes_to_words(msg1), R), bytes_to_words(msg1), R) == S, R
+    rng = np.random.default_rng(1); N = 1 << 12
+    S = rng.integers(0, 2**32, size=(N, 8), dtype=np.uint64).astype(np.uint32)
+    B = rng.integers(0, 2**32, size=(N, 16), dtype=np.uint64).astype(np.uint32)
+    B2 = B.copy(); B2[:, 7] = B[:, 7] + np.uint32(1)
+    d = (compress_np(S, B2, 8).astype(np.int64) - compress_np(S, B, 8).astype(np.int64)) % 2**32
+    assert np.array_equal(d, np.broadcast_to(np.array([1, 0, 0, 0, 1, 0, 0, 0]), d.shape)), "R=8 difference law"
+    Sd = d.astype(np.uint32)
+    for R in (8, 9, 10, 11, 12):
+        assert not np.any(np.all(compress_np(S + Sd, B, R) == compress_np(S, B, R), axis=1)), R
+    assert np.array_equal(compress_np(S[:64], B[:64], 8).astype(np.int64), np.array([compress(list(map(int, s)), list(map(int, b)), 8) for s, b in zip(S[:64], B[:64])], dtype=np.int64))
+    print("arxref.self_test: all assertions passed")
+
+
+if __name__ == "__main__":
+    self_test()
+
+exec
+/usr/bin/zsh -lc 'cat PROMPT.md && git log -3 --oneline && pwd' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+# Pure mathematics: the exact law of a word-wise modular difference one and two rounds after a one-bit modular change meets a known word-wise XOR change in an ARX step
+
+You are a mathematician. Work only inside this git repository; read only files in it (`arxref.py` is the
+reference module; run `python arxref.py` first — it must pass its self-test). Do NOT use web search.
+Python: `/home/sdancer/neo/.venv/bin/python` (numpy, sympy). Commit as you go. No reductions, lattice
+computations or long searches need to be run: exhaustive checks at reduced word width (write a
+width-parametrised copy of the step, n = 6..12 bits, all base words) and Monte-Carlo at 32 bits
+(N ≤ 2^21) are enough. Treat everything as mathematics about the given map; no external product,
+protocol or standard names.
+
+## The step
+
+State S = (a, b, c, d, e, f, g, h) of 8 words; one round with block word w and constant k:
+
+    S1 = e▷6 ⊕ e▷11 ⊕ e▷25      Ch = (e ∧ f) ⊕ (¬e ∧ g)      t1 = h + S1 + Ch + k + w
+    S0 = a▷2 ⊕ a▷13 ⊕ a▷22      Maj = (a∧b) ⊕ (a∧c) ⊕ (b∧c)   t2 = S0 + Maj
+    (a,b,c,d,e,f,g,h) ↦ (t1 + t2, a, b, c, d + t1, e, f, g)          (sums mod 2^n; ▷ = rotate right)
+
+## Setting
+
+Two copies of the state before a round. Copy 1 differs from copy 0 by +α (mod 2^n, α = 2^b) in words a
+and e only; the other six words agree. The block word of this round is w in copy 0 and w ⊕ ω in copy 1,
+where w and ω are known constants (so Ω := (w ⊕ ω) − w mod 2^n is a known constant), and the base
+words x := e and y := a of copy 0 are uniform and unknown. Everything is word-wise mod 2^n. Take
+b = 0 and b = n − 1 first, then general b.
+
+After the round, words b and f differ by exactly +α and words c, d, g, h agree (prove it), while
+
+    E := e' − e = [Σ1(x+α) − Σ1(x)] + [Ch(x+α, f, g) − Ch(x, f, g)] + Ω,
+    A := a' − a = (t1' − t1) + [Σ0(y+α) − Σ0(y)] + [Maj(y+α, b, c) − Maj(y, b, c)],
+
+with t1' − t1 = [Σ1(x+α) − Σ1(x)] + [Ch(x+α, f, g) − Ch(x, f, g)] + Ω (h agrees).
+
+## Questions
+
+Q1 (one round, exact joint law). Express E and A as functions of the base words (and the public
+constants). Show that the dependence on x reduces to: the carry/borrow run at bit b (its length r has
+probability 2^−r, r ≥ 0, up to the width), the bits of Σ1(x) at the ≤ 3(1 + r) rotated positions of the
+run, and the bit b of f ⊕ g; similarly for y with Σ0 and the bit b of b ⊕ c. Give an exact algorithm
+(dynamic programming over bit positions, or a transfer matrix as used for carry chains) that computes,
+for given (n, b, Ω): the number of possible pairs (A, E), the probability of the most likely pair, and
+the total mass of the top-k pairs for k = 4, 16, 64. Give closed forms for the dominant terms (the
+no-carry case) and for the most likely value of A ⊕ E (as a function of b and Ω).
+
+Q2 (two rounds). One more round follows with equal block words (ω = 0) in that round. After it, which
+words still differ by exactly +α, and what are the support size and the top masses of the pair of
+free words? Same algorithm, same tables.
+
+Q3 (horizon). After D further rounds, how do the support size and the top probability scale with D?
+Conclude the largest D for which an observer who knows only public data can list a set of ≤ 2^16
+candidate difference vectors whose total probability is ≥ 1/2 (give the numbers for b = 0 and b = n−1).
+
+Q4 (selection among candidates). If ω is not given but the observer may choose among q independent
+candidates (ω uniform in 2^n each): the exact probability that some candidate has Hamming weight ≤ w
+(w = 0, 1, 2, 4), the expected q needed for each, and the probability that some candidate makes the
+most likely value of Q1 have probability ≥ 2^−k (k = 4, 8).
+
+## Validation (mandatory)
+
+Exhaustive at n = 6, 8, 10 over all base words (x, y, b, c, f, g — note h does not matter): the
+empirical joint law of (A, E) must match Q1 exactly. At n = 32, N = 2^21 Monte-Carlo: the top masses
+within their binomial error bars. Put the numbers in `RESULTS.md`.
+
+## Deliverables
+
+`REPORT.md` (numbered lemmas with proofs; exact vs sampled clearly marked), `family.py` (the algorithm),
+`RESULTS.md`, `results.json`.
+6df1cd4 reference module, addition rule, brief
+/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+
+exec
+/usr/bin/zsh -lc "git status --short; /home/sdancer/neo/.venv/bin/python - <<'PY'
+for R in [(6,11,25),(2,13,22)]:
+ for L in range(1,33):
+  d=((1<<L)-1)
+  mask=0
+  for j in R: mask"'^=(d>>j|d<<(32-j))%(1<<32)
+  rows={}; peak=0; cnt=[]
+  for i in range(32):
+   if mask>>i&1 and i<31:
+    r=sum(1<<((i+j)%32) for j in R)>>L
+    cnt.append(r)
+  def rank(c):
+   basis={}
+   for v in c:
+    while v:
+     if v.bit_length() in basis: v''^=basis[v.bit_length()]
+     else: basis[v.bit_length()]=v;break
+   return len(basis)
+  p=max(rank(cnt[:j])+rank(cnt[j:])-rank(cnt) for j in range(33))
+  print(L,len(cnt),rank(cnt),p)
+PY' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+1 3 3 0
+2 6 6 0
+3 9 9 0
+4 12 12 0
+5 15 15 0
+6 15 15 0
+7 16 16 0
+8 17 17 0
+9 18 18 0
+10 19 19 0
+11 21 20 1
+12 22 19 3
+13 23 18 5
+14 22 17 5
+15 19 16 3
+16 16 15 1
+17 13 13 0
+18 10 10 0
+19 9 8 0
+20 10 7 0
+21 11 6 0
+22 12 5 0
+23 13 4 0
+24 14 3 0
+25 14 2 0
+26 15 1 0
+27 16 0 0
+28 19 0 0
+29 22 0 0
+30 25 0 0
+31 28 0 0
+32 31 0 0
+1 3 3 0
+2 5 5 0
+3 8 8 0
+4 11 11 0
+5 14 13 1
+6 17 15 2
+7 20 17 3
+8 23 19 4
+9 26 21 5
+10 27 20 7
+11 28 20 8
+12 27 19 8
+13 25 18 7
+14 22 17 5
+15 19 15 4
+16 16 13 3
+17 13 11 2
+18 10 9 1
+19 7 7 0
+20 4 4 0
+21 3 2 0
+22 3 1 0
+23 4 0 0
+24 7 0 0
+25 10 0 0
+26 13 0 0
+27 16 0 0
+28 19 0 0
+29 22 0 0
+30 25 0 0
+31 28 0 0
+32 31 0 0
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python - <<'PY'
+for R in [(6,11,25),(2,13,22)]:
+ for b in range(32):
+  p=0
+  for L in range(1,33-b):
+   d=((1<<L)-1)<<b
+   mask=0
+   for j in R: mask"'^=(d>>j|d<<(32-j))%(1<<32)
+   rows={}
+   for i in range(31):
+    if mask>>i&1:
+     v=sum(1<<((i+j)%32) for j in R)&~d
+     while v:
+      if v.bit_length() in rows:v''^=rows[v.bit_length()]
+      else: rows[v.bit_length()]=v; break
+   p+=2**len(rows)
+  print(b,p)
+PY' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+0 3127372
+1 3635275
+2 3895370
+3 4026185
+4 4091688
+5 4124451
+6 2303558
+7 2580548
+8 2568000
+9 2584344
+10 3108612
+11 4138280
+12 4121864
+13 4089032
+14 4121672
+15 3039816
+16 2429512
+17 2396744
+18 2527816
+19 2888264
+20 2085448
+21 1559112
+22 1034568
+23 510248
+24 248100
+25 234056
+26 102984
+27 37448
+28 4680
+29 584
+30 72
+31 8
+0 5854152
+1 6902723
+2 9698470
+3 9698533
+4 9698532
+5 9698531
+6 9698530
+7 9698529
+8 9698528
+9 9696479
+10 6902750
+11 5854140
+12 6902708
+13 6552712
+14 7076936
+15 9042504
+16 9531976
+17 9646664
+18 9644616
+19 9521480
+20 9259304
+21 8735012
+22 7688776
+23 5591624
+24 1397320
+25 348744
+26 86600
+27 21064
+28 4680
+29 584
+30 72
+31 8
+
+exec
+/usr/bin/zsh -lc 'git status --short' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+codex
+The self-test passed. I found two issues in the proposed reduction. The carry probability given in the prompt is a tail probability, and the choice term can depend on the order of the two bits even when their XOR is fixed. I’ll prove the corrected law and use independent uniform base words for the tables, matching the requested exhaustive check.
+exec
+/usr/bin/zsh -lc 'ls -la' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+total 36
+drwxrwxr-x 3 sdancer sdancer 4096 Dec 16 11:46 .
+drwxrwxr-x 6 sdancer sdancer 4096 Dec 16 11:46 ..
+drwxrwxr-x 7 sdancer sdancer 4096 Dec 16 11:47 .git
+-rw-rw-r-- 1 sdancer sdancer   14 Dec 16 11:46 .model
+-rw-rw-r-- 1 sdancer sdancer 4243 Dec 16 11:46 PROMPT.md
+-rw-rw-r-- 1 sdancer sdancer 7824 Dec 16 11:46 arxref.py
+-rw-rw-r-- 1 sdancer sdancer 2677 Dec 16 11:46 lmrule.py
+
+exec
+/usr/bin/zsh -lc 'git status --short' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+exec
+/usr/bin/zsh -lc 'git status --short' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+exec
+/usr/bin/zsh -lc 'git status --short' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+exec
+/usr/bin/zsh -lc 'git status --short' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+exec
+/usr/bin/zsh -lc 'git status --short' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+exec
+/usr/bin/zsh -lc "cat > family.py <<'PY'
+\"\"\"Exact integer transfer for word differences. All tuples use the order (A,E).\"\"\"
+from collections import Counter, defaultdict
+from functools import cache
+from heapq import heappush, heappop
+from itertools import product
+from math import comb
+
+import numpy as np
+
+LEFT = (6, 11, 25)
+RIGHT = (2, 13, 22)
+TOP = (1, 4, 16, 64)
+
+
+def sigma(x, n, rotations):
+    mask = (1 << n) - 1
+    result = 0
+    for r in rotations:
+        r %= n
+        result "'^= ((x >> r) | (x << (n - r))) & mask
+    return result
+
+
+def ch(e, f, g):
+    return (e & f) ''^ (~e & g)
+
+
+def maj(a, b, c):
+    return (a & b) ''^ (a & c) ''^ (b & c)
+
+
+def step(state, w, k, n):
+    a, b, c, d, e, f, g, h = state
+    mask = (1 << n) - 1
+    t = (h + sigma(e, n, LEFT) + ch(e, f, g) + k + w) & mask
+    return ((t + sigma(a, n, RIGHT) + maj(a, b, c)) & mask,
+            a, b, c, (d + t) & mask, e, f, g)
+
+
+def pivots(n, run, rotations):
+    """Basis for the free part of Sigma restricted to the affected bits."""
+    affected = sigma(run, n, rotations)
+    basis = [0] * n
+    for i in range(n):
+        if run >> i & 1:
+            continue
+        col = sigma(1 << i, n, rotations) & affected
+        while col:
+            j = (col & -col).bit_length() - 1
+            if not basis[j]:
+                basis[j] = col
+                break
+            col ''^= basis[j]
+    return affected, basis
+
+
+class Transfer:
+    """LSB-first weighted nondeterministic bit transducer for one summand."""
+
+    def __init__(self, n, b, left):
+        assert 0 <= b < n
+        self.n = n
+        self.edges = [None]  # leaf
+        self.total = [1]
+        self.bound = [1]
+        self.full = [True]
+        self._ids = {}
+        rotations = LEFT if left else RIGHT
+        s = 2 if left else 1
+        roots = Counter()
+        for length in range(1, n - b + 1):
+            end = b + length
+            run = ((1 << length) - 1) << b
+            affected, basis = pivots(n, run, rotations)
+            rank = sum(map(bool, basis))
+            for overflow in range(1 + int(end == n)):
+                fixed = run if overflow else run ''^ (1 << (end - 1))
+                sign = sigma(fixed, n, rotations) & affected
+
+                @cache
+                def walk(i, signs, carry):
+                    if i == n:
+                        return 0
+                    q = [Counter(), Counter()]
+                    digits = (0,)
+                    if b <= i < end:
+                        if left:
+                            digits = (-1, 0, 0, 1)
+                        else:
+                            digits = (0, -1 if fixed >> i & 1 else 1)
+                    for v in ((signs, signs ''^ basis[i]) if basis[i] else (signs,)):
+                        t = carry + ((affected >> i) & 1) - 2 * ((v >> i) & 1)
+                        for h in digits:
+                            z = t + h
+                            q[z & 1][walk(i+1, v & ~(1 << i), z >> 1)] += 1
+                    return self.node(q)
+
+                roots[walk(0, sign, 0)] += 1 << ((1+s)*(n-length) - rank)
+                walk.cache_clear()
+        self.roots = tuple(roots.items())
+        self.den = 1 << ((1+s)*n)
+        assert self.mass(self.roots) == self.den
+        del self._ids
+
+    def node(self, branches):
+        key = tuple(tuple(sorted(v.items())) for v in branches)
+        if key not in self._ids:
+            self._ids[key] = len(self.edges)
+            self.edges.append(key)
+            self.total.append(sum(map(self.mass, key)))
+            self.bound.append(max(map(self.upper, key)))
+            self.full.append(all(any(self.full[i] for i, _ in v) for v in key))
+        return self._ids[key]
+
+    def mass(self, v):
+        return sum(w*self.total[i] for i, w in v)
+
+    def upper(self, v):
+        return sum(w*self.bound[i] for i, w in v)
+
+    def advance(self, v, bit):
+        out = defaultdict(int)
+        for i, w in v:
+            for j, a in self.edges[i][bit]:
+                out[j] += w*a
+        return tuple(out.items())
+
+    def support(self):
+        @cache
+        def count(nodes, depth):
+            if any(self.full[i] for i in nodes):
+                return 1 << depth
+            if not nodes:
+                return 0
+            return sum(count(frozenset(j for i in nodes for j, _ in self.edges[i][bit]),
+                             depth-1) for bit in range(2))
+        ans = count(frozenset(i for i, _ in self.roots), self.n)
+        count.cache_clear()
+        return ans
+
+    def top(self, k=64):
+        todo = [(-self.upper(self.roots), 0, 0, self.roots)]
+        out = []
+        while todo and len(out) < k:
+            neg, depth, prefix, v = heappop(todo)
+            if -depth == self.n:
+                out.append((-neg, prefix))
+                continue
+            for bit in range(2):
+                child = self.advance(v, bit)
+                if child:
+                    heappush(todo, (-self.upper(child), depth-1, prefix | bit << -depth, child))
+        return out
+
+    def counts(self):
+        """Dense expansion only for small widths."""
+        return [self.count(x) for x in range(1 << self.n)]
+
+    def count(self, x):
+        v = self.roots
+        for i in range(self.n):
+            v = self.advance(v, (x >> i) & 1)
+        return self.mass(v)
+
+
+def stats(top, den, support):
+    return dict(support=support, denominator=den,
+                counts={str(k): sum(t[0] for t in top[:k]) for k in TOP},
+                mass={str(k): sum(t[0] for t in top[:k])/den for k in TOP})
+
+
+def one_round(n, b, omega=0, k=65536):
+    """omega here and throughout is the modular offset Omega."""
+    u, v = Transfer(n, b, True), Transfer(n, b, False)
+    k = min(k, 1 << (2*n))
+    # Best-first traversal of sorted rows of the product table.
+    lu, lv = u.top(k), v.top(k)
+    heap = [(-x*lv[0][0], i, 0) for i, (x, _) in enumerate(lu)]
+    from heapq import heapify
+    heapify(heap)
+    top = []
+    mask = (1 << n)-1
+    while heap and len(top) < k:
+        neg, i, j = heappop(heap)
+        e = (omega + lu[i][1]) & mask
+        top.append((-neg, (e+lv[j][1]) & mask, e))
+        if j+1 < len(lv):
+            heappush(heap, (-lu[i][0]*lv[j+1][0], i, j+1))
+    den = u.den*v.den
+    su, sv = u.support(), v.support()
+    result = stats(top, den, su*sv)
+    result.update(factors=[su, sv], list_size=len(top),
+                  list_count=sum(x[0] for x in top), list_mass=sum(x[0] for x in top)/den)
+    return result, top[:64]
+PY
+/home/sdancer/neo/.venv/bin/python -B -u - <<'"'PY'
+import family as f,time
+for left in [True,False]:
+ t=time.time();v=f.Transfer(32,0,left); print(len(v.edges),time.time()-t,v.support())
+ print(v.top(64)[:3],time.time()-t)
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 1267ms:
+6789 0.1561727523803711 4294967296
+[(2555747692025051720447043000, 69205888), (2555747692025045908745121208, 69206144), (2555747692008104604291034552, 4225761408)] 0.38164234161376953
+41388 0.4399709701538086 4294967296
+[(614891469153850710, 1073216512), (614891469153850710, 1073216513), (614891469153850710, 1074267136)] 0.907590389251709
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python - <<'PY'
+p='family.py'
+s=open(p).read().replace('    def top(self, k=64):','    def ranked(self):').replace('        out = []\\n        while todo and len(out) < k:', '        while todo:').replace('                out.append((-neg, prefix))','                yield -neg, prefix').replace('        return out\\n\\n    def counts','\\n    def top(self, k=64):\\n        from itertools import islice\\n        return list(islice(self.ranked(), k))\\n\\n    def counts')
+s=s[:s.index('    lu, lv =')] + '''    iu, iv = u.ranked(), v.ranked()
+    lu, lv = [next(iu)], [next(iv)]
+    heap = [(-lu[0][0]*lv[0][0], 0, 0)]
+    top = []
+    mask = (1 << n)-1
+    while heap and len(top) < k:
+        neg, i, j = heappop(heap)
+        e = (omega + lu[i][1]) & mask
+        top.append((-neg, (e+lv[j][1]) & mask, e))
+        if j == 0:
+            row = next(iu, None)
+            if row:
+                lu.append(row)
+                heappush(heap, (-row[0]*lv[0][0], i+1, 0))
+        if j+1 == len(lv):
+            col = next(iv, None)
+            if col:
+                lv.append(col)
+        if j+1 < len(lv):
+            heappush(heap, (-lu[i][0]*lv[j+1][0], i, j+1))
+''' + s[s.index('    den = u.den'):]
+open(p,'w').write(s)
+PY
+/home/sdancer/neo/.venv/bin/python -Bu - <<'PY'
+import family as f,time
+for b in (31,0):
+ t=time.time(); print(f.one_round(32,b)[0],time.time()-t)
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 13115ms:
+{'support': 256, 'denominator': 1461501637330902918203684832716283019655932542976, 'counts': {'1': 5708990770823839524233143877797980545530986496, '4': 22835963083295358096932575511191922182123945984, '16': 91343852333181432387730302044767688728495783936, '64': 365375409332725729550921208179070754913983135744}, 'mass': {'1': 0.00390625, '4': 0.015625, '16': 0.0625, '64': 0.25}, 'factors': [16, 16], 'list_size': 256, 'list_count': 1461501637330902918203684832716283019655932542976, 'list_mass': 1.0} 0.005323171615600586
+{'support': 18446744073709551616, 'denominator': 1461501637330902918203684832716283019655932542976, 'counts': {'1': 1571507453135847234185575151953666082950530000, '4': 6286029812543388936742300607814664331802120000, '16': 25144119250090176355493811825849888389192858880, '64': 100576476997159123477759201296167716633176827904}, 'mass': {'1': 0.0010752690335714195, '4': 0.004301076134285678, '16': 0.01720430453708566, '64': 0.06881721814615203}, 'factors': [4294967296, 4294967296], 'list_size': 65536, 'list_count': 923623606765625314267079453901596759701247664128, 'list_mass': 0.6319689168822361} 13.107067823410034
+
+codex
+The exact one-round calculation gives all \(2^{64}\) pairs for the low-bit change and 256 equally likely pairs for the high-bit change at 32 bits. The best \(2^{16}\) lists cover about 63.20% and 100%, respectively. I’ll check these results against direct evaluations of the step and track which first-round differences remain in the second round.
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python -B - <<'PY'
+from family import *
+for b in (0,31):
+ u,v=Transfer(32,b,True),Transfer(32,b,False)
+ for m in (u,v):
+  print('L',[(round(x*m.total[i]/m.den,7),round(x*m.bound[i]/m.den,9)) for i,x in m.roots][:12])
+ c=Counter()
+ for (x,e),(y,t) in product(u.top(64),v.top(64)):
+  c[((e+t)&0xffffffff)"'^e]+=x*y
+ print([(hex(i),x/u.den/v.den) for i,x in c.most_common(10)])
+PY' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 1218ms:
+L [(0.5, 0.25), (0.25, 0.0625), (0.125, 0.015625), (0.0625, 0.00390625), (0.03125, 0.000976562), (0.015625, 0.000244141), (0.0078125, 6.1035e-05), (0.0039062, 1.5259e-05), (0.0019531, 3.815e-06), (0.0009766, 9.54e-07), (0.0004883, 2.38e-07), (0.0002441, 6e-08)]
+L [(0.5, 0.25), (0.25, 0.0625), (0.125, 0.015625), (0.0625, 0.00390625), (0.03125, 0.000976562), (0.015625, 0.000244141), (0.0078125, 6.1035e-05), (0.0039062, 1.5259e-05), (0.0019531, 3.815e-06), (0.0009766, 9.54e-07), (0.0004883, 2.38e-07), (0.0002441, 6e-08)]
+[('0x40080400', 0.01868493778455911), ('0x4037fc00', 0.01868493778455911), ('0xc0080400', 0.01868493778455789), ('0xc037fc00', 0.01868493778455789), ('0x4007fc00', 0.018684937783539482), ('0x40380400', 0.018684937783539482), ('0xc007fc00', 0.018684937783538257), ('0xc0380400', 0.018684937783538257), ('0x40080401', 0.010492412092978558), ('0x4037fc01', 0.010492412092978558)]
+L [(1.0, 0.5)]
+L [(1.0, 0.5)]
+[('0x20040200', 0.0625), ('0xa0040200', 0.0625), ('0x2003fe00', 0.0625), ('0xa003fe00', 0.0625), ('0x201c0200', 0.0625), ('0xa01c0200', 0.0625), ('0x201bfe00', 0.0625), ('0xa01bfe00', 0.0625), ('0x60040200', 0.0625), ('0xe0040200', 0.0625)]
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python -B - <<'PY'
+from family import *
+u,v=Transfer(32,0,True),Transfer(32,0,False)
+for m in (u,v):
+ l=m.top(2049)
+ for k in (16,64,256,512,1024,2048): print(k,sum(x for x,_ in l[:k])/m.den,l[k][0]/m.den)
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 14835ms:
+16 0.38914497864323827 0.016385047735624617
+64 0.5605481335117741 0.0010080654028570305
+256 0.69457347064032 0.0005120336718391733
+512 0.763154671949985 3.150850534440049e-05
+1024 0.778789551668151 2.763315569610366e-05
+2048 0.8060910052168715 2.3757806047799022e-05
+16 0.5333333333425495 0.002083333334970424
+64 0.6333333334114286 0.002083333334667259
+256 0.7833333336008081 0.00013020833468620674
+512 0.8166666672203368 0.0001302083337577643
+1024 0.8677083341870382 6.917317758355546e-05
+2048 0.8916666685688006 8.138022171995884e-06
+
+exec
+/usr/bin/zsh -lc "cat >> family.py <<'PY'
+
+
+def xor_count(u, v, omega, z):
+    \"\"\"Sum U(e-Omega)*V(z-2*(z&e)) over e. Track the carry into e.\"\"\"
+    n = u.n
+    active = z & ((1 << (n-1))-1)
+
+    @cache
+    def rec(i, j, carry, depth):
+        if depth == n:
+            return 1
+        count = 0
+        # t_i = z_i plus carry from subtracting 2*(z&e)
+        oc, tc = carry
+        t = tc + (z >> depth & 1)
+        for x, branch in enumerate(u.edges[i]):
+            e = oc + x
+            nxt = e >> 1, (t >> 1) - (e & (active >> depth) & 1)
+            for a, wa in branch:
+                for b, wb in v.edges[j][t & 1]:
+                    count += wa*wb*rec(a, b, nxt, depth+1)
+        return count
+
+    # Once no remaining bit of e is required the suffix sum separates.
+    @cache
+    def suffix(j, t):
+        if not j:
+            return 1
+        return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+
+    total = sum(wa*wb*rec(a, b, (omega, 0), 0)
+                for a, wa in u.roots for b, wb in v.roots)
+    rec.cache_clear()
+    suffix.cache_clear()
+    return total
+
+
+def xor_modes(u, v, omega=0):
+    \"\"\"Certify a finite shortlist by bounding all omitted terms, then sum exactly.\"\"\"
+    from itertools import islice
+    mask = (1 << u.n)-1
+    iu, iv = u.ranked(), v.ranked()
+    lu, lv = [], []
+    while True:
+        lu.extend(islice(iu, max(512, len(lu))))
+        lv.extend(islice(iv, max(257, len(lv))))
+        c = Counter()
+        for (x, a), (y, t) in product(lu, lv[:-1]):
+            e = (omega+a) & mask
+            c[((e+t) & mask) "'^ e] += x*y
+        s = sum(x for x, _ in lu)
+        bound = (u.den-s)*lv[0][0] + s*lv[-1][0]
+        if bound < max(c.values(), default=0):
+            break
+        if s == u.den and sum(y for y, _ in lv) == v.den:
+            for x, a in lu:
+                e = (omega+a) & mask
+                c[((e+lv[-1][1]) & mask) ''^ e] += x*lv[-1][0]
+            bound = 0
+            break
+    best = max(c.values())
+    scores = {}
+    for z, lower in c.most_common():
+        if lower + bound < best:
+            break
+        scores[z] = xor_count(u, v, omega, z) if bound else lower
+        best = max(scores[z], best)
+    return dict(modes=sorted(z for z, val in scores.items() if val == best),
+                count=best, probability=best/(u.den*v.den))
+PY
+sed -i '"'/def rec(i, j, carry, depth):/a\\        if active >> depth == 0:\\n            return u.total[i]*suffix(j, (z >> depth) + carry[1])' family.py
+/home/sdancer/neo/.venv/bin/python -B -u - <<'PY'
+from family import *
+import time
+for b in (31,0):
+ u,v=Transfer(32,b,True),Transfer(32,b,False)
+ t=time.time();print(xor_modes(u,v),time.time()-t)
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+exec
+/usr/bin/zsh -lc 'git status --short' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+?? family.py
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python -B - <<'PY'
+from family import *
+for n in (6,8,10,12):
+ for b in (0,n-1):
+  print(n,b,[Transfer(n,b,s).support() for s in (True,False)])
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 10ms:
+6 0 [64, 64]
+6 5 [4, 8]
+8 0 [256, 256]
+8 7 [8, 16]
+10 0 [1024, 1024]
+10 9 [8, 4]
+12 0 [4096, 4096]
+12 11 [8, 8]
+
+exec
+/usr/bin/zsh -lc "cat >> family.py <<'PY'
+
+
+def brute_first(n, b, omega=0):
+    \"\"\"Exhaustive paired steps with multiplicities for the untouched input bits.\"\"\"
+    size, alpha = 1 << n, 1 << b
+    mask = size-1
+    hist = np.zeros((2, size), dtype=np.int64)
+    words = np.arange(size, dtype=np.int64)
+    changed = (words+alpha) & mask
+    for run in np.unique(words "'^ changed):
+        ids = words[(words ''^ changed) == run]
+        aux = words[(words & ~int(run)) == 0]
+        weight = (size//len(aux))**2
+        # x and y are aligned only to evaluate both independent histograms at once.
+        batch = max(1, (1 << 18)//(len(ids)*len(aux)))
+        for i in range(0, len(aux), batch):
+            x = ids[:, None, None]
+            z = (x+alpha) & mask
+            f = aux[None, :, None]
+            g = aux[None, None, i:i+batch]
+            old = step((x, f, g, 0, x, f, g, 0), 0, 17, n)
+            new = step((z, f, g, 0, z, f, g, 0), omega, 17, n)
+            d = [(j-h) & mask for j, h in zip(new, old)]
+            assert all(np.all(d[j] == target) for j, target in
+                       zip((1, 2, 3, 5, 6, 7), (alpha, 0, 0, alpha, 0, 0)))
+            hist[0] += weight*np.bincount(d[4].ravel(), minlength=size)
+            hist[1] += weight*np.bincount(((d[0]-d[4]) & mask).ravel(), minlength=size)
+    assert np.all(hist.sum(axis=1) == size**3)
+    return hist
+
+
+def validate_first(n, b, omega):
+    u, v = Transfer(n, b, True), Transfer(n, b, False)
+    l, r = brute_first(n, b, omega)
+    size = 1 << n
+    assert np.array_equal(l, np.roll(u.counts(), omega))
+    assert np.array_equal(r, np.array(v.counts())*size)
+    # The Cartesian product gives all size**6 tuples, even above int64.
+    if n <= 10:
+        joint = l[:, None]*r[None, :]
+        assert joint.sum() == size**6
+        exact, top = one_round(n, b, omega, 64)
+        assert np.count_nonzero(joint) == exact['"'support']
+        biggest = np.sort(joint.ravel())[-64:][::-1]
+        assert list(biggest[biggest > 0]) == [w*size for w, _, _ in top]
+        e, t = np.ogrid[:size, :size]
+        z = np.zeros(size, dtype=np.int64)
+        np.add.at(z, ((e+t) % size) "'^ e, joint)
+        modes = xor_modes(u, v, omega)
+        assert modes['"'count']*size == z.max()
+        assert modes['modes'] == np.flatnonzero(z == z.max()).tolist()
+    return int(np.count_nonzero(l)*np.count_nonzero(r))
+PY
+/home/sdancer/neo/.venv/bin/python -B -u - <<'PY'
+from family import *
+for n in (6,8,10):
+ for b in range(n):
+  print(n,b,validate_first(n,b,17))
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 761ms:
+6 0 4096
+6 1 3968
+6 2 2688
+6 3 720
+6 4 384
+6 5 32
+8 0 65536
+8 1 42496
+8 2 34816
+8 3 30688
+8 4 20736
+8 5 8160
+8 6 2560
+8 7 128
+10 0 1048576
+10 1 327660
+10 2 137514
+10 3 63104
+10 4 24576
+10 5 5376
+10 6 2816
+10 7 576
+10 8 192
+10 9 32
+
+exec
+/usr/bin/zsh -lc "git add family.py && git commit -m 'Implement weighted bit transfers, XOR mode certificates and exhaustive first-step checks'" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+[master 9283bde] Implement weighted bit transfers, XOR mode certificates and exhaustive first-step checks
+ 1 file changed, 327 insertions(+)
+ create mode 100644 family.py
+
+codex
+The exhaustive first-round checks passed for every bit position at 6, 8, and 10 bits. I counted untouched input bits by multiplicity and combined the two independent histograms, so the 10-bit check covers all \(2^{60}\) tuples. For round two, I’ll report both the newly computed pair and the full vector, which still contains the first pair.
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python -B -u - <<'PY'
+import time
+from family import *
+u,v=Transfer(32,0,True),Transfer(32,0,False)
+t=time.time()
+for z in [0x40080400,0x4037fc00]:
+ print(hex(z),xor_count(u,v,0,z),time.time()-t)
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python -B -u - <<'PY'
+import time
+from family import *
+u,v=Transfer(32,0,True),Transfer(32,0,False)
+for m in (u,v):
+ q=m.roots
+ for i in range(32):
+  print(len(q),end=' ')
+  q=m.advance(q,0)
+ print()
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 603ms:
+32 48 50 55 68 87 122 182 223 255 295 295 295 297 298 297 296 295 294 291 276 142 69 42 29 21 15 11 9 7 5 3 
+32 43 48 66 102 167 282 481 816 1359 1360 1422 1550 1806 1710 1854 1734 1866 1740 1869 717 716 459 202 73 40 23 14 9 6 4 3 
+
+ exited 130 in 31245ms:
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 237, in xor_count
+    total = sum(wa*wb*rec(a, b, (omega, 0), 0)
+                for a, wa in u.roots for b, wb in v.roots)
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 237, in <genexpr>
+    total = sum(wa*wb*rec(a, b, (omega, 0), 0)
+                      ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 227, in rec
+    count += wa*wb*rec(a, b, nxt, depth+1)
+                   ~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 227, in rec
+    count += wa*wb*rec(a, b, nxt, depth+1)
+                   ~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 227, in rec
+    count += wa*wb*rec(a, b, nxt, depth+1)
+                   ~~~^^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 12 more times]
+KeyboardInterrupt
+
+ exited 130 in 193937ms:
+{'modes': [537132544, 537133568, 538705408, 538706432, 1610874368, 1610875392, 1612447232, 1612448256, 2684616192, 2684617216, 2686189056, 2686190080, 3758358016, 3758359040, 3759930880, 3759931904], 'count': 91343852333181432387730302044767688728495783936, 'probability': 0.0625} 0.00039124488830566406
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 272, in xor_modes
+    scores[z] = xor_count(u, v, omega, z) if bound else lower
+                ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 239, in xor_count
+    rec.cache_clear()
+    ~~~~~~~~~~~~~~~^^
+KeyboardInterrupt
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python - <<'PY'
+p='family.py'
+s=open(p).read()
+s=s[:s.index('    @cache\\n    def rec')] + '''    @cache
+    def project(i, carry, target, selected):
+        if not selected:
+            return u.total[i]
+        return sum(w*project(j, (carry+x) >> 1, target >> 1, selected >> 1)
+                   for x, branch in enumerate(u.edges[i])
+                   if not ((carry+x) "'^ target) & selected & 1
+                   for j, w in branch)
+
+    @cache
+    def suffix(j, t):
+        if not j:
+            return 1
+        return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+
+    total = 0
+    sub = active
+    while True:
+        t = (z-2*sub) % (1 << n)
+        left = sum(w*project(i, omega, sub, active) for i, w in u.roots)
+        if left:
+            total += left*sum(w*suffix(j, t) for j, w in v.roots)
+        if sub == 0:
+            break
+        sub = (sub-1) & active
+    project.cache_clear()
+'"''' + s[s.index('    suffix.cache_clear()'):]
+open(p,'w').write(s)
+PY
+/home/sdancer/neo/.venv/bin/python -B -u - <<'PY'
+from family import *
+import time
+u,v=Transfer(32,0,True),Transfer(32,0,False)
+t=time.time()
+for z in [0x40080400,0x4037fc00]:
+ print(hex(z),xor_count(u,v,0,z),time.time()-t)
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python - <<'PY'
+p='family.py'
+s=open(p).read().replace('def xor_count(u, v, omega, z):','def xor_count(u, v, omega, z, shortlist=(), incumbent=0):')
+s=s.replace('    total = 0\\n    sub = active','''    if shortlist and active.bit_count() > 6:
+        # Each listed t selects at most one submask. Bound all other t together.
+        bound = u.den*shortlist[-1][0]
+        for w, t in shortlist[:-1]:
+            sub = ((z-t) % (1 << n)) >> 1
+            if not ((z-t) & 1 or sub & ~active):
+                bound += (w-shortlist[-1][0])*sum(
+                    h*project(i, omega, sub, active) for i, h in u.roots)
+        if bound < incumbent:
+            project.cache_clear()
+            return 0
+    total = 0
+    sub = active''')
+s=s.replace('    for z, lower in c.most_common():\\n        if lower + bound < best:\\n            break\\n        scores[z] = xor_count(u, v, omega, z) if bound else lower','''    viable = [z for z, w in c.items() if w+bound >= best]
+    for z in sorted(viable, key=lambda z: (z.bit_count(), -c[z])):
+        if c[z]+bound < best:
+            continue
+        scores[z] = xor_count(u, v, omega, z, lv[:33], best) if bound else c[z]''')
+open(p,'w').write(s)
+PY
+/home/sdancer/neo/.venv/bin/python -B -u - <<'PY'
+from family import *
+import time
+u,v=Transfer(32,0,True),Transfer(32,0,False)
+t=time.time()
+print(xor_modes(u,v),time.time()-t)
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 10908ms:
+{'modes': [1074267136], 'count': 48716721246368371112261552815110976862086884864, 'probability': 0.033333333334705166} 10.190638542175293
+
+ exited 130 in 61384ms:
+0x40080400 48716721246368371112261552815110976862086884864 0.16557574272155762
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 233, in xor_count
+    bound += (w-shortlist[-1][0])*sum(
+              ~~~~~~~~~~~~~~~~~~~^~~~~
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 233, in <genexpr>
+    bound += (w-shortlist[-1][0])*sum(
+                    ~~~~~~~~~^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in suffix
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in <genexpr>
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+                 ~~~~~~^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in suffix
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in <genexpr>
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+                 ~~~~~~^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in suffix
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in <genexpr>
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+                 ~~~~~~^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in suffix
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in <genexpr>
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+                 ~~~~~~^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in suffix
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in <genexpr>
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+                 ~~~~~~^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in suffix
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in <genexpr>
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+                 ~~~~~~^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in suffix
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in <genexpr>
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+                 ~~~~~~^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in suffix
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in <genexpr>
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+                 ~~~~~~^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in suffix
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in <genexpr>
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+                 ~~~~~~^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in suffix
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in <genexpr>
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+                 ~~~~~~^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in suffix
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 225, in <genexpr>
+    return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+                 ~~~~~~^^^^^^^^^^^
+  File "/home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law/family.py", line 221, in suffix
+    @cache
+    
+KeyboardInterrupt
+
+exec
+/usr/bin/zsh -lc "cat >> family.py <<'PY'
+
+
+def _interval(lo, end):
+    \"\"\"Disjoint aligned binary blocks [start,start+2**d).\"\"\"
+    while lo < end:
+        width = (end-lo).bit_length()-1
+        if lo:
+            width = min(width, (lo & -lo).bit_length()-1)
+        yield lo, width
+        lo += 1 << width
+
+
+def _sum_masks(size, offsets, masks, weights):
+    \"\"\"Add uniform subset sums, eliminating one bit of the mask at a time.\"\"\"
+    rows, ids = np.unique(masks, return_inverse=True)
+    tab = np.bincount((ids.reshape(masks.shape)*size + offsets).ravel(),
+                      weights=weights.ravel(), minlength=len(rows)*size)
+    # All partial counts are nonnegative integers <= 2**(4*n), n<=12 here.
+    tab = tab.reshape(-1, size).astype(np.int64)
+    while rows[-1]:
+        bit = 1 << (int(rows[-1]).bit_length()-1)
+        pos = rows.searchsorted(bit)
+        out, idx = np.unique(np.concatenate([rows[:pos], rows[pos:]-bit]),
+                             return_inverse=True)
+        t = np.zeros((len(out), size), dtype=np.int64)
+        t[idx[:pos]] = tab[:pos]
+        t[idx[pos:]] += tab[pos:] + np.roll(tab[pos:], bit, axis=1)
+        rows, tab = out, t
+    return tab[0]
+
+
+def left_two(n, b, omega):
+    \"\"\"Count (E1,E2) over x,f,g,u where u is the new base e.\"\"\"
+    size, alpha = 1 << n, 1 << b
+    mask = size-1
+    u = np.arange(size, dtype=np.int64)
+    sig = sigma(u, n, LEFT)
+    blocks = defaultdict(list)
+    for x in range(size):
+        xp = (x+alpha) & mask
+        run = x "'^ xp
+        length = run.bit_count()
+        limit = 1 << length
+        flip = (x & run) >> b
+        # On the run, d = (F xor flip) - (G xor flip).
+        for d in range(1-limit, limit):
+            e = (omega + int(sig[xp]-sig[x]) + d*alpha) & mask
+            for lo, width in _interval(max(0, d), min(limit, limit+d)):
+                free = (mask ''^ run) | (((1 << width)-1) << b)
+                f0 = ((lo ''^ flip) << b) & ~free
+                blocks[e].append((x, xp, f0, free, n-length, n-length+width))
+    pop = np.array([i.bit_count() for i in range(size)])
+    out = np.zeros((size, size), dtype=np.int64)
+    for e, configs in blocks.items():
+        up = (u+e) & mask
+        # For a free bit of f, the coefficient is u_i-u'"'_i.
+        for j in range(0, len(configs), 256):
+            x, xp, f0, free, unused, nf = np.array(configs[j:j+256]).T[:, :, None]
+            variable = free & (u "'^ up)
+            offset = (sig[up]-sig + ch(up, xp, f0)-ch(u, x, f0)
+                      - (variable & up)) & mask
+            weights = 1 << (unused+nf-pop[variable])
+            out[e] += _sum_masks(size, offset, variable, weights)
+    assert out.sum() == size**4
+    return out
+
+
+def right_two(n, b, es, full):
+    """Count T2 over y,B,C,v for each fixed E1. Optionally keep A1 as well."""
+    size, alpha = 1 << n, 1 << b
+    mask = size-1
+    v = np.arange(size, dtype=np.int64)
+    sig = sigma(v, n, RIGHT)
+    pop = np.array([i.bit_count() for i in range(size)])
+    shape = (len(es), size, size) if full else (len(es), size)
+    out = np.zeros(shape, dtype=np.int64)
+    # For fixed y, B xor C is independent of B. Group y by the flipped digits.
+    groups = defaultdict(list)
+    for y in range(size):
+        yp = (y+alpha) & mask
+        run = y ''^ yp
+        groups[run, y & run].append(sig[yp]-sig[y])
+    for (run, y), shifts in groups.items():
+        # T1'"'s majority part is subset-y with subset contained in run.
+        sub = v[v & ~run == 0]
+        t1 = np.bincount(((np.array(shifts)[:, None]+sub-y) & mask).ravel(),
+                         minlength=size) * (size//len(sub))
+        avalues = np.flatnonzero(np.roll(t1, es[0])) if len(es) == 1 else v
+        for a in avalues:
+            m = t1[(a-es) & mask]
+            if not m.any():
+                continue
+            vp = (v+a) & mask
+            # Outside run y can be set to zero, since B is fair.
+            before, after = v "'^ y, vp ''^ (y ''^ run)
+            variable = before ''^ after
+            offset = (sig[vp]-sig + (vp & (y ''^ run)) - (v & y)
+                      - (variable & before)) & mask
+            row = _sum_masks(size, offset, variable, 1 << (n-pop[variable]))
+            target = out[:, a, :] if full else out
+            nz = np.flatnonzero(m)
+            if len(nz) < size//4:
+                target[nz] += m[nz, None]*row
+            else:
+                target += m[:, None]*row
+    assert np.all(out.reshape(len(es), -1).sum(axis=1) == size**4)
+    return out
+
+
+def two_round(n, b, omega=0, full=False):
+    """Exact reduced-width pair law. With full=True also count whole vectors."""
+    assert 1 <= n <= 12
+    size = 1 << n
+    left = left_two(n, b, omega)
+    es = np.flatnonzero(left.sum(axis=1))
+    left = left[es]
+    right = right_two(n, b, es, full)
+    ans = {}
+    if full:
+        best = []
+        support = 0
+        for row, slab in zip(left, right):
+            r = slab.ravel()
+            support += int(np.count_nonzero(row))*int(np.count_nonzero(r))
+            x = sorted(map(int, row), reverse=True)[:64]
+            y = list(map(int, np.partition(r, -min(64, len(r)))[-64:]))
+            best = sorted(best + [(a*t,) for a in x for t in y], reverse=True)[:64]
+        ans['"'vector'] = stats(best, size**8, support)
+        right = right.sum(axis=1)
+    # Split into limbs when an int64 may overflow.
+    if n <= 7:
+        joint = left.T @ right
+    else:
+        joint = np.zeros((size, size), dtype=object)
+        width = (62-n)//2
+        for i in range(0, 4*n+1, width):
+            a = (left >> i) & ((1 << width)-1)
+            if not a.any():
+                continue
+            for j in range(0, 4*n+1, width):
+                c = (right >> j) & ((1 << width)-1)
+                if c.any():
+                    joint += (a.T @ c).astype(object) * (1 << (i+j))
+    assert joint.sum() == size**8
+    indices = np.argpartition(joint.ravel(), -min(64, size**2))[-64:]
+    top = sorted(((int(joint.flat[i]), int((i//size+i%size) % size), int(i//size))
+                  for i in indices), reverse=True)
+    ans['pair'] = stats(top, size**8, int(np.count_nonzero(joint)))
+    ans['mode'] = top[0][1:]
+    return ans
+PY
+/home/sdancer/neo/.venv/bin/python -Bu - <<'PY'
+from family import *
+import time
+for n in (6,8,10):
+ for b in (n-1,0):
+  t=time.time()
+  print(n,b,two_round(n,b,full=n<=8 or b"'!=0),time.time()-t)
+PY' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+exec
+/usr/bin/zsh -lc "git status --short; /home/sdancer/neo/.venv/bin/python -B - <<'PY'
+from family import *
+for n in [2,3,4]:
+ s=1<<n
+ for b in range(n):
+  for omega in [0,3]:
+   left=left_two(n,b,omega)
+   es=np.arange(s)
+   right=right_two(n,b,es,True)
+   ref=np.zeros_like(left)
+   ref2=np.zeros_like(right)
+   y,f,g,v=np.indices((s,)*4).reshape(4,-1)
+   z=(y+2**b)%s
+   e=(omega+sigma(z,n,LEFT)-sigma(y,n,LEFT)+ch(z,f,g)-ch(y,f,g))%s
+   p=(v+e)%s
+   de=(sigma(p,n,LEFT)-sigma(v,n,LEFT)+ch(p,z,f)-ch(v,y,f))%s
+   np.add.at(ref,(e,de),1)
+   assert np.array_equal(ref,left)
+   for k in es:
+    a=(k+sigma(z,n,RIGHT)-sigma(y,n,RIGHT)+maj(z,f,g)-maj(y,f,g))%s
+    q=(v+a)%s
+    dt=(sigma(q,n,RIGHT)-sigma(v,n,RIGHT)+maj(q,z,f)-maj(v,y,f))%s
+    np.add.at(ref2[k],(a,dt),1)
+   assert np.array_equal(ref2,right)
+ print(n,'pass')
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 2101ms:
+ M family.py
+2 pass
+3 pass
+4 pass
+
+ succeeded in 59436ms:
+6 5 {'vector': {'support': 131072, 'denominator': 281474976710656, 'counts': {'1': 8996782080, '4': 35987128320, '16': 143948513280, '64': 561189486592}, 'mass': {'1': 3.196299076080322e-05, '4': 0.0001278519630432129, '16': 0.0005114078521728516, '64': 0.0019937455654144287}}, 'pair': {'support': 4096, 'denominator': 281474976710656, 'counts': {'1': 153678249984, '4': 614712999936, '16': 2456385748992, '64': 9279276843008}, 'mass': {'1': 0.0005459748208522797, '4': 0.0021838992834091187, '16': 0.008726835250854492, '64': 0.03296661376953125}}, 'mode': (54, 54)} 0.023146629333496094
+6 0 {'vector': {'support': 16474752, 'denominator': 281474976710656, 'counts': {'1': 6317445120, '4': 25269780480, '16': 100669341696, '64': 374641569792}, 'mass': {'1': 2.2444073692895472e-05, '4': 8.977629477158189e-05, '16': 0.0003576493472792208, '64': 0.001330994229647331}}, 'pair': {'support': 4096, 'denominator': 281474976710656, 'counts': {'1': 154637550080, '4': 604983396352, '16': 2308411663616, '64': 8832553081344}, 'mass': {'1': 0.0005493829394254135, '4': 0.0021493327876669355, '16': 0.008201125693631184, '64': 0.03137953215082234}}, 'mode': (48, 47)} 0.30710792541503906
+8 7 {'vector': {'support': 6651904, 'denominator': 18446744073709551616, 'counts': {'1': 218871533404160, '4': 875486133616640, '16': 3501944534466560, '64': 13007222556590080}, 'mass': {'1': 1.1865049600601196e-05, '4': 4.7460198402404785e-05, '16': 0.00018984079360961914, '64': 0.0007051229476928711}}, 'pair': {'support': 65536, 'denominator': 18446744073709551616, 'counts': {'1': 1964140084068352, '4': 7856560336273408, '16': 31426241345093632, '64': 115422332637413376}, 'mass': {'1': 0.00010647624731063843, '4': 0.0004259049892425537, '16': 0.0017036199569702148, '64': 0.006257057189941406}}, 'mode': (236, 168)} 0.10399031639099121
+8 0 {'vector': {'support': 4172306448, 'denominator': 18446744073709551616, 'counts': {'1': 51857726668800, '4': 204727131648000, '16': 792325416292352, '64': 2766277185810432}, 'mass': {'1': 2.811212995723622e-06, '4': 1.1098280044974373e-05, '16': 4.2952046882982486e-05, '64': 0.0001499601867276379}}, 'pair': {'support': 65536, 'denominator': 18446744073709551616, 'counts': {'1': 706779572478464, '4': 2784083678475264, '16': 10609114004118528, '64': 39447609052694528}, 'mass': {'1': 3.8314597397476335e-05, '4': 0.0001509254786292158, '16': 0.0005751212225705848, '64': 0.002138459171714513}}, 'mode': (185, 48)} 1.516503095626831
+10 9 {'vector': {'support': 2719744, 'denominator': 1208925819614629174706176, 'counts': {'1': 53524155671391502336, '4': 214096622685566009344, '16': 856386490742264037376, '64': 3405802182202663895040}, 'mass': {'1': 4.427414387464523e-05, '4': 0.00017709657549858093, '16': 0.0007083863019943237, '64': 0.002817213535308838}}, 'pair': {'support': 339968, 'denominator': 1208925819614629174706176, 'counts': {'1': 192501862472324481024, '4': 770007449889297924096, '16': 3080029799557191696384, '64': 11804078738526145871872}, 'mass': {'1': 0.00015923380851745605, '4': 0.0006369352340698242, '16': 0.002547740936279297, '64': 0.009764105081558228}}, 'mode': (1001, 264)} 1.3480775356292725
+10 0 {'pair': {'support': 1048576, 'denominator': 1208925819614629174706176, 'counts': {'1': 81831122733982392320, '4': 327178699186255249408, '16': 1256129889202873499648, '64': 4556949163397766037504}, 'mass': {'1': 6.768911822899754e-05, '4': 0.0002706358768071894, '16': 0.0010390462911969997, '64': 0.0037694200003523712}}, 'mode': (223, 528)} 56.027698040008545
+
+exec
+/usr/bin/zsh -lc "cat >> family.py <<'PY'
+
+
+@cache
+def weak_mass(n, delta, blocked, rotations, target):
+    \"\"\"Probability of a fresh rotation rank below target (upper bound).\"\"\"
+    mask = (1 << n)-1
+    def visit(i, d, flips):
+        if i == n or d == 0:
+            affected = sigma(flips, n, rotations) & (mask >> 1)
+            basis = {}
+            free = mask & ~(blocked | flips)
+            while free:
+                col = sigma(free & -free, n, rotations) & affected
+                free &= free-1
+                while col:
+                    pivot = col & -col
+                    if pivot not in basis:
+                        basis[pivot] = col
+                        break
+                    col "'^= basis[pivot]
+                if len(basis) >= target:
+                    return 0
+            return 1 << (n-i)
+        if not d & 1:
+            return 2*visit(i+1, d >> 1, flips)
+        new = flips | (1 << i)
+        return (visit(i+1, d >> 1, new) +
+                visit(i+1, ((d+1) >> 1) % (1 << (n-i-1)), new))
+    return visit(0, delta, 0)
+PY
+/home/sdancer/neo/.venv/bin/python -Bu - <<'"'PY'
+from family import *
+import time
+t=time.time()
+for b in (31,0):
+ for i,r in [(True,LEFT),(False,RIGHT)]:
+  u=Transfer(32,b,True)
+  v=Transfer(32,b,False)
+  a=u.top(1)[0][1]; d=v.top(1)[0][1]
+  e = a if i else (a+d)%2**32
+  for j in (4,6):
+   print(b,hex(e),j,weak_mass(32,e,2**b,r,j)/2**32,time.time()-t)
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 2807ms:
+31 0x1efffc0 4 0.12500125169754028 0.005460262298583984
+31 0x1efffc0 6 0.20313382148742676 0.011024951934814453
+31 0x21ebfdc0 4 6.937980651855469e-05 0.07878565788269043
+31 0x21ebfdc0 6 0.00029921531677246094 0.16580986976623535
+0 0x41fff80 4 0.12500154972076416 1.5065701007843018
+0 0x41fff80 6 0.20313429832458496 1.5094337463378906
+0 0x4417fb80 4 4.100799560546875e-05 2.705885887145996
+0 0x4417fb80 6 0.00022268295288085938 2.737201452255249
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python -Bu - <<'PY'
+from family import *
+u,v=Transfer(32,0,True),Transfer(32,0,False)
+for a,e in u.top(24):
+ print(a/u.den,hex(e),[weak_mass(32,e,63,LEFT,j)/2**32 for j in (3,4,5,6)])
+for k in (256,1024,4096,8192):
+ print(k,one_round(32,0,k=k)[0]['list_mass'])
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 18188ms:
+0.0322580710055583 0x41fff80 [8.344650268554688e-07, 0.12500286102294922, 0.12500953674316406, 0.2031564712524414]
+0.032258071005558234 0x4200080 [9.5367431640625e-07, 0.12500357627868652, 0.12501144409179688, 0.20316123962402344]
+0.0322580710053444 0xfbe00080 [8.344650268554688e-07, 0.12500286102294922, 0.12500953674316406, 0.2031564712524414]
+0.0322580710053444 0xfbdfff80 [9.5367431640625e-07, 0.12500357627868652, 0.12501144409179688, 0.20316123962402344]
+0.03225806359385749 0x3dfff80 [5.960464477539062e-07, 0.12500214576721191, 0.12500810623168945, 0.20315265655517578]
+0.03225806359385318 0x3e00080 [4.76837158203125e-07, 0.1250016689300537, 0.12500667572021484, 0.20314884185791016]
+0.03225806359365084 0xfc200080 [5.960464477539062e-07, 0.12500214576721191, 0.12500810623168945, 0.20315265655517578]
+0.03225806359364712 0xfc1fff80 [4.76837158203125e-07, 0.1250016689300537, 0.12500667572021484, 0.20314884185791016]
+0.016385055030910006 0x41fff7f [9.294599294662476e-06, 2.3320317268371582e-05, 5.5983662605285645e-05, 0.00013068318367004395]
+0.016385055030910006 0x41fff81 [4.976987838745117e-06, 1.424551010131836e-05, 3.78340482711792e-05, 0.0001029670238494873]
+0.016385055030909933 0x420007f [6.5267086029052734e-06, 1.773238182067871e-05, 4.4092535972595215e-05, 0.00011286139488220215]
+0.016385055030909933 0x4200081 [1.090019941329956e-05, 2.70158052444458e-05, 6.2599778175354e-05, 0.00014105439186096191]
+0.016385055030696104 0xfbe00081 [9.294599294662476e-06, 2.3320317268371582e-05, 5.5983662605285645e-05, 0.00013068318367004395]
+0.016385055030696104 0xfbe0007f [4.976987838745117e-06, 1.424551010131836e-05, 3.78340482711792e-05, 0.0001029670238494873]
+0.016385055030696104 0xfbdfff81 [6.5267086029052734e-06, 1.773238182067871e-05, 4.4092535972595215e-05, 0.00011286139488220215]
+0.016385055030696104 0xfbdfff7f [1.090019941329956e-05, 2.70158052444458e-05, 6.2599778175354e-05, 0.00014105439186096191]
+0.016385047735624617 0x3dfff81 [5.714595317840576e-06, 1.58846378326416e-05, 4.024803638458252e-05, 0.00010377168655395508]
+0.01638504773562441 0x3dfff7f [9.968876838684082e-06, 2.4944543838500977e-05, 5.830824375152588e-05, 0.00013047456741333008]
+0.016385047735620332 0x3e0007f [4.2691826820373535e-06, 1.2695789337158203e-05, 3.446638584136963e-05, 9.435415267944336e-05]
+0.016385047735620068 0x3e00081 [8.471310138702393e-06, 2.154707908630371e-05, 5.2168965339660645e-05, 0.00012058019638061523]
+0.016385047735417994 0xfc200081 [9.968876838684082e-06, 2.4944543838500977e-05, 5.830824375152588e-05, 0.00013047456741333008]
+0.01638504773541773 0xfc20007f [5.714595317840576e-06, 1.58846378326416e-05, 4.024803638458252e-05, 0.00010377168655395508]
+0.016385047735414247 0xfc1fff7f [8.471310138702393e-06, 2.154707908630371e-05, 5.2168965339660645e-05, 0.00012058019638061523]
+0.01638504773541404 0xfc1fff81 [4.2691826820373535e-06, 1.2695789337158203e-05, 3.446638584136963e-05, 9.435415267944336e-05]
+256 0.20754398861331352
+1024 0.3204642840134246
+4096 0.43218997002993614
+8192 0.5126819826574642
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python - <<'PY'
+p='family.py'
+s=open(p).read().replace('def one_round(n, b, omega=0, k=65536):','def one_round(n, b, omega=0, k=65536, keep=64):').replace('return result, top[:64]', 'return result, top[:keep]')
+s=s.replace('    def visit(i, d, flips):','''    cols = [sigma(1 << j, n, rotations) for j in range(n)]
+
+    def visit(i, d, flips):
+        if flips.bit_count() >= 13:
+            return 1 << (n-i)''').replace('col = sigma(free & -free, n, rotations) & affected','col = cols[(free & -free).bit_length()-1] & affected')
+open(p,'w').write(s)
+PY
+/home/sdancer/neo/.venv/bin/python -Bu - <<'PY'
+from family import *
+import time
+for b in (31,0):
+ t=time.time()
+ res,top=one_round(32,b,keep=65536)
+ print(b,time.time()-t,top[-1][0]/2**160*65536)
+ for r in [10]:
+  p=sum(c for c,_,_ in top)/2**160
+  for i,(c,a,e) in enumerate(top[:384]):
+   h=weak_mass(32,a,(1<<31) if b else 63,RIGHT,r)/2**32
+   p-=min(c-top[-1][0],c*(1-h),top[-1][0]*(2**r-1))/2**160
+   if i in (127,255,383): print(i,p,h,time.time()-t)
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 17449ms:
+31 0.001653909683227539 256.0
+127 1.0 0.3046875 0.31235289573669434
+255 1.0 0.24853515625 0.6139731407165527
+0 15.625452518463135 0.06990966400998568
+127 0.5416284773705184 0.478271484375 16.167096614837646
+255 0.49887692460483857 0.255615234375 16.473400831222534
+383 0.45550508454194 0.46728515625 16.784404754638672
+
+exec
+/usr/bin/zsh -lc "sed -i 's/flips.bit_count() >= 13/flips.bit_count() >= 15/' family.py
+cat >> family.py <<'PY'
+
+
+def list_certificate(b, top):
+    \"\"\"Upper bound on mass of any 65536 full vectors at D=1, n=32, Omega=0.\"\"\"
+    assert b in (0, 31) and len(top) == (256 if b else 65536)
+    blocked = 1 << 31 if b else 63
+    bad = 0 if b else (2 << (160-6))
+    price = top[0][0] >> 11 if b else top[-1][0]
+    bound = (bad + 65536*price) << 64
+    for i, (w, a, e) in enumerate(top):
+        cost = max(w-price, 0) << 64
+        if i < 384:
+            good_e = (1 << 32) - weak_mass(32, e, blocked, LEFT, 3)
+            good_a = (1 << 32) - weak_mass(32, a, blocked, RIGHT, 8)
+            # Good part has individual atom cap w/2**11.
+            lost = w*((1 << 64)-good_a*good_e)
+            cost = min(cost, lost + (max(0, w - (price << 11)) << 64))
+        bound += cost
+    return dict(numerator=bound, denominator=1 << 224, upper=bound/2**224)
+PY
+/home/sdancer/neo/.venv/bin/python -Bu - <<'PY'
+from family import *
+for b in (31,0):
+ res,top=one_round(32,b,keep=65536)
+ print(b,list_certificate(b,top))
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+codex
+The exact two-round pair tables are complete at 6, 8, and 10 bits. I also found a way to bound the mass of every 65,536-vector list at 32 bits using the still-uniform input bits. That gives a rigorous test for the first failure of the list criterion. A separate issue affects the unlimited horizon, since an allowed sequence of later rounds can return the system to an earlier law.
+ succeeded in 17288ms:
+31 {'numerator': 5020622609159056299617482873497805070362564518945754667107397664768, 'denominator': 26959946667150639794667015087019630673637144422540572481103610249216, 'upper': 0.186225242621731}
+0 {'numerator': 11375915009243302957023992590859363446416230086772174565412173774848, 'denominator': 26959946667150639794667015087019630673637144422540572481103610249216, 'upper': 0.4219561392198261}
+
+exec
+/usr/bin/zsh -lc "git add family.py && git commit -m 'Count correlated second-step differences and bound the mass of arbitrary lists using fresh rotation ranks' && cat family.py" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+[master 1e5ec87] Count correlated second-step differences and bound the mass of arbitrary lists using fresh rotation ranks
+ 1 file changed, 240 insertions(+), 28 deletions(-)
+"""Exact integer transfer for word differences. All tuples use the order (A,E)."""
+from collections import Counter, defaultdict
+from functools import cache
+from heapq import heappush, heappop
+from itertools import product
+from math import comb
+
+import numpy as np
+
+LEFT = (6, 11, 25)
+RIGHT = (2, 13, 22)
+TOP = (1, 4, 16, 64)
+
+
+def sigma(x, n, rotations):
+    mask = (1 << n) - 1
+    result = 0
+    for r in rotations:
+        r %= n
+        result ^= ((x >> r) | (x << (n - r))) & mask
+    return result
+
+
+def ch(e, f, g):
+    return (e & f) ^ (~e & g)
+
+
+def maj(a, b, c):
+    return (a & b) ^ (a & c) ^ (b & c)
+
+
+def step(state, w, k, n):
+    a, b, c, d, e, f, g, h = state
+    mask = (1 << n) - 1
+    t = (h + sigma(e, n, LEFT) + ch(e, f, g) + k + w) & mask
+    return ((t + sigma(a, n, RIGHT) + maj(a, b, c)) & mask,
+            a, b, c, (d + t) & mask, e, f, g)
+
+
+def pivots(n, run, rotations):
+    """Basis for the free part of Sigma restricted to the affected bits."""
+    affected = sigma(run, n, rotations)
+    basis = [0] * n
+    for i in range(n):
+        if run >> i & 1:
+            continue
+        col = sigma(1 << i, n, rotations) & affected
+        while col:
+            j = (col & -col).bit_length() - 1
+            if not basis[j]:
+                basis[j] = col
+                break
+            col ^= basis[j]
+    return affected, basis
+
+
+class Transfer:
+    """LSB-first weighted nondeterministic bit transducer for one summand."""
+
+    def __init__(self, n, b, left):
+        assert 0 <= b < n
+        self.n = n
+        self.edges = [None]  # leaf
+        self.total = [1]
+        self.bound = [1]
+        self.full = [True]
+        self._ids = {}
+        rotations = LEFT if left else RIGHT
+        s = 2 if left else 1
+        roots = Counter()
+        for length in range(1, n - b + 1):
+            end = b + length
+            run = ((1 << length) - 1) << b
+            affected, basis = pivots(n, run, rotations)
+            rank = sum(map(bool, basis))
+            for overflow in range(1 + int(end == n)):
+                fixed = run if overflow else run ^ (1 << (end - 1))
+                sign = sigma(fixed, n, rotations) & affected
+
+                @cache
+                def walk(i, signs, carry):
+                    if i == n:
+                        return 0
+                    q = [Counter(), Counter()]
+                    digits = (0,)
+                    if b <= i < end:
+                        if left:
+                            digits = (-1, 0, 0, 1)
+                        else:
+                            digits = (0, -1 if fixed >> i & 1 else 1)
+                    for v in ((signs, signs ^ basis[i]) if basis[i] else (signs,)):
+                        t = carry + ((affected >> i) & 1) - 2 * ((v >> i) & 1)
+                        for h in digits:
+                            z = t + h
+                            q[z & 1][walk(i+1, v & ~(1 << i), z >> 1)] += 1
+                    return self.node(q)
+
+                roots[walk(0, sign, 0)] += 1 << ((1+s)*(n-length) - rank)
+                walk.cache_clear()
+        self.roots = tuple(roots.items())
+        self.den = 1 << ((1+s)*n)
+        assert self.mass(self.roots) == self.den
+        del self._ids
+
+    def node(self, branches):
+        key = tuple(tuple(sorted(v.items())) for v in branches)
+        if key not in self._ids:
+            self._ids[key] = len(self.edges)
+            self.edges.append(key)
+            self.total.append(sum(map(self.mass, key)))
+            self.bound.append(max(map(self.upper, key)))
+            self.full.append(all(any(self.full[i] for i, _ in v) for v in key))
+        return self._ids[key]
+
+    def mass(self, v):
+        return sum(w*self.total[i] for i, w in v)
+
+    def upper(self, v):
+        return sum(w*self.bound[i] for i, w in v)
+
+    def advance(self, v, bit):
+        out = defaultdict(int)
+        for i, w in v:
+            for j, a in self.edges[i][bit]:
+                out[j] += w*a
+        return tuple(out.items())
+
+    def support(self):
+        @cache
+        def count(nodes, depth):
+            if any(self.full[i] for i in nodes):
+                return 1 << depth
+            if not nodes:
+                return 0
+            return sum(count(frozenset(j for i in nodes for j, _ in self.edges[i][bit]),
+                             depth-1) for bit in range(2))
+        ans = count(frozenset(i for i, _ in self.roots), self.n)
+        count.cache_clear()
+        return ans
+
+    def ranked(self):
+        todo = [(-self.upper(self.roots), 0, 0, self.roots)]
+        while todo:
+            neg, depth, prefix, v = heappop(todo)
+            if -depth == self.n:
+                yield -neg, prefix
+                continue
+            for bit in range(2):
+                child = self.advance(v, bit)
+                if child:
+                    heappush(todo, (-self.upper(child), depth-1, prefix | bit << -depth, child))
+
+    def top(self, k=64):
+        from itertools import islice
+        return list(islice(self.ranked(), k))
+
+    def counts(self):
+        """Dense expansion only for small widths."""
+        return [self.count(x) for x in range(1 << self.n)]
+
+    def count(self, x):
+        v = self.roots
+        for i in range(self.n):
+            v = self.advance(v, (x >> i) & 1)
+        return self.mass(v)
+
+
+def stats(top, den, support):
+    return dict(support=support, denominator=den,
+                counts={str(k): sum(t[0] for t in top[:k]) for k in TOP},
+                mass={str(k): sum(t[0] for t in top[:k])/den for k in TOP})
+
+
+def one_round(n, b, omega=0, k=65536, keep=64):
+    """omega here and throughout is the modular offset Omega."""
+    u, v = Transfer(n, b, True), Transfer(n, b, False)
+    k = min(k, 1 << (2*n))
+    # Best-first traversal of sorted rows of the product table.
+    iu, iv = u.ranked(), v.ranked()
+    lu, lv = [next(iu)], [next(iv)]
+    heap = [(-lu[0][0]*lv[0][0], 0, 0)]
+    top = []
+    mask = (1 << n)-1
+    while heap and len(top) < k:
+        neg, i, j = heappop(heap)
+        e = (omega + lu[i][1]) & mask
+        top.append((-neg, (e+lv[j][1]) & mask, e))
+        if j == 0:
+            row = next(iu, None)
+            if row:
+                lu.append(row)
+                heappush(heap, (-row[0]*lv[0][0], i+1, 0))
+        if j+1 == len(lv):
+            col = next(iv, None)
+            if col:
+                lv.append(col)
+        if j+1 < len(lv):
+            heappush(heap, (-lu[i][0]*lv[j+1][0], i, j+1))
+    den = u.den*v.den
+    su, sv = u.support(), v.support()
+    result = stats(top, den, su*sv)
+    result.update(factors=[su, sv], list_size=len(top),
+                  list_count=sum(x[0] for x in top), list_mass=sum(x[0] for x in top)/den)
+    return result, top[:keep]
+
+
+def xor_count(u, v, omega, z, shortlist=(), incumbent=0):
+    """Sum U(e-Omega)*V(z-2*(z&e)) over e. Track the carry into e."""
+    n = u.n
+    active = z & ((1 << (n-1))-1)
+
+    @cache
+    def project(i, carry, target, selected):
+        if not selected:
+            return u.total[i]
+        return sum(w*project(j, (carry+x) >> 1, target >> 1, selected >> 1)
+                   for x, branch in enumerate(u.edges[i])
+                   if not ((carry+x) ^ target) & selected & 1
+                   for j, w in branch)
+
+    @cache
+    def suffix(j, t):
+        if not j:
+            return 1
+        return sum(w*suffix(h, t >> 1) for h, w in v.edges[j][t & 1])
+
+    if shortlist and active.bit_count() > 6:
+        # Each listed t selects at most one submask. Bound all other t together.
+        bound = u.den*shortlist[-1][0]
+        for w, t in shortlist[:-1]:
+            sub = ((z-t) % (1 << n)) >> 1
+            if not ((z-t) & 1 or sub & ~active):
+                bound += (w-shortlist[-1][0])*sum(
+                    h*project(i, omega, sub, active) for i, h in u.roots)
+        if bound < incumbent:
+            project.cache_clear()
+            return 0
+    total = 0
+    sub = active
+    while True:
+        t = (z-2*sub) % (1 << n)
+        left = sum(w*project(i, omega, sub, active) for i, w in u.roots)
+        if left:
+            total += left*sum(w*suffix(j, t) for j, w in v.roots)
+        if sub == 0:
+            break
+        sub = (sub-1) & active
+    project.cache_clear()
+    suffix.cache_clear()
+    return total
+
+
+def xor_modes(u, v, omega=0):
+    """Certify a finite shortlist by bounding all omitted terms, then sum exactly."""
+    from itertools import islice
+    mask = (1 << u.n)-1
+    iu, iv = u.ranked(), v.ranked()
+    lu, lv = [], []
+    while True:
+        lu.extend(islice(iu, max(512, len(lu))))
+        lv.extend(islice(iv, max(257, len(lv))))
+        c = Counter()
+        for (x, a), (y, t) in product(lu, lv[:-1]):
+            e = (omega+a) & mask
+            c[((e+t) & mask) ^ e] += x*y
+        s = sum(x for x, _ in lu)
+        bound = (u.den-s)*lv[0][0] + s*lv[-1][0]
+        if bound < max(c.values(), default=0):
+            break
+        if s == u.den and sum(y for y, _ in lv) == v.den:
+            for x, a in lu:
+                e = (omega+a) & mask
+                c[((e+lv[-1][1]) & mask) ^ e] += x*lv[-1][0]
+            bound = 0
+            break
+    best = max(c.values())
+    scores = {}
+    viable = [z for z, w in c.items() if w+bound >= best]
+    for z in sorted(viable, key=lambda z: (z.bit_count(), -c[z])):
+        if c[z]+bound < best:
+            continue
+        scores[z] = xor_count(u, v, omega, z, lv[:33], best) if bound else c[z]
+        best = max(scores[z], best)
+    return dict(modes=sorted(z for z, val in scores.items() if val == best),
+                count=best, probability=best/(u.den*v.den))
+
+
+def brute_first(n, b, omega=0):
+    """Exhaustive paired steps with multiplicities for the untouched input bits."""
+    size, alpha = 1 << n, 1 << b
+    mask = size-1
+    hist = np.zeros((2, size), dtype=np.int64)
+    words = np.arange(size, dtype=np.int64)
+    changed = (words+alpha) & mask
+    for run in np.unique(words ^ changed):
+        ids = words[(words ^ changed) == run]
+        aux = words[(words & ~int(run)) == 0]
+        weight = (size//len(aux))**2
+        # x and y are aligned only to evaluate both independent histograms at once.
+        batch = max(1, (1 << 18)//(len(ids)*len(aux)))
+        for i in range(0, len(aux), batch):
+            x = ids[:, None, None]
+            z = (x+alpha) & mask
+            f = aux[None, :, None]
+            g = aux[None, None, i:i+batch]
+            old = step((x, f, g, 0, x, f, g, 0), 0, 17, n)
+            new = step((z, f, g, 0, z, f, g, 0), omega, 17, n)
+            d = [(j-h) & mask for j, h in zip(new, old)]
+            assert all(np.all(d[j] == target) for j, target in
+                       zip((1, 2, 3, 5, 6, 7), (alpha, 0, 0, alpha, 0, 0)))
+            hist[0] += weight*np.bincount(d[4].ravel(), minlength=size)
+            hist[1] += weight*np.bincount(((d[0]-d[4]) & mask).ravel(), minlength=size)
+    assert np.all(hist.sum(axis=1) == size**3)
+    return hist
+
+
+def validate_first(n, b, omega):
+    u, v = Transfer(n, b, True), Transfer(n, b, False)
+    l, r = brute_first(n, b, omega)
+    size = 1 << n
+    assert np.array_equal(l, np.roll(u.counts(), omega))
+    assert np.array_equal(r, np.array(v.counts())*size)
+    # The Cartesian product gives all size**6 tuples, even above int64.
+    if n <= 10:
+        joint = l[:, None]*r[None, :]
+        assert joint.sum() == size**6
+        exact, top = one_round(n, b, omega, 64)
+        assert np.count_nonzero(joint) == exact['support']
+        biggest = np.sort(joint.ravel())[-64:][::-1]
+        assert list(biggest[biggest > 0]) == [w*size for w, _, _ in top]
+        e, t = np.ogrid[:size, :size]
+        z = np.zeros(size, dtype=np.int64)
+        np.add.at(z, ((e+t) % size) ^ e, joint)
+        modes = xor_modes(u, v, omega)
+        assert modes['count']*size == z.max()
+        assert modes['modes'] == np.flatnonzero(z == z.max()).tolist()
+    return int(np.count_nonzero(l)*np.count_nonzero(r))
+
+
+def _interval(lo, end):
+    """Disjoint aligned binary blocks [start,start+2**d)."""
+    while lo < end:
+        width = (end-lo).bit_length()-1
+        if lo:
+            width = min(width, (lo & -lo).bit_length()-1)
+        yield lo, width
+        lo += 1 << width
+
+
+def _sum_masks(size, offsets, masks, weights):
+    """Add uniform subset sums, eliminating one bit of the mask at a time."""
+    rows, ids = np.unique(masks, return_inverse=True)
+    tab = np.bincount((ids.reshape(masks.shape)*size + offsets).ravel(),
+                      weights=weights.ravel(), minlength=len(rows)*size)
+    # All partial counts are nonnegative integers <= 2**(4*n), n<=12 here.
+    tab = tab.reshape(-1, size).astype(np.int64)
+    while rows[-1]:
+        bit = 1 << (int(rows[-1]).bit_length()-1)
+        pos = rows.searchsorted(bit)
+        out, idx = np.unique(np.concatenate([rows[:pos], rows[pos:]-bit]),
+                             return_inverse=True)
+        t = np.zeros((len(out), size), dtype=np.int64)
+        t[idx[:pos]] = tab[:pos]
+        t[idx[pos:]] += tab[pos:] + np.roll(tab[pos:], bit, axis=1)
+        rows, tab = out, t
+    return tab[0]
+
+
+def left_two(n, b, omega):
+    """Count (E1,E2) over x,f,g,u where u is the new base e."""
+    size, alpha = 1 << n, 1 << b
+    mask = size-1
+    u = np.arange(size, dtype=np.int64)
+    sig = sigma(u, n, LEFT)
+    blocks = defaultdict(list)
+    for x in range(size):
+        xp = (x+alpha) & mask
+        run = x ^ xp
+        length = run.bit_count()
+        limit = 1 << length
+        flip = (x & run) >> b
+        # On the run, d = (F xor flip) - (G xor flip).
+        for d in range(1-limit, limit):
+            e = (omega + int(sig[xp]-sig[x]) + d*alpha) & mask
+            for lo, width in _interval(max(0, d), min(limit, limit+d)):
+                free = (mask ^ run) | (((1 << width)-1) << b)
+                f0 = ((lo ^ flip) << b) & ~free
+                blocks[e].append((x, xp, f0, free, n-length, n-length+width))
+    pop = np.array([i.bit_count() for i in range(size)])
+    out = np.zeros((size, size), dtype=np.int64)
+    for e, configs in blocks.items():
+        up = (u+e) & mask
+        # For a free bit of f, the coefficient is u_i-u'_i.
+        for j in range(0, len(configs), 256):
+            x, xp, f0, free, unused, nf = np.array(configs[j:j+256]).T[:, :, None]
+            variable = free & (u ^ up)
+            offset = (sig[up]-sig + ch(up, xp, f0)-ch(u, x, f0)
+                      - (variable & up)) & mask
+            weights = 1 << (unused+nf-pop[variable])
+            out[e] += _sum_masks(size, offset, variable, weights)
+    assert out.sum() == size**4
+    return out
+
+
+def right_two(n, b, es, full):
+    """Count T2 over y,B,C,v for each fixed E1. Optionally keep A1 as well."""
+    size, alpha = 1 << n, 1 << b
+    mask = size-1
+    v = np.arange(size, dtype=np.int64)
+    sig = sigma(v, n, RIGHT)
+    pop = np.array([i.bit_count() for i in range(size)])
+    shape = (len(es), size, size) if full else (len(es), size)
+    out = np.zeros(shape, dtype=np.int64)
+    # For fixed y, B xor C is independent of B. Group y by the flipped digits.
+    groups = defaultdict(list)
+    for y in range(size):
+        yp = (y+alpha) & mask
+        run = y ^ yp
+        groups[run, y & run].append(sig[yp]-sig[y])
+    for (run, y), shifts in groups.items():
+        # T1's majority part is subset-y with subset contained in run.
+        sub = v[v & ~run == 0]
+        t1 = np.bincount(((np.array(shifts)[:, None]+sub-y) & mask).ravel(),
+                         minlength=size) * (size//len(sub))
+        avalues = np.flatnonzero(np.roll(t1, es[0])) if len(es) == 1 else v
+        for a in avalues:
+            m = t1[(a-es) & mask]
+            if not m.any():
+                continue
+            vp = (v+a) & mask
+            # Outside run y can be set to zero, since B is fair.
+            before, after = v ^ y, vp ^ (y ^ run)
+            variable = before ^ after
+            offset = (sig[vp]-sig + (vp & (y ^ run)) - (v & y)
+                      - (variable & before)) & mask
+            row = _sum_masks(size, offset, variable, 1 << (n-pop[variable]))
+            target = out[:, a, :] if full else out
+            nz = np.flatnonzero(m)
+            if len(nz) < size//4:
+                target[nz] += m[nz, None]*row
+            else:
+                target += m[:, None]*row
+    assert np.all(out.reshape(len(es), -1).sum(axis=1) == size**4)
+    return out
+
+
+def two_round(n, b, omega=0, full=False):
+    """Exact reduced-width pair law. With full=True also count whole vectors."""
+    assert 1 <= n <= 12
+    size = 1 << n
+    left = left_two(n, b, omega)
+    es = np.flatnonzero(left.sum(axis=1))
+    left = left[es]
+    right = right_two(n, b, es, full)
+    ans = {}
+    if full:
+        best = []
+        support = 0
+        for row, slab in zip(left, right):
+            r = slab.ravel()
+            support += int(np.count_nonzero(row))*int(np.count_nonzero(r))
+            x = sorted(map(int, row), reverse=True)[:64]
+            y = list(map(int, np.partition(r, -min(64, len(r)))[-64:]))
+            best = sorted(best + [(a*t,) for a in x for t in y], reverse=True)[:64]
+        ans['vector'] = stats(best, size**8, support)
+        right = right.sum(axis=1)
+    # Split into limbs when an int64 may overflow.
+    if n <= 7:
+        joint = left.T @ right
+    else:
+        joint = np.zeros((size, size), dtype=object)
+        width = (62-n)//2
+        for i in range(0, 4*n+1, width):
+            a = (left >> i) & ((1 << width)-1)
+            if not a.any():
+                continue
+            for j in range(0, 4*n+1, width):
+                c = (right >> j) & ((1 << width)-1)
+                if c.any():
+                    joint += (a.T @ c).astype(object) * (1 << (i+j))
+    assert joint.sum() == size**8
+    indices = np.argpartition(joint.ravel(), -min(64, size**2))[-64:]
+    top = sorted(((int(joint.flat[i]), int((i//size+i%size) % size), int(i//size))
+                  for i in indices), reverse=True)
+    ans['pair'] = stats(top, size**8, int(np.count_nonzero(joint)))
+    ans['mode'] = top[0][1:]
+    return ans
+
+
+@cache
+def weak_mass(n, delta, blocked, rotations, target):
+    """Probability of a fresh rotation rank below target (upper bound)."""
+    mask = (1 << n)-1
+    cols = [sigma(1 << j, n, rotations) for j in range(n)]
+
+    def visit(i, d, flips):
+        if flips.bit_count() >= 15:
+            return 1 << (n-i)
+        if i == n or d == 0:
+            affected = sigma(flips, n, rotations) & (mask >> 1)
+            basis = {}
+            free = mask & ~(blocked | flips)
+            while free:
+                col = cols[(free & -free).bit_length()-1] & affected
+                free &= free-1
+                while col:
+                    pivot = col & -col
+                    if pivot not in basis:
+                        basis[pivot] = col
+                        break
+                    col ^= basis[pivot]
+                if len(basis) >= target:
+                    return 0
+            return 1 << (n-i)
+        if not d & 1:
+            return 2*visit(i+1, d >> 1, flips)
+        new = flips | (1 << i)
+        return (visit(i+1, d >> 1, new) +
+                visit(i+1, ((d+1) >> 1) % (1 << (n-i-1)), new))
+    return visit(0, delta, 0)
+
+
+def list_certificate(b, top):
+    """Upper bound on mass of any 65536 full vectors at D=1, n=32, Omega=0."""
+    assert b in (0, 31) and len(top) == (256 if b else 65536)
+    blocked = 1 << 31 if b else 63
+    bad = 0 if b else (2 << (160-6))
+    price = top[0][0] >> 11 if b else top[-1][0]
+    bound = (bad + 65536*price) << 64
+    for i, (w, a, e) in enumerate(top):
+        cost = max(w-price, 0) << 64
+        if i < 384:
+            good_e = (1 << 32) - weak_mass(32, e, blocked, LEFT, 3)
+            good_a = (1 << 32) - weak_mass(32, a, blocked, RIGHT, 8)
+            # Good part has individual atom cap w/2**11.
+            lost = w*((1 << 64)-good_a*good_e)
+            cost = min(cost, lost + (max(0, w - (price << 11)) << 64))
+        bound += cost
+    return dict(numerator=bound, denominator=1 << 224, upper=bound/2**224)
+
+exec
+/usr/bin/zsh -lc "sed -n '390,495p' family.py" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+    out = np.zeros((size, size), dtype=np.int64)
+    for e, configs in blocks.items():
+        up = (u+e) & mask
+        # For a free bit of f, the coefficient is u_i-u'_i.
+        for j in range(0, len(configs), 256):
+            x, xp, f0, free, unused, nf = np.array(configs[j:j+256]).T[:, :, None]
+            variable = free & (u ^ up)
+            offset = (sig[up]-sig + ch(up, xp, f0)-ch(u, x, f0)
+                      - (variable & up)) & mask
+            weights = 1 << (unused+nf-pop[variable])
+            out[e] += _sum_masks(size, offset, variable, weights)
+    assert out.sum() == size**4
+    return out
+
+
+def right_two(n, b, es, full):
+    """Count T2 over y,B,C,v for each fixed E1. Optionally keep A1 as well."""
+    size, alpha = 1 << n, 1 << b
+    mask = size-1
+    v = np.arange(size, dtype=np.int64)
+    sig = sigma(v, n, RIGHT)
+    pop = np.array([i.bit_count() for i in range(size)])
+    shape = (len(es), size, size) if full else (len(es), size)
+    out = np.zeros(shape, dtype=np.int64)
+    # For fixed y, B xor C is independent of B. Group y by the flipped digits.
+    groups = defaultdict(list)
+    for y in range(size):
+        yp = (y+alpha) & mask
+        run = y ^ yp
+        groups[run, y & run].append(sig[yp]-sig[y])
+    for (run, y), shifts in groups.items():
+        # T1's majority part is subset-y with subset contained in run.
+        sub = v[v & ~run == 0]
+        t1 = np.bincount(((np.array(shifts)[:, None]+sub-y) & mask).ravel(),
+                         minlength=size) * (size//len(sub))
+        avalues = np.flatnonzero(np.roll(t1, es[0])) if len(es) == 1 else v
+        for a in avalues:
+            m = t1[(a-es) & mask]
+            if not m.any():
+                continue
+            vp = (v+a) & mask
+            # Outside run y can be set to zero, since B is fair.
+            before, after = v ^ y, vp ^ (y ^ run)
+            variable = before ^ after
+            offset = (sig[vp]-sig + (vp & (y ^ run)) - (v & y)
+                      - (variable & before)) & mask
+            row = _sum_masks(size, offset, variable, 1 << (n-pop[variable]))
+            target = out[:, a, :] if full else out
+            nz = np.flatnonzero(m)
+            if len(nz) < size//4:
+                target[nz] += m[nz, None]*row
+            else:
+                target += m[:, None]*row
+    assert np.all(out.reshape(len(es), -1).sum(axis=1) == size**4)
+    return out
+
+
+def two_round(n, b, omega=0, full=False):
+    """Exact reduced-width pair law. With full=True also count whole vectors."""
+    assert 1 <= n <= 12
+    size = 1 << n
+    left = left_two(n, b, omega)
+    es = np.flatnonzero(left.sum(axis=1))
+    left = left[es]
+    right = right_two(n, b, es, full)
+    ans = {}
+    if full:
+        best = []
+        support = 0
+        for row, slab in zip(left, right):
+            r = slab.ravel()
+            support += int(np.count_nonzero(row))*int(np.count_nonzero(r))
+            x = sorted(map(int, row), reverse=True)[:64]
+            y = list(map(int, np.partition(r, -min(64, len(r)))[-64:]))
+            best = sorted(best + [(a*t,) for a in x for t in y], reverse=True)[:64]
+        ans['vector'] = stats(best, size**8, support)
+        right = right.sum(axis=1)
+    # Split into limbs when an int64 may overflow.
+    if n <= 7:
+        joint = left.T @ right
+    else:
+        joint = np.zeros((size, size), dtype=object)
+        width = (62-n)//2
+        for i in range(0, 4*n+1, width):
+            a = (left >> i) & ((1 << width)-1)
+            if not a.any():
+                continue
+            for j in range(0, 4*n+1, width):
+                c = (right >> j) & ((1 << width)-1)
+                if c.any():
+                    joint += (a.T @ c).astype(object) * (1 << (i+j))
+    assert joint.sum() == size**8
+    indices = np.argpartition(joint.ravel(), -min(64, size**2))[-64:]
+    top = sorted(((int(joint.flat[i]), int((i//size+i%size) % size), int(i//size))
+                  for i in indices), reverse=True)
+    ans['pair'] = stats(top, size**8, int(np.count_nonzero(joint)))
+    ans['mode'] = top[0][1:]
+    return ans
+
+
+@cache
+def weak_mass(n, delta, blocked, rotations, target):
+    """Probability of a fresh rotation rank below target (upper bound)."""
+    mask = (1 << n)-1
+    cols = [sigma(1 << j, n, rotations) for j in range(n)]
+
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python - <<'PY'
+p='family.py'
+s=open(p).read().replace('def right_two(n, b, es, full):','def right_slabs(n, b, es):').replace('    shape = (len(es), size, size) if full else (len(es), size)\\n    out = np.zeros(shape, dtype=np.int64)','    hist = {}')
+s=s.replace('        avalues = np.flatnonzero(np.roll(t1, es[0])) if len(es) == 1 else v\\n        for a in avalues:', '''        hist[run, y] = t1
+    for a in v:
+        target = np.zeros((len(es), size), dtype=np.int64)
+        for (run, y), t1 in hist.items():''')
+s=s.replace('            target = out[:, a, :] if full else out\\n','')
+s=s[:s.index('    assert np.all(out.reshape')] + '''        yield target
+
+
+''' + s[s.index('def two_round'):]
+s=s[:s.index('    right = right_two')] + '''    right = np.zeros_like(left)
+    largest = np.zeros((len(es), 64), dtype=np.int64)
+    nz = np.zeros(len(es), dtype=np.int64)
+    for slab in right_slabs(n, b, es):
+        right += slab
+        if full:
+            nz += np.count_nonzero(slab, axis=1)
+            largest = np.partition(np.hstack([largest, slab]), -64, axis=1)[:, -64:]
+    assert np.all(right.sum(axis=1) == size**4)
+    ans = {}
+    if full:
+        support = int(nz @ np.count_nonzero(left, axis=1))
+        best = []
+        for row, slab in zip(left, largest):
+            x = sorted(map(int, row), reverse=True)[:64]
+            y = list(map(int, slab))
+            best = sorted(best + [(a*t,) for a in x for t in y], reverse=True)[:64]
+        ans['vector'] = stats(best, size**8, support)
+''' + s[s.index('    # Split into limbs'):]
+open(p,'w').write(s)
+PY
+/home/sdancer/neo/.venv/bin/python -Bu - <<'PY'
+from family import *
+import json
+out={}
+for n in (6,8,10):
+ for b in (0,n-1):
+  r=two_round(n,b,full=True)
+  print(n,b,r['pair']['mass']['1'],r['vector']['support'])
+  out[f'{n},{b}']=r
+with open('second.tmp','w') as f: json.dump(out,f)
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+exec
+/usr/bin/zsh -lc "cat >> family.py <<'PY'
+
+
+def selection(n, peak_count, den, q=1):
+    \"\"\"Return exact success as 1-(miss/size)**q, leaving q symbolic if desired.\"\"\"
+    size = 1 << n
+    weights = {}
+    for t in (0, 1, 2, 4):
+        good = sum(comb(n, i) for i in range(t+1))
+        weights[str(t)] = dict(good=good, miss=size-good, mean=size/good)
+    return dict(size=size, q=q, weight=weights, thresholds={
+        str(k): int(q > 0 and (peak_count << k) >= den) for k in (4, 8)})
+
+
+def _sample_stats(keys):
+    \"\"\"Observed frequencies and one-sided binomial bounds for population top sets.\"\"\"
+    from math import log, sqrt
+    n = len(keys)
+    if keys.ndim > 1:
+        keys = np.ascontiguousarray(keys).view('V'+str(keys.shape[1]*keys.itemsize)).ravel()
+    freq = np.unique(keys, return_counts=True)[1]
+    largest = np.sort(freq)[::-1]
+    out = dict(observed=len(freq), hits={}, upper={})
+    for k in (*TOP, 65536):
+        hits = int(largest[:k].sum())
+        out['hits'][str(k)] = hits
+        # exp(-(Np-hits)"'^2/(2Np)) = 10**-6
+        l = log(1e6)
+        out['"'upper'][str(k)] = min(1, (hits+l+sqrt(l*l+2*l*hits))/n)
+    return out
+
+
+def sample(b, top, seed=20261216, count=1 << 21, omega=0):
+    \"\"\"Direct paired rounds. Same base draws for both b values.\"\"\"
+    from math import sqrt
+    from arxref import K
+    rng = np.random.default_rng(seed)
+    old = tuple(rng.integers(0, 1 << 32, (8, count), dtype=np.uint32))
+    new = tuple(x+np.uint32(1 << b) if j in (0, 4) else x for j, x in enumerate(old))
+    result = dict(seed=seed, count=count, first={}, vectors={})
+    for d in range(7):
+        old = step(old, 0, K[d], 32)
+        new = step(new, omega if not d else 0, K[d], 32)
+        delta = [x-y for x, y in zip(new, old)]
+        pair = (delta[0].astype(np.uint64) << 32) | delta[4]
+        if d == 0:
+            ids, freq = np.unique(pair, return_counts=True)
+            keys = np.array([(a << 32) | e for _, a, e in top], dtype=np.uint64)
+            idx = np.searchsorted(ids, keys)
+            idx = np.minimum(idx, len(ids)-1)
+            hits = np.where(ids[idx] == keys, freq[idx], 0)
+            for k in (*TOP, 65536):
+                p = sum(w for w, _, _ in top[:k])/2**160
+                observed = int(hits[:k].sum())
+                se = sqrt(p*(1-p)/count)
+                z = (observed/count-p)/se if se else 0
+                assert se or observed == p*count
+                result['first'][str(k)] = dict(hits=observed, estimate=observed/count,
+                                               se=se, z=z)
+        else:
+            if d == 1:
+                result['pair2'] = _sample_stats(pair)
+            v = np.column_stack(delta)
+            result['vectors'][str(d)] = _sample_stats(v)
+    return result
+
+
+def case(n, b, omega=0):
+    ans, top = one_round(n, b, omega, keep=65536)
+    ans['mode'] = top[0][1:]
+    ans['xor'] = xor_modes(Transfer(n, b, True), Transfer(n, b, False), omega)
+    if n == 32:
+        assert omega == 0
+        ans['horizon'] = list_certificate(b, top)
+        ans['selection'] = selection(n, top[0][0], ans['denominator'])
+        ans['mc'] = sample(b, top)
+    return ans
+PY
+/home/sdancer/neo/.venv/bin/python -Bu - <<'PY'
+from family import *
+import json
+out={}
+for b in (31,0):
+ ans=case(32,b)
+ print(b,ans['mc'])
+ out[f'32,{b}']=ans
+with open('large.tmp','w') as f: json.dump(out,f)
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 39078ms:
+6 0 0.0005493829394254135 16474752
+6 5 0.0005459748208522797 131072
+8 0 3.8314597397476335e-05 4172306448
+8 7 0.00010647624731063843 6651904
+10 0 6.768911822899754e-05 978705335936
+10 9 0.00015923380851745605 2719744
+
+ succeeded in 31213ms:
+31 {'seed': 20261216, 'count': 2097152, 'first': {'1': {'hits': 8198, 'estimate': 0.003909111022949219, 'se': 4.307399669889913e-05, 'z': 0.06642111641550714}, '4': {'hits': 32763, 'estimate': 0.015622615814208984, 'se': 8.563974121339283e-05, 'z': -0.027839712699210872}, '16': {'hits': 131384, 'estimate': 0.06264877319335938, 'se': 0.00016715165939488712, 'z': 0.890049155945895}, '64': {'hits': 525070, 'estimate': 0.25037288665771484, 'se': 0.00029900997836708714, 'z': 1.2470709497763317}, '65536': {'hits': 2097152, 'estimate': 1.0, 'se': 0.0, 'z': 0}}, 'vectors': {'1': {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}, '2': {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}, '3': {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}, '4': {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}, '5': {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}, '6': {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}}, 'pair2': {'observed': 2097140, 'hits': {'1': 2, '4': 8, '16': 28, '64': 76, '65536': 65548}, 'upper': {'1': 1.5022303260223292e-05, '4': 2.0080202451391247e-05, '16': 3.474831834466141e-05, '64': 6.56500263228733e-05, '65536': 0.031904067606358666}}}
+0 {'seed': 20261216, 'count': 2097152, 'first': {'1': {'hits': 2346, 'estimate': 0.0011186599731445312, 'se': 2.2631325844575853e-05, 'z': 1.9172955164494447}, '4': {'hits': 9118, 'estimate': 0.004347801208496094, 'se': 4.518950971707565e-05, 'z': 1.0339805521890795}, '16': {'hits': 36202, 'estimate': 0.01726245880126953, 'se': 8.979150050217311e-05, 'z': 0.6476588970964242}, '64': {'hits': 144017, 'estimate': 0.06867265701293945, 'se': 0.00017480388092404176, 'z': -0.8269904103296081}, '65536': {'hits': 1324928, 'estimate': 0.63177490234375, 'se': 0.00033302370988284326, 'z': -0.5825847611701969}}, 'vectors': {'1': {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}, '2': {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}, '3': {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}, '4': {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}, '5': {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}, '6': {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}}, 'pair2': {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}}
+
+exec
+/usr/bin/zsh -lc "cat >> family.py <<'PY'
+
+
+def direct_two(n, b, omega=0):
+    \"\"\"Unrestricted integer definition for tiny cross-checks, exponential cost.\"\"\"
+    size, alpha = 1 << n, 1 << b
+    words = range(size)
+    left = defaultdict(Counter)
+    pair = Counter()
+    best = []
+    support = 0
+    for x, f, g, u in product(words, repeat=4):
+        xp = (x+alpha) % size
+        e = (omega+sigma(xp, n, LEFT)-sigma(x, n, LEFT)+ch(xp, f, g)-ch(x, f, g)) % size
+        up = (u+e) % size
+        p = (sigma(up, n, LEFT)-sigma(u, n, LEFT)+ch(up, xp, f)-ch(u, x, f)) % size
+        left[e][p] += 1
+    for e, row in left.items():
+        right = Counter()
+        for y, j, c, v in product(words, repeat=4):
+            yp = (y+alpha) % size
+            a = (e+sigma(yp, n, RIGHT)-sigma(y, n, RIGHT)+maj(yp, j, c)-maj(y, j, c)) % size
+            vp = (v+a) % size
+            t = (sigma(vp, n, RIGHT)-sigma(v, n, RIGHT)+maj(vp, yp, j)-maj(v, y, j)) % size
+            right[a, t] += 1
+        support += len(row)*len(right)
+        for (p, x), ((_, t), w) in product(row.items(), right.items()):
+            pair[(p+t) % size, p] += x*w
+        best = sorted(best + [(x*w,) for x, w in product(row.values(), right.values())],
+                      reverse=True)[:64]
+    return dict(vector=stats(best, size**8, support),
+                pair=stats([(w,) for _, w in pair.most_common(64)], size**8, len(pair)))
+
+
+def checks():
+    from arxref import rounds, K
+    state = list(range(8))
+    for i in range(7):
+        assert list(step(state, i, K[i], 32)) == rounds(list(range(8)), list(range(16)), i+1)
+        state = step(state, i, K[i], 32)
+    for n in (2, 3):
+        for b in range(n):
+            for omega in (0, 3):
+                ref = direct_two(n, b, omega)
+                got = two_round(n, b, omega, True)
+                assert all(ref[k] == got[k] for k in ref)
+    out = {}
+    for n in range(6, 13):
+        out[str(n)] = [validate_first(n, b, 17) for b in range(n)]
+    return out
+
+
+def build():
+    result = dict(omega=0, checks_omega17=checks(), first={}, second={})
+    for n in (6, 8, 10, 32):
+        for b in (0, n-1):
+            key = f'{n},{b}'
+            print('Computing', key, flush=True)
+            result['first'][key] = case(n, b)
+            if n < 32:
+                result['second'][key] = two_round(n, b, full=True)
+    return result
+
+
+if __name__ == '__main__':
+    import json
+    with_data = build()
+    with open('results.json', 'w') as stream:
+        json.dump(with_data, stream, indent=2)
+        stream.write('\\n')
+PY
+/home/sdancer/neo/.venv/bin/python -Bu - <<'PY'
+from family import *
+import json
+c=checks()
+print(c)
+with open('checks.tmp','w') as f: json.dump(c,f)
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 4921ms:
+{'6': [4096, 3968, 2688, 720, 384, 32], '7': [16384, 16256, 9120, 4512, 1104, 242, 32], '8': [65536, 42496, 34816, 30688, 20736, 8160, 2560, 128], '9': [262144, 100362, 40448, 21760, 9856, 3264, 608, 176, 64], '10': [1048576, 327660, 137514, 63104, 24576, 5376, 2816, 576, 192, 32], '11': [4194304, 1863680, 827392, 294912, 132096, 56192, 30016, 8192, 2048, 256, 16], '12': [16777216, 16777216, 15204352, 9953280, 7976960, 3942400, 1966080, 819200, 97280, 11200, 1280, 64]}
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python -B - <<'PY'
+from family import *
+import json
+result=dict(omega=0,checks_omega17=json.load(open('checks.tmp')),first={},second=json.load(open('second.tmp')))
+large=json.load(open('large.tmp'))
+for n in (6,8,10,32):
+ for b in (0,n-1):
+  k=f'{n},{b}'
+  a=large[k] if n==32 else case(n,b)
+  result['first'][k]=a
+  print(k,a['mode'],[hex(i) for i in a['xor']['modes']],a['xor']['probability'],a['mass'],a['list_mass'])
+  if n==32: print(a['selection'],a['mc']['pair2'])
+with open('results.json','w') as f: json.dump(result,f,indent=2); f.write('\\n')
+PY
+git status --short" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 99ms:
+6,0 (17, 29) ['0x34'] 0.07465600967407227 {'1': 0.006968304514884949, '4': 0.02769339084625244, '16': 0.10665321350097656, '64': 0.3701176643371582} 1.0
+6,5 (23, 17) ['0x6', '0xa', '0x16', '0x1a', '0x26', '0x2a', '0x36', '0x3a'] 0.125 {'1': 0.03125, '4': 0.125, '16': 0.5, '64': 1.0} 1.0
+8,0 (216, 164) ['0xcc'] 0.03583133313804865 {'1': 0.0027020632551284507, '4': 0.010808253020513803, '16': 0.0429064950440079, '64': 0.15229697711765766} 1.0
+8,7 (104, 78) ['0x22', '0x26', '0x3e', '0x62', '0x66', '0x7e', '0xa2', '0xa6', '0xbe', '0xe2', '0xe6', '0xfe'] 0.0625 {'1': 0.0078125, '4': 0.03125, '16': 0.125, '64': 0.5} 1.0
+10,0 (688, 560) ['0x80'] 0.16735680635247263 {'1': 0.024784594860008724, '4': 0.09911444812951231, '16': 0.297672909032201, '64': 0.5347605555026007} 0.9979515915208594
+10,9 (328, 264) ['0x40', '0x1c0', '0x240', '0x3c0'] 0.25 {'1': 0.03125, '4': 0.125, '16': 0.5, '64': 1.0} 1.0
+32,0 [1142422400, 69205888] ['0x40080400'] 0.033333333334705166 {'1': 0.0010752690335714195, '4': 0.004301076134285678, '16': 0.01720430453708566, '64': 0.06881721814615203} 0.6319689168822361
+{'size': 4294967296, 'q': 1, 'weight': {'0': {'good': 1, 'miss': 4294967295, 'mean': 4294967296.0}, '1': {'good': 33, 'miss': 4294967263, 'mean': 130150524.12121212}, '2': {'good': 529, 'miss': 4294966767, 'mean': 8119030.805293006}, '4': {'good': 41449, 'miss': 4294925847, 'mean': 103620.52874616999}}, 'thresholds': {'4': 0, '8': 0}} {'observed': 2097152, 'hits': {'1': 1, '4': 4, '16': 16, '64': 64, '65536': 65536}, 'upper': {'1': 1.411306103472327e-05, '4': 1.677330384306121e-05, '16': 2.6213788831201793e-05, '64': 5.821178827807358e-05, '65536': 0.031898286820035884}}
+32,31 [569114048, 32505792] ['0x2003fe00', '0x20040200', '0x201bfe00', '0x201c0200', '0x6003fe00', '0x60040200', '0x601bfe00', '0x601c0200', '0xa003fe00', '0xa0040200', '0xa01bfe00', '0xa01c0200', '0xe003fe00', '0xe0040200', '0xe01bfe00', '0xe01c0200'] 0.0625 {'1': 0.00390625, '4': 0.015625, '16': 0.0625, '64': 0.25} 1.0
+{'size': 4294967296, 'q': 1, 'weight': {'0': {'good': 1, 'miss': 4294967295, 'mean': 4294967296.0}, '1': {'good': 33, 'miss': 4294967263, 'mean': 130150524.12121212}, '2': {'good': 529, 'miss': 4294966767, 'mean': 8119030.805293006}, '4': {'good': 41449, 'miss': 4294925847, 'mean': 103620.52874616999}}, 'thresholds': {'4': 0, '8': 1}} {'observed': 2097140, 'hits': {'1': 2, '4': 8, '16': 28, '64': 76, '65536': 65548}, 'upper': {'1': 1.5022303260223292e-05, '4': 2.0080202451391247e-05, '16': 3.474831834466141e-05, '64': 6.56500263228733e-05, '65536': 0.031904067606358666}}
+ M family.py
+?? checks.tmp
+?? large.tmp
+?? results.json
+?? second.tmp
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python -B - <<'PY'
+from family import *
+v=Transfer(32,0,False)
+print([(hex(t),p) for p,t in v.top(18)])
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 893ms:
+[('0x3ff7fc00', 614891469153850710), ('0x3ff7fc01', 614891469153850710), ('0x40080400', 614891469153850710), ('0x40080401', 614891469153850710), ('0xbff7fc00', 614891469148258306), ('0xbff7fc01', 614891469148258306), ('0xc0080400', 614891469148258306), ('0xc0080401', 614891469148258306), ('0x3ff80400', 614891469120296278), ('0x3ff80401', 614891469120296278), ('0x4007fc00', 614891469120296278), ('0x4007fc01', 614891469120296278), ('0xbff80400', 614891469114703874), ('0xbff80401', 614891469114703874), ('0xc007fc00', 614891469114703874), ('0xc007fc01', 614891469114703874), ('0x3ff7f3ff', 38430716850427222), ('0x3ff7f400', 38430716850427222)]
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python -B - <<'PY'
+from family import *
+for j in (10,19):
+ for l in range(1,21):
+  affected,basis=pivots(32,(1<<l)-1,LEFT)
+  if basis[j-1] and basis[j] and not (basis[j-1]|basis[j]) & ((1<<(j-1))-1):
+   print(j,l,hex(affected),hex(basis[j-1]),hex(basis[j]));break
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+10 4 0x3de00780 0x400200 0x800400
+19 13 0x3effffc 0xcc0000 0x1880000
+
+codex
+The 32-bit sample checks passed. All first-round list masses were within 1.92 binomial standard errors of the exact values. I also narrowed the low-bit XOR mode to two values for every public offset. The choice depends on a single bit probability, which the transfer calculation can evaluate exactly.
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python - <<'PY'
+p='family.py'
+s=open(p).read().replace('        self.n = n','        self.n, self.b, self.left = n, b, left')
+s=s.replace('    from itertools import islice\\n    mask = (1 << u.n)-1','''    assert (u.n, u.b, u.left) == (v.n, v.b, True) and not v.left
+    if (u.n, u.b) == (32, 0):
+        return low_xor(u, v, omega)
+    from itertools import islice
+    mask = (1 << u.n)-1''')
+pos=s.index('def xor_modes')
+s=s[:pos]+'''def low_xor(u, v, omega):
+    \"\"\"32-bit low-input-bit shortcut. See the modal XOR lemma.\"\"\"
+    z = sigma(1, 32, RIGHT)
+    # Verify the sixteen exceptional atoms and next-largest count.
+    peak = 614891469153850710
+    expected = sorted(((peak-5592404*h-33554432*(j "'^ k),
+                        (z-2*((h << 30)+(j << 19)+(k << 10))+d) % (1 << 32))
+                       for h, j, k, d in product(range(2), repeat=4)), reverse=True)
+    first = v.top(17)
+    assert sorted(first[:16], reverse=True) == expected
+    assert first[16][0] == 38430716850427222
+    for j, length in ((10, 4), (19, 13)):
+        _, basis = pivots(32, (1 << length)-1, LEFT)
+        assert basis[j-1] and basis[j]
+    vals = {x: xor_count(u, v, omega, x) for x in (z, z ''^ (1 << 31))}
+    best = max(vals.values())
+    return dict(modes=[x for x in vals if vals[x] == best],
+                count=best, probability=best/(u.den*v.den))
+
+
+'"''' + s[pos:]
+s=s.replace('    \"\"\"Probability of a fresh rotation rank below target (upper bound).\"\"\"','    \"\"\"Count fresh words with rank below target (upper bound).\"\"\"')
+open(p,'w').write(s)
+PY
+/home/sdancer/neo/.venv/bin/python -B - <<'PY'
+from family import *
+import json
+u,v=Transfer(32,0,True),Transfer(32,0,False)
+ref=json.load(open('results.json'))['first']['32,0']['xor']
+for om in [0,1<<30,17]:
+ ans=xor_modes(u,v,om);print(om,ans)
+ if not om: assert ans==ref
+PY
+rm checks.tmp second.tmp large.tmp
+git add family.py results.json && git commit -m 'Certify low-bit XOR modes, stream two-round tables and record exhaustive and sample checks'" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 2851ms:
+0 {'modes': [1074267136], 'count': 48716721246368371112261552815110976862086884864, 'probability': 0.033333333334705166}
+1073741824 {'modes': [3221750784], 'count': 48716721246368371112261552815110976862086884864, 'probability': 0.033333333334705166}
+17 {'modes': [1074267136], 'count': 48716721246368372843546891475004809335403706880, 'probability': 0.03333333333470517}
+[master 0ff579d] Certify low-bit XOR modes, stream two-round tables and record exhaustive and sample checks
+ 2 files changed, 1195 insertions(+), 17 deletions(-)
+ create mode 100644 results.json
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python -B - <<'PY'
+import json, family
+r=family.build()
+assert json.loads(json.dumps(r)) == json.load(open(\"results.json\"))
+print('Recomputed results match')
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 63784ms:
+Computing 6,0
+Computing 6,5
+Computing 8,0
+Computing 8,7
+Computing 10,0
+Computing 10,9
+Computing 32,0
+Computing 32,31
+Recomputed results match
+
+exec
+/usr/bin/zsh -lc "cat > REPORT.md <<'EOF'
+# Modular differences through the word step
+
+## Scope and conventions
+
+Write \\(M=2"'^n'"\\), use indices from zero, and write \\(B,C\\) for the second
+and third input words to reserve \\(b\\) for the bit index. Differences are
+copy 1 minus copy 0. Subscripts count steps, so the step with the public
+offset \\(\\Omega=(w\\oplus\\omega)-w\\) gives \\(A_1,E_1\\). The horizon \\(D\\)
+counts **further** steps, with equal block words in each.
+
+Uniform marginal laws of \\(x,y\\) alone do not specify the requested law.
+For example at \\(b=n-1\\), setting \\(f=g\\) removes the choice difference,
+whereas opposite top bits give a fixed extra \\(2"'^{n-1}'"\\). Even independence
+of \\(x,y\\) needs specifying. I use the product-uniform law on the six words
+in the exhaustive check, and independent uniform \\(d,h\\) for later steps.
+This is the uniform law on the initial state. With a different prior the
+pointwise formulas still hold, but counts need reweighting.
+
+The numerical benchmark uses \\(\\Omega=0\\), since no numerical public words
+were supplied. The one-step pair mass table works for **every** offset.
+The two-step and horizon results specify their offset. See [RESULTS.md](RESULTS.md)
+for the tables and [family.py](family.py) for executable integer calculations.
+
+## One step
+
+**Lemma 1 (shift and signed digits).** Put \\(\\alpha=2"'^b'"\\). Let
+\\(R_z=z\\oplus(z+\\alpha)\\), \\(D_i=\\Sigma_i(R_z)\\) and
+\\(s_j(z)=1-2z_j\\). Define
+\\[
+ H_i(z)=D_i-2(D_i\\mathbin{\\&}\\Sigma_i(z)).
+\\]
+Then the full difference is
+\\[
+ (A_1,\\alpha,0,0,E_1,\\alpha,0,0),\\qquad
+ E_1=\\Omega+U,\\quad A_1=E_1+V,
+\\]
+where the two independent summands are
+\\[
+ U=H_1(x)+\\sum_{j\\in R_x}2"'^j s_j(x)(f_j-g_j),'"\\qquad
+ V=H_0(y)+\\sum_{j\\in R_y}2"'^j s_j(y)(B_j'"\\oplus C_j).
+\\]
+Membership in a mask denotes a set bit.
+
+*Proof.* The two shifts copy \\((a,B,C)\\) and \\((e,f,g)\\) verbatim.
+In the new fifth word \\(d,h,k\\) cancel and the first word has the same
+increment plus the change of the second sum. The rotation map is linear
+over the two-element field. XORing a mask into a word adds the mask minus
+twice its intersection with that word. A changed selector switches between
+\\(f_j,g_j\\). Majority copies its first input precisely where the other
+two bits disagree, and is constant elsewhere. Independence follows from
+the disjoint triples. ∎
+
+This corrects two proposed simplifications. Even with no carry, interchanging
+\\((f_b,g_b)=(1,0),(0,1)\\) keeps their XOR fixed but gives opposite signs,
+distinct for \\(b<n-1\\). During a carry take \\(x=y=2"'^b'"\\) with \\(b+1<n\\).
+Changing just \\(f_{b+1}\\) from zero to one with \\(g=0\\), or just
+\\(B_{b+1}\\) with \\(C=0\\), changes the corresponding result by \\(2"'^{b+1}'"\\).
+The entire run matters. Each rotation mask has at most three times the
+run size, with repeated positions cancelled by XOR.
+
+**Lemma 2 (run and conditional law).** Let \\(r\\) count consecutive ones
+from bit \\(b\\), capped at \\(m=n-b\\). Then
+\\[
+ \\Pr(r\\ge j)=2"'^{-j}'"\\ (0\\le j\\le m),\\quad
+ \\Pr(r=j)=2"'^{-j-1}'"\\ (j<m),\\quad \\Pr(r=m)=2"'^{-m}.
+'"\\]
+The flipped length is \\(L=\\min(r+1,m)\\). Conditional on a specified pattern
+of the run, put \\(F=(z\\mathbin{\\&}R_z)/\\alpha\\).
+The two Boolean increments have the respective laws
+\\[
+ \\alpha(P-Q),\\qquad \\alpha(P-F),
+\\]
+with fresh independent uniform integers \\(P,Q\\) in \\([0,2"'^L)'"\\) in each
+formula. Both laws are independent of the remaining bits of their input.
+
+*Proof.* Each prescribed run bit costs one fair bit, including a terminating
+zero unless the run overflows. For choice, complement both auxiliary bits
+at every negative sign. For majority complement the disagreement bit at
+those signs, then subtract the mask of complemented positions. These
+operations preserve uniformity. In particular the choice coefficient has
+mass \\((2"'^L-|j|)/4''^L'"\\) for \\(|j|<2"'^L'"\\), before modular folding. ∎
+
+For \\(b=0\\), a full-width pattern has positive probability and both
+Boolean laws on that event are uniform modulo \\(M\\). Thus the joint support
+is exactly \\(M"'^2'"\\). For \\(b=n-1\\), only the top bit flips. Its sign is
+immaterial in the Boolean increments. At 32 bits each rotation contributes
+three independent fair signs below the top bit, and the Boolean increment
+is an independent fair top bit. Each summand has 16 equally likely values,
+so the pair is uniform on 256 points. Indeed the six off-centre input
+positions in each triple of rotation rows are distinct, and signed sums
+of those three powers are distinct modulo the top bit for these positions.
+
+**Lemma 3 (closed no-carry terms and general transfer).** On the event
+\\(z_b=0\\), put \\(D=\\Sigma_i(\\alpha)\\) and let \\(W\\) be the binary span of
+\\(D\\mathbin{\\&}\\Sigma_i(2"'^j)'"\\) for \\(j\\ne b\\).
+In the ring with \\(X"'^M=1'"\\), the conditional generating function is
+\\[
+ \\frac{1}{|W|}\\sum_{s\\in W} X"'^{D-2s}
+ '"\\begin{cases}
+ (X"'^{-'"\\alpha}+2+X"'^{'"\\alpha})/4 & i=1,\\\\
+ (1+X"'^'"\\alpha)/2 & i=0.
+ \\end{cases}
+\\]
+For both no-carry events multiply the independent laws, shift the first
+by \\(\\Omega\\), shear by \\(A=E+V\\), and weight by \\(1/4\\).
+At 32 bits and \\(b=0\\) the three exponents for the choice rotation are
+\\(26,21,7\\), and for majority \\(30,19,10\\). Each signed sum is equiprobable
+among eight values. The largest contribution per pair from this branch is
+\\(1/1024\\). Other runs add to it.
+
+*Proof and algorithm.* A uniform binary linear image is uniform on its
+span. For a general length \\(L\\), enumerate the pattern of \\(L-1\\) ones
+then zero and, when \\(L=m\\), also the all-ones overflow. Each has weight
+\\(2"'^{-L}'"\\). Replace \\(D\\) by \\(\\Sigma_i(R)\\), discard all columns in
+\\(R\\), and translate the span by the masked rotation of the fixed bits.
+Use the Boolean factors of Lemma 2. This also covers coinciding rotations
+at small widths.
+
+In "'`Transfer`, eliminate the columns by their least set bit. Scan from
+low to high, branching on a fresh fair coefficient at each pivot. Keep
+the future part of the sign mask and a signed integer carry. At bit '"\\(j\\)
+add the digit \\(D_j-2s_j\\), the carry and a Boolean digit. Inside the run
+those digits are \\((-1,0,0,1)\\) for choice and \\((0,1-2z_j)\\) for majority.
+Outside they vanish. Emit the parity and pass the floor of half the sum.
+Discard the final carry. With rank \\(d\\) and \\(s=2,1\\) auxiliary bits per
+digit respectively, the initial multiplicity is
+\\(2"'^{(1+s)(n-L)-d}'"\\). This counts all completions, including the kernel
+and unused auxiliary bits. The denominators are \\(M"'^3,M''^2'"\\), the latter
+integrating out one redundant majority word.
+
+For support, merge equal reachable node sets and add the two child support
+counts. For ranked output, a node's upper bound is the maximum over emitted
+bits of the weighted sum of child bounds, with terminal bound one. Taking
+the sum before maximizing each child's own suffix gives an upper bound by
+induction. A priority queue expands the largest bound first. At a complete
+word its weight is exact. Thus emitted weights are sorted, including ties.
+Writing \\(u,v\\) for the two normalized histograms gives
+\\[
+ p(a,e)=u(e-\\Omega)v(a-e).
+\\]
+The shear is bijective, so supports multiply, maxima multiply and the
+top masses are sums of the largest products. "'`one_round` merges sorted
+rows lazily, starting the next row when its predecessor'"'s first entry is
+popped. Every unopened row is bounded by that entry. ∎
+
+## The XOR of the two modular differences
+
+**Lemma 4 (finite modal formula).** For any width and bit, let
+\\(Z=A_1\\oplus E_1\\), \\(J_z=z\\mathbin{\\&}(M/2-1)\\). Define
+\\[
+ P_z=\\sum_{s\\subseteq J_z} v(z-2s)
+       \\sum_{e:\\ e\\mathbin{\\&}J_z=s}u(e-\\Omega).
+\\]
+Here \\(s\\) ranges over submasks. All maximizing words are exactly the
+indices with \\(\\prod_{t=0}"'^{M-1}[P_z'"\\ge P_t]=1\\).
+A closed finite expression for the least mode is
+\\[
+ \\sum_{z=0}"'^{M-1}z'"\\prod_{t<z}[P_z>P_t]\\prod_{t>z}[P_z\\ge P_t].
+\\]
+The histograms in this expression are the finite run sums of Lemma 3.
+This general formula can be large. The endpoint simplifications below
+avoid the exhaustive comparison at 32 bits.
+
+*Proof.* For fixed \\(e\\), the required increment is
+\\((e\\oplus z)-e=z-2(e\\mathbin{\\&}z)\\). The top bit in the intersection
+drops out. Independence proves the formula and the strict comparisons
+break ties. "'`xor_count` sums subcube masses by tracking the carry in the
+addition of '"\\(\\Omega\\). For a shortcut, take leading lists of \\(u,v\\)
+and reserve the last listed \\(v\\) value as a bound \\(c\\) on the omitted
+entries. If the retained \\(u\\) mass is \\(s\\), each partial score is short
+by at most \\((1-s)\\max v+sc\\), since each \\(e\\) needs a single increment.
+Extend lists until an omitted score cannot win, or use the entire table.
+For fixed \\(z\\), a second upper bound starts at \\(c\\) and adds the excess
+above \\(c\\) of each retained increment times the required subcube mass.
+Only provably losing words are skipped. ∎
+
+**Lemma 5 (32-bit endpoint modes).** For \\(b=31\\), one mode for every
+offset is \\(z=\\mathtt{20040200}_{16}=\\Sigma_0(2"'^{31})'"\\), of mass \\(1/16\\).
+For \\(b=0\\) put \\(z_*=\\mathtt{40080400}_{16}=\\Sigma_0(1)\\) and
+\\(p=\\Pr((U+\\Omega)_{30}=1)\\). The mode is \\(z_*\\) for \\(p<1/2\\),
+\\(z_*\\oplus 2"'^{31}'"\\) for \\(p>1/2\\), and both at equality.
+
+*Proof.* In the high-bit case every increment demanded by the displayed
+mask is one of the 16 equal atoms. No score can exceed the largest atom.
+
+For the low-bit case the following integer certificate uses the transfer
+of Lemma 3. "'`low_xor` verifies the leading 17 counts with denominator
+'"\\(2"'^{64}'"\\). The largest 16 are at
+\\[
+ t=z_*-2(2"'^{30}h+2''^{19}j+2''^{10}k)+d,'"\\quad h,j,k,d\\in\\{0,1\\},
+\\]
+with counts \\(C-5592404h-33554432(j\\oplus k)\\),
+\\(C=614891469153850710\\). The next count is
+\\(C'=38430716850427222\\). Hence any winning mask must request a top-16
+increment except on a set of probability at most
+\\((5592404+33554432)/(C-C')<10"'^{-9}'"\\), since \\(z_*\\) always requests
+one of them.
+
+An odd mask requires \\(t=1\\bmod 4\\) for those increments, forcing one
+parity of \\(E_1\\). Already on the no-carry choice branch the parity is
+fair. An even mask must have its first one at bit 10 by reduction modulo
+\\(2"'^{11}'"\\). At position \\(i=10\\), the signed digits starting there must
+sum to \\(\\pm1\\bmod 2"'^9'"\\) in units of \\(2"'^i'"\\). If bit \\(i+1\\) of the mask
+is set, reduction modulo 8 forces a fixed XOR of bits \\(i,i+1\\) of
+\\(E_1\\), depending on whether mask bit \\(i+2\\) is set. This is impossible
+at the required probability. Indeed, for \\((i,L)=(10,4),(19,13)\\)
+the sign basis of Lemma 3 has pivots at \\(i-1,i\\) (checked in "'`low_xor`).
+Conditional on that terminating run, the two corresponding sign bits
+are fair jointly given the earlier pivots. In '"\\(D-2s\\) they make bits
+\\(i,i+1\\) jointly fair even after any fixed translation and independent
+Boolean increment. The failure probability is at least \\(2"'^{-L-1}'"\\).
+
+With mask bit 11 absent, the sign at 10 is fixed by reduction modulo 4
+in those units. All intervening mask bits through 18 must vanish, since
+a nonempty signed sum would have valuation at its lowest set bit.
+Subtract the signed term at 10 and repeat at 19, this time modulo
+\\(2"'^{11}'"\\) in units of \\(2"'^{19}'"\\). Thus bits 19 and 30 are required
+and 20 through 29 vanish. Only bit 31 remains optional. Toggling it
+interchanges the sign of the term at 30 in the increment modulo \\(2"'^{32}'"\\).
+The count formula now gives the claimed comparison. ∎
+EOF" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+codex
+I reran the full calculation and reproduced `results.json` exactly. For the zero-offset benchmark, the proof bounds every second-round list of 65,536 vectors by 42.20% for the low bit and 18.63% for the high bit. I’ll include the proof and explain why later rounds can return to an earlier distribution.
+exec
+/usr/bin/zsh -lc "cat >> REPORT.md <<'EOF'
+
+## Two steps
+
+**Lemma 6 (conditional factorization).** The difference vector becomes
+\\[
+ (A_2,A_1,\\alpha,0,E_2,E_1,\\alpha,0).
+\\]
+Thus the third and seventh words carry the prescribed increment. A table
+of just the new pair omits two random coordinates. Write \\(u_0,v_0\\) for
+the new base fifth and first words after step one. For \\(e=E_1,a=A_1\\)
+put
+\\[
+\\begin{aligned}
+ p &= \\Sigma_1(u_0+e)-\\Sigma_1(u_0)
+ +\\mathrm{Ch}(u_0+e,x+\\alpha,f)-\\mathrm{Ch}(u_0,x,f),\\\\
+ t &= \\Sigma_0(v_0+a)-\\Sigma_0(v_0)
+ +\\mathrm{Maj}(v_0+a,y+\\alpha,B)-\\mathrm{Maj}(v_0,y,B).
+\\end{aligned}
+\\]
+Then \\(E_2=p, A_2=p+t\\). Let \\(L(e,p)\\) count \\((x,f,g,u_0)\\)
+and \\(R_e(a,t)\\) count \\((y,B,C,v_0)\\) with \\(a=e+V\\). The vector atom
+has numerator \\(L(e,p)R_e(a,t)\\) over \\(M"'^8'"\\). The pair numerator is
+\\[
+ N(p+t,p)=\\sum_e L(e,p)\\sum_a R_e(a,t).
+\\]
+Its support is \\(\\sum_{p,t}[N(p+t,p)>0]\\) and its top sums use the
+largest entries of \\(N\\). For full vectors, sum the products of the
+two support sizes at each \\(e\\), and merge their sorted product lists.
+
+*Proof.* Shifting gives the displayed coordinates and the agreed fourth
+and eighth inputs cancel in the new sums. With the other six original
+words fixed, \\(h\\) fixes \\(v_0\\) bijectively, then \\(d\\) fixes \\(u_0\\)
+bijectively. Thus both are fresh independent uniform words independent
+of all six. Assigning the first difference \\(e\\) to the right computation
+gives the stated product. Resampling every state word independently at
+step two would destroy the dependence on the original selectors. ∎
+
+**Lemma 7 (reduced-width evaluation).** The matrices of Lemma 6 can be
+formed by additions of uniform subset sums.
+
+*Proof.* For fixed \\(x\\) and first choice coefficient \\(j=P-Q\\), the
+permitted \\(P\\)'s form
+\\([\\max(0,j),\\min(2"'^L,2''^L+j))'"\\). Split it into aligned binary blocks,
+undo the sign complements, and leave all outside bits of \\(f\\) free.
+The run of \\(g\\) is determined and its other bits give multiplicity
+\\(2"'^{n-L}'"\\). In the second choice the coefficient of a free \\(f_i\\)
+in units of \\(2"'^i'"\\) is \\((u_0)_i-(u_0+e)_i\\).
+Move negative coefficients into the offset by complementing their bits.
+
+On the right, \\(B\\oplus C\\) is independent of \\(B\\), so the first
+majority count comes from Lemma 2. In the second majority
+\\(\\mathrm{Maj}(v,y,B)=(v\\mathbin{\\&}y)+((v\\oplus y)\\mathbin{\\&}B)\\).
+The variable mask is the XOR of the changes in \\(v,y\\). Outside the
+run of \\(y\\), a flip of \\(v_i\\) contributes its signed change times
+a fair bit regardless of \\(y_i\\). Thus only the run and its signs need
+retaining after counting first increments. Again shift away negative
+coefficients. For each variable bit, add the row to its cyclic shift
+by the bit weight. Unused bits multiply the count by two each.
+
+"'`left_two`, `right_slabs` and `two_round` implement this calculation
+for widths through 12. Intermediate weighted histograms are exact since
+all partial counts are nonnegative integers at most '"\\(2"'^{48}'"\\), inside
+the exact integer range of binary64. Larger final products use split
+integer limbs with sums below \\(2"'^{63}'"\\) and arbitrary-precision
+recombination. "'`direct_two` gives a separate unrestricted-width integer
+algorithm by the defining finite sums. Its cost makes it useful only
+on tiny examples. The 32-bit second-step population table has not been
+evaluated exhaustively. ∎
+
+## Horizon
+
+**Lemma 8 (finite evolution and recurrence).** Let '"\\(S_D\\) be the support
+size of the full difference vector and \\(P_D\\) its greatest atom.
+For \\(0\\le D<3\\),
+\\[
+ S_D\\le S_{D+1}\\le M"'^2 S_D,'"\\qquad P_D/M"'^2'"\\le P_{D+1}\\le P_D.
+\\]
+The optimal mass for any given list size is nonincreasing through
+\\(D=3\\). The same projection argument from \\(D=3\\) to 4 no longer works.
+
+*Proof.* Both length-four shift registers keep the previous random
+pairs through four steps. During this interval each new pair refines
+each existing atom into at most \\(M"'^2'"\\) pieces. Projection also maps
+a list to one of no greater size. At the next step the first random
+pair drops out. At arbitrary depth exact evolution can retain counts
+of \\((s,\\delta)\\), starting with one for each base state and the specified
+input increment. For the two step maps \\(F,G\\) move each count to
+\\((F(s),G(s+\\delta)-F(s))\\) and sum over the base state to read the law.
+Always \\(S_D\\le M"'^8'"\\), \\(1/S_D\\le P_D\\le1\\). There is no general
+independent branching law on differences alone.
+
+In particular choose the later public words to make \\(k+w\\) constant.
+Each common step is the same permutation. Its inverse recovers the six
+shifted inputs directly, subtracts the second sum from the first output
+to recover the first sum, then solves for \\(d,h\\). A permutation of a
+finite set has finite order \\(T\\). At every \\(D=jT\\) both copies return
+to their states just after the initial step. This proves recurrence of
+the entire law, even for nonzero initial offset. Consequently **no finite
+largest D follows from the question**. In this allowed example the set
+of successful depths is unbounded whenever depth zero succeeds. ∎
+
+**Lemma 9 (a certified first failure).** For \\(n=32,\\Omega=0\\) and either
+endpoint bit, the longest initial interval of depths satisfying the
+half-mass test ends at \\(D=0\\). The test fails for \\(D=1,2,3,4\\).
+
+*Proof.* The depth-zero optimal masses in RESULTS exceed half. The
+following certificate bounds depth one without relying on simulation.
+For \\(b=0\\) discard inputs on which either original run extends beyond
+the low six bits. Their union has probability at most \\(2/64\\).
+Block those six positions, or just the top position for \\(b=31\\), when
+counting free bits below.
+
+Fix the six old words. For either fresh word \\(z=u_0,v_0\\) with assigned
+increment \\(d=e,a\\), reveal the flip mask \\(J=z\\oplus(z+d)\\) and the
+bits on it and on the blocked positions. The other bits remain fair and
+independent. Indeed the equation \\(d=J-2(z\\mathbin{\\&}J)\\) imposes no
+further condition. This revelation fixes the second Boolean difference,
+since outside these positions neither changing input flips.
+Let \\(r\\) be the rank of the remaining input columns of the rotation
+map restricted to rows in \\(\\Sigma_i(J)\\) below the top bit.
+The rotation difference is uniform on \\(2"'^r'"\\) points because doubling
+the projected sign pattern is injective below the top bit. The two
+fresh words are independent. If their ranks are at least 3 and 8
+respectively, any individual new pair costs at most \\(2"'^{-11}'"\\) in
+conditional probability.
+
+"'`weak_mass` counts an upper bound on words failing a rank test. In the
+remaining width an even increment leaves the next bit unchanged and
+divides by two with multiplicity two. An odd increment flips that bit
+and leaves the floor or ceiling half with one choice each, modulo the
+remaining width. A zero increment finishes the mask. At 15 flips the
+routine charges every remaining completion as a failure, a conservative
+shortcut. Thus for each first pair of mass '"\\(w_i\\), the product \\(g_i\\)
+of the two certified good fractions lower-bounds the chance of the
+rank test passing, independently of the old words.
+
+Use a price \\(\\lambda\\) per listed vector. For group \\(i\\), the sum
+of positive excesses above that price is at most \\((w_i-\\lambda)_+\\).
+Another bound after charging the discarded inputs separately is
+\\[
+ w_i(1-g_i)+(w_i-2"'^{11}'"\\lambda)_+.
+\\]
+Indeed the bad component contributes at most its mass. Every good atom
+has mass \\(x\\le w_i/2"'^{11}'"\\), hence
+\\((x-\\lambda)_+\\le x(1-2"'^{11}'"\\lambda/w_i)_+\\).
+Use the smaller bound for the first 384 groups (or all if fewer).
+For the rest use the first bound. Add \\(65536\\lambda\\) and the discarded
+mass. For the low bit take the 65536th first-pair probability as price,
+so no later group contributes. For the high bit take \\(1/(256\\cdot2048)\\).
+The exact integer results from "'`list_certificate` are below 0.4220 and
+0.1863 respectively. The pair '"\\((A_2,E_2)\\) and \\((A_1,E_1)\\) remain
+together through step four, hence the certificate applies through
+\\(D=3\\).
+
+At \\(D=4\\) only the second pair remains from those two. The preceding
+certificate used both pairs and does not by itself bound this depth. ∎
+EOF
+sed -i 's/The test fails for \\\\(D=1,2,3,4\\\\)/The test fails for \\\\(D=1,2,3\\\\)/' REPORT.md
+grep 'test fails' REPORT.md" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+half-mass test ends at \(D=0\). The test fails for \(D=1,2,3\).
+
+exec
+/usr/bin/zsh -lc "cat >> REPORT.md <<'EOF'
+
+## Candidate selection
+
+**Lemma 10 (selection).** For a weight limit \\(t\\), let
+\\(G_t=\\sum_{j=0}"'^{'"\\min(t,n)}\\binom nj\\). The success probability in
+\\(q\\) trials is \\(1-(1-G_t/M)"'^q'"\\). The mean number of trials through
+the first success is \\(M/G_t\\). For the joint mode, the probability of
+meeting threshold \\(2"'^{-k}'"\\) in any positive number of trials is exactly
+\\([\\max u\\max v\\ge2"'^{-k}]'"\\).
+
+*Proof.* Count possible sets of occupied positions and multiply independent
+failure probabilities. Summing the geometric tail gives the mean.
+Changing \\(\\omega\\) only translates both first differences by the same
+known modular offset. Every ordered pair of atom weights is preserved.
+With zero trials both successes have probability zero. ∎
+
+If the threshold refers instead to the **XOR** mode, Lemma 5 gives the
+same answer for all positive trial counts at either 32-bit endpoint.
+For \\(b=0\\) the answers at \\(k=4,8\\) are respectively zero and one,
+since the displayed 16 counts all lie strictly between the two thresholds
+after normalization. For \\(b=31\\) both answers are one. At general
+width count offsets meeting the modal threshold by Lemma 4 and substitute
+that count for \\(G_t\\), since \\(\\omega\\mapsto\\Omega\\) is a bijection.
+
+## Validation and interpretation
+
+**Lemma 11 (exhaustive multiplicities).** Comparing the two marginal
+histograms of direct steps with the transfer determines every joint
+count on the six-word input space.
+
+*Proof.* For fixed \\(x\\) or \\(y\\), outside the flipped positions the
+two Boolean outputs agree bitwise. Values there cancel in their modular
+subtraction. Enumerate both auxiliary words on the run and multiply
+each entry by \\(2"'^{2(n-L)}'"\\). Direct evaluation of both complete steps
+gives the histograms for \\(E_1\\) and \\(A_1-E_1\\). The two projection
+loops can share indices since their outer product later forms every
+combination independently. This counts \\(M"'^6'"\\) tuples exactly. The
+majority histogram from the transfer must be multiplied by \\(M\\) to
+restore the redundant input. The change of coordinates to \\((A_1,E_1)\\)
+is bijective. ∎
+
+The 32-bit first-step checks use **fixed** lists chosen by exact counts
+before sampling. Each hit count has binomial standard deviation
+\\(\\sqrt{Np(1-p)}\\) under independent sampling. For later steps ranks
+chosen from the sample would bias point estimates upward. Instead report
+observed counts and conservative one-sided bounds. If the observed
+largest \\(k\\) bins contain \\(H\\) hits, the fixed population-optimal list
+has at most \\(H\\) hits in these trials. For its mean hit count \\(m\\),
+the binomial lower tail at \\(h<m\\) is bounded by
+\\(\\exp(-(m-h)"'^2/(2m))'"\\), by exponential Markov applied to the binomial
+generating function and \\(1-x\\le e"'^{-x}'"\\). Inverting gives the upper
+bound \\((H+l+\\sqrt{l"'^2+2lH})/N'"\\) capped at one, with \\(l=\\log(10"'^6)'"\\)
+and per-comparison failure probability at most \\(10"'^{-6}'"\\).
+Observed support is always a lower bound. A sample with all distinct
+outputs cannot resolve the true modal mass. These sample statements
+are separate from the exact rank certificate.
+EOF
+git add REPORT.md && git commit -m 'Prove the corrected laws, endpoint modes, list certificate and recurrence obstruction' 
+/home/sdancer/neo/.venv/bin/python -B - <<'PY'
+import json
+r=json.load(open('results.json'))
+for k,v in r['first'].items():
+ if 'mc' in v:
+  print(k,[(d,a['observed']) for d,a in v['mc']['vectors'].items()])
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+[master c29abbc] Prove the corrected laws, endpoint modes, list certificate and recurrence obstruction
+ 1 file changed, 432 insertions(+)
+ create mode 100644 REPORT.md
+32,0 [('1', 2097152), ('2', 2097152), ('3', 2097152), ('4', 2097152), ('5', 2097152), ('6', 2097152)]
+32,31 [('1', 2097152), ('2', 2097152), ('3', 2097152), ('4', 2097152), ('5', 2097152), ('6', 2097152)]
+
+codex
+The proofs are committed. I’m checking the tables against the saved integer counts and labeling the 32-bit second-round figures as observed counts and probability bounds. The sample had too few repeated pairs to estimate the true modal mass reliably.
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python -B - <<'PY' > RESULTS.md
+import json
+r=json.load(open(\"results.json\"))
+print(\"\"\"# Numerical results
+
+The initial state is uniform on all eight words. The main tables use
+Ω = 0. The first-step **pair** probabilities and support sizes apply
+to any Ω. The XOR modes and later tables use the stated offset.
+All exact probabilities below are rounded for display. [results.json](results.json)
+stores integer counts and denominators. See [REPORT.md](REPORT.md) for proofs.
+
+## One step, exact
+
+Each top column gives cumulative probability, including ties up to the
+specified number of entries. The first pair determines the full vector.
+\"\"\")
+def table(data,kind=None):
+ print('| n | b | Support | Peak | Top 4 | Top 16 | Top 64 |')
+ print('|--:|--:|--:|--:|--:|--:|--:|')
+ for key,row in data.items():
+  n,b=key.split(',')
+  s=row[kind] if kind else row
+  print('|',n,'|',b,'|',s['support'],'|',' | '.join(f'{x:.10g}' for x in s['mass'].values()),'|')
+table(r['first'])
+print(\"\"\"
+| n | b | One pair mode (A,E), decimal | One XOR mode, hex | XOR peak | Number of XOR modes | Top 65,536 pairs |
+|--:|--:|:--|--:|--:|--:|--:|\"\"\")
+for k,v in r['first'].items():
+ n,b=k.split(',')
+ z=v['xor']
+ print(f\"| {n} | {b} | {tuple(v['mode'])} | "'`{z['"'modes'][0]:x}"'` | {z['"'probability']:.12g} | {len(z['modes'])} | {v['list_mass']:.12g} |\")
+print(\"\"\"
+For n = 32 and b = 31, the 16 tied XOR modes at Ω = 0 are the four
+values "'`2003fe00`, `20040200`, `201bfe00`, `201c0200` with the top two
+bits set arbitrarily. For b = 0 the unique mode is `40080400`.
+Lemma 5 covers other offsets.
+
+## Two steps, exact at reduced widths
+
+The new pair is (A₂,E₂). The full vector also carries (A₁,E₁).
+
+### New pair
+""")
+table(r['"'second'],'pair')
+print('\\n### Full vector\\n')
+table(r['second'],'vector')
+print(\"\"\"
+## Exhaustive checks
+
+The reference self-test passed before analysis. The width-dependent step
+also matched seven successive reference steps at 32 bits. The exhaustive
+comparison used Ω = 17, with the six-word counts formed by the Cartesian
+product in Lemma 11. Equality of the two factor histograms tests the
+entire table at every offset by translation. All bit positions passed.
+
+| Width | Tuples per bit position | Bit positions | Mismatched joint bins |
+|--:|--:|:--|--:|\"\"\")
+for n in range(6,13):
+ print(f'| {n} | 2"'^{6*n} | 0–{n-1} | 0 |'"')
+print(\"\"\"
+Through width 10, the checks also explicitly materialized the joint
+matrix, sorted its leading 64 counts and compared all XOR mode ties.
+The independent two-step integer counter agreed with the faster method
+on support and all four top sums for both the pair and vector at widths
+2 and 3, all positions, Ω = 0 and 3.
+
+## 32-bit sampling
+
+The same 2,097,152 independent base-state draws were used at both bit
+positions, with generator seed 20261216, zero block words, and the first
+seven constants from the reference. No fresh state was drawn between
+steps. Each row below counts hits on a fixed exact first-step list.
+SE denotes the binomial standard error of the sample proportion.
+
+| b | List size | Exact | Hits | Sample | SE | Error in SE |
+|--:|--:|--:|--:|--:|--:|--:|\"\"\")
+for b in (0,31):
+ v=r['first'][f'32,{b}']
+ for k,row in v['mc']['first'].items():
+  p=v['mass'].get(k,v['list_mass'])
+  z=f\"{row['z']:+.3f}\" if row['se'] else 'exact'
+  print(f\"| {b} | {k} | {p:.10g} | {row['hits']} | {row['estimate']:.10g} | {row['se']:.5g} | {z} |\")
+print(\"\"\"
+All nonconstant checks were within two standard errors.
+
+### Second-step and later observations
+
+These are sample counts. Divide hits by 2,097,152 for empirical top
+masses. Distinct counts lower-bound population support. The top bins
+are selected in the sample, so their frequencies can substantially
+overstate population peaks.
+
+| Quantity | b | Distinct | Peak hits | Top 4 hits | Top 16 hits | Top 64 hits | Top 65,536 hits |
+|:--|--:|--:|--:|--:|--:|--:|--:|\"\"\")
+rows=[]
+for b in (0,31):
+ m=r['first'][f'32,{b}']['mc']
+ rows.append(('New pair at step 2',b,m['pair2']))
+ assert all(v==m['vectors']['1'] for v in m['vectors'].values())
+ rows.append(('Full vector, each D = 1–6',b,m['vectors']['1']))
+for desc,b,v in rows:
+ print('|',desc,'|',b,'|',v['observed'],'|',' | '.join(map(str,v['hits'].values())),'|')
+print(\"\"\"
+Upper bounds for **population** top masses from the sample, with
+per-entry failure probability at most 10⁻⁶ under the sampling model,
+follow from the lower-tail inversion in the report. No exact 32-bit
+second-step support or peak is inferred from the sparse sample.
+
+| Quantity | b | Peak | Top 4 | Top 16 | Top 64 | Top 65,536 |
+|:--|--:|--:|--:|--:|--:|--:|\"\"\")
+from math import ceil
+for desc,b,v in rows:
+ print('|',desc,'|',b,'|',' | '.join(f'{ceil(x*1e10)/1e10:.10g}' for x in v['upper'].values()),'|')
+print(\"\"\"
+## 32-bit list horizon, exact certificate at Ω = 0
+
+D counts further steps after the one with the public offset. The
+bounds here are deterministic and rounded upward. The complete integer
+certificates appear under "'`horizon` in the JSON.
+
+| b | Best mass at D = 0 | Upper bound for D = 1, 2, 3 | Last depth before first failure |
+|--:|--:|--:|--:|""")
+for b in (0,31):
+ v=r['"'first'][f'32,{b}']
+ h=v['horizon']
+ assert h['numerator']*2 < h['denominator']
+ print(f\"| {b} | {v['list_mass']:.12g} | {ceil(h['upper']*1e9)/1e9:.9f} | 0 |\")
+print(\"\"\"
+There is no universal last successful depth. Equal later steps can
+repeat a permutation and return to the initial successful law infinitely
+often. Results for D = 4–6 above concern just the sampled public sequence.
+
+## Uniform candidate masks, exact
+
+For a row with G good masks out of M = 4,294,967,296, the exact probability
+of a success in q draws is **1 − ((M − G)/M)"'^q**. The mean waiting time
+is exactly M/G.
+
+| Weight limit | G | M − G | Mean draws, rounded |
+|--:|--:|--:|--:|""")
+for t,w in v['"'selection']['weight'].items():
+ print(f\"| {t} | {w['good']} | {w['miss']} | {w['mean']:,.3f} |\")
+print(\"\"\"
+For any positive q the probabilities that at least one candidate meets
+the **joint peak** threshold are as follows.
+
+| b | At least 2⁻⁴ | At least 2⁻⁸ |
+|--:|--:|--:|
+| 0 | 0 | 0 |
+| 31 | 0 | 1 |
+
+## Reproduction
+
+Run these commands from the repository root. The second command
+regenerates "'`results.json` and checks the integer and sampled calculations.
+
+```sh
+/home/sdancer/neo/.venv/bin/python arxref.py
+/home/sdancer/neo/.venv/bin/python -B family.py
+```""")
+PY
+cat RESULTS.md' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+# Numerical results
+
+The initial state is uniform on all eight words. The main tables use
+Ω = 0. The first-step **pair** probabilities and support sizes apply
+to any Ω. The XOR modes and later tables use the stated offset.
+All exact probabilities below are rounded for display. [results.json](results.json)
+stores integer counts and denominators. See [REPORT.md](REPORT.md) for proofs.
+
+## One step, exact
+
+Each top column gives cumulative probability, including ties up to the
+specified number of entries. The first pair determines the full vector.
+
+| n | b | Support | Peak | Top 4 | Top 16 | Top 64 |
+|--:|--:|--:|--:|--:|--:|--:|
+| 6 | 0 | 4096 | 0.006968304515 | 0.02769339085 | 0.1066532135 | 0.3701176643 |
+| 6 | 5 | 32 | 0.03125 | 0.125 | 0.5 | 1 |
+| 8 | 0 | 65536 | 0.002702063255 | 0.01080825302 | 0.04290649504 | 0.1522969771 |
+| 8 | 7 | 128 | 0.0078125 | 0.03125 | 0.125 | 0.5 |
+| 10 | 0 | 1048576 | 0.02478459486 | 0.09911444813 | 0.297672909 | 0.5347605555 |
+| 10 | 9 | 32 | 0.03125 | 0.125 | 0.5 | 1 |
+| 32 | 0 | 18446744073709551616 | 0.001075269034 | 0.004301076134 | 0.01720430454 | 0.06881721815 |
+| 32 | 31 | 256 | 0.00390625 | 0.015625 | 0.0625 | 0.25 |
+
+| n | b | One pair mode (A,E), decimal | One XOR mode, hex | XOR peak | Number of XOR modes | Top 65,536 pairs |
+|--:|--:|:--|--:|--:|--:|--:|
+| 6 | 0 | (17, 29) | `34` | 0.0746560096741 | 1 | 1 |
+| 6 | 5 | (23, 17) | `6` | 0.125 | 8 | 1 |
+| 8 | 0 | (216, 164) | `cc` | 0.035831333138 | 1 | 1 |
+| 8 | 7 | (104, 78) | `22` | 0.0625 | 12 | 1 |
+| 10 | 0 | (688, 560) | `80` | 0.167356806352 | 1 | 0.997951591521 |
+| 10 | 9 | (328, 264) | `40` | 0.25 | 4 | 1 |
+| 32 | 0 | (1142422400, 69205888) | `40080400` | 0.0333333333347 | 1 | 0.631968916882 |
+| 32 | 31 | (569114048, 32505792) | `2003fe00` | 0.0625 | 16 | 1 |
+
+For n = 32 and b = 31, the 16 tied XOR modes at Ω = 0 are the four
+values `2003fe00`, `20040200`, `201bfe00`, `201c0200` with the top two
+bits set arbitrarily. For b = 0 the unique mode is `40080400`.
+Lemma 5 covers other offsets.
+
+## Two steps, exact at reduced widths
+
+The new pair is (A₂,E₂). The full vector also carries (A₁,E₁).
+
+### New pair
+
+| n | b | Support | Peak | Top 4 | Top 16 | Top 64 |
+|--:|--:|--:|--:|--:|--:|--:|
+| 6 | 0 | 4096 | 0.0005493829394 | 0.002149332788 | 0.008201125694 | 0.03137953215 |
+| 6 | 5 | 4096 | 0.0005459748209 | 0.002183899283 | 0.008726835251 | 0.03296661377 |
+| 8 | 0 | 65536 | 3.83145974e-05 | 0.0001509254786 | 0.0005751212226 | 0.002138459172 |
+| 8 | 7 | 65536 | 0.0001064762473 | 0.0004259049892 | 0.001703619957 | 0.00625705719 |
+| 10 | 0 | 1048576 | 6.768911823e-05 | 0.0002706358768 | 0.001039046291 | 0.00376942 |
+| 10 | 9 | 339968 | 0.0001592338085 | 0.0006369352341 | 0.002547740936 | 0.009764105082 |
+
+### Full vector
+
+| n | b | Support | Peak | Top 4 | Top 16 | Top 64 |
+|--:|--:|--:|--:|--:|--:|--:|
+| 6 | 0 | 16474752 | 2.244407369e-05 | 8.977629477e-05 | 0.0003576493473 | 0.00133099423 |
+| 6 | 5 | 131072 | 3.196299076e-05 | 0.000127851963 | 0.0005114078522 | 0.001993745565 |
+| 8 | 0 | 4172306448 | 2.811212996e-06 | 1.109828004e-05 | 4.295204688e-05 | 0.0001499601867 |
+| 8 | 7 | 6651904 | 1.18650496e-05 | 4.74601984e-05 | 0.0001898407936 | 0.0007051229477 |
+| 10 | 0 | 978705335936 | 2.793957543e-05 | 0.0001117524138 | 0.0004361136948 | 0.001697943081 |
+| 10 | 9 | 2719744 | 4.427414387e-05 | 0.0001770965755 | 0.000708386302 | 0.002817213535 |
+
+## Exhaustive checks
+
+The reference self-test passed before analysis. The width-dependent step
+also matched seven successive reference steps at 32 bits. The exhaustive
+comparison used Ω = 17, with the six-word counts formed by the Cartesian
+product in Lemma 11. Equality of the two factor histograms tests the
+entire table at every offset by translation. All bit positions passed.
+
+| Width | Tuples per bit position | Bit positions | Mismatched joint bins |
+|--:|--:|:--|--:|
+| 6 | 2^36 | 0–5 | 0 |
+| 7 | 2^42 | 0–6 | 0 |
+| 8 | 2^48 | 0–7 | 0 |
+| 9 | 2^54 | 0–8 | 0 |
+| 10 | 2^60 | 0–9 | 0 |
+| 11 | 2^66 | 0–10 | 0 |
+| 12 | 2^72 | 0–11 | 0 |
+
+Through width 10, the checks also explicitly materialized the joint
+matrix, sorted its leading 64 counts and compared all XOR mode ties.
+The independent two-step integer counter agreed with the faster method
+on support and all four top sums for both the pair and vector at widths
+2 and 3, all positions, Ω = 0 and 3.
+
+## 32-bit sampling
+
+The same 2,097,152 independent base-state draws were used at both bit
+positions, with generator seed 20261216, zero block words, and the first
+seven constants from the reference. No fresh state was drawn between
+steps. Each row below counts hits on a fixed exact first-step list.
+SE denotes the binomial standard error of the sample proportion.
+
+| b | List size | Exact | Hits | Sample | SE | Error in SE |
+|--:|--:|--:|--:|--:|--:|--:|
+| 0 | 1 | 0.001075269034 | 2346 | 0.001118659973 | 2.2631e-05 | +1.917 |
+| 0 | 4 | 0.004301076134 | 9118 | 0.004347801208 | 4.519e-05 | +1.034 |
+| 0 | 16 | 0.01720430454 | 36202 | 0.0172624588 | 8.9792e-05 | +0.648 |
+| 0 | 64 | 0.06881721815 | 144017 | 0.06867265701 | 0.0001748 | -0.827 |
+| 0 | 65536 | 0.6319689169 | 1324928 | 0.6317749023 | 0.00033302 | -0.583 |
+| 31 | 1 | 0.00390625 | 8198 | 0.003909111023 | 4.3074e-05 | +0.066 |
+| 31 | 4 | 0.015625 | 32763 | 0.01562261581 | 8.564e-05 | -0.028 |
+| 31 | 16 | 0.0625 | 131384 | 0.06264877319 | 0.00016715 | +0.890 |
+| 31 | 64 | 0.25 | 525070 | 0.2503728867 | 0.00029901 | +1.247 |
+| 31 | 65536 | 1 | 2097152 | 1 | 0 | exact |
+
+All nonconstant checks were within two standard errors.
+
+### Second-step and later observations
+
+These are sample counts. Divide hits by 2,097,152 for empirical top
+masses. Distinct counts lower-bound population support. The top bins
+are selected in the sample, so their frequencies can substantially
+overstate population peaks.
+
+| Quantity | b | Distinct | Peak hits | Top 4 hits | Top 16 hits | Top 64 hits | Top 65,536 hits |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| New pair at step 2 | 0 | 2097152 | 1 | 4 | 16 | 64 | 65536 |
+| Full vector, each D = 1–6 | 0 | 2097152 | 1 | 4 | 16 | 64 | 65536 |
+| New pair at step 2 | 31 | 2097140 | 2 | 8 | 28 | 76 | 65548 |
+| Full vector, each D = 1–6 | 31 | 2097152 | 1 | 4 | 16 | 64 | 65536 |
+
+Upper bounds for **population** top masses from the sample, with
+per-entry failure probability at most 10⁻⁶ under the sampling model,
+follow from the lower-tail inversion in the report. No exact 32-bit
+second-step support or peak is inferred from the sparse sample.
+
+| Quantity | b | Peak | Top 4 | Top 16 | Top 64 | Top 65,536 |
+|:--|--:|--:|--:|--:|--:|--:|
+| New pair at step 2 | 0 | 1.41131e-05 | 1.67734e-05 | 2.62138e-05 | 5.82118e-05 | 0.0318982869 |
+| Full vector, each D = 1–6 | 0 | 1.41131e-05 | 1.67734e-05 | 2.62138e-05 | 5.82118e-05 | 0.0318982869 |
+| New pair at step 2 | 31 | 1.50224e-05 | 2.00803e-05 | 3.47484e-05 | 6.56501e-05 | 0.0319040677 |
+| Full vector, each D = 1–6 | 31 | 1.41131e-05 | 1.67734e-05 | 2.62138e-05 | 5.82118e-05 | 0.0318982869 |
+
+## 32-bit list horizon, exact certificate at Ω = 0
+
+D counts further steps after the one with the public offset. The
+bounds here are deterministic and rounded upward. The complete integer
+certificates appear under `horizon` in the JSON.
+
+| b | Best mass at D = 0 | Upper bound for D = 1, 2, 3 | Last depth before first failure |
+|--:|--:|--:|--:|
+| 0 | 0.631968916882 | 0.421956140 | 0 |
+| 31 | 1 | 0.186225243 | 0 |
+
+There is no universal last successful depth. Equal later steps can
+repeat a permutation and return to the initial successful law infinitely
+often. Results for D = 4–6 above concern just the sampled public sequence.
+
+## Uniform candidate masks, exact
+
+For a row with G good masks out of M = 4,294,967,296, the exact probability
+of a success in q draws is **1 − ((M − G)/M)^q**. The mean waiting time
+is exactly M/G.
+
+| Weight limit | G | M − G | Mean draws, rounded |
+|--:|--:|--:|--:|
+| 0 | 1 | 4294967295 | 4,294,967,296.000 |
+| 1 | 33 | 4294967263 | 130,150,524.121 |
+| 2 | 529 | 4294966767 | 8,119,030.805 |
+| 4 | 41449 | 4294925847 | 103,620.529 |
+
+For any positive q the probabilities that at least one candidate meets
+the **joint peak** threshold are as follows.
+
+| b | At least 2⁻⁴ | At least 2⁻⁸ |
+|--:|--:|--:|
+| 0 | 0 | 0 |
+| 31 | 0 | 1 |
+
+## Reproduction
+
+Run these commands from the repository root. The second command
+regenerates `results.json` and checks the integer and sampled calculations.
+
+```sh
+/home/sdancer/neo/.venv/bin/python arxref.py
+/home/sdancer/neo/.venv/bin/python -B family.py
+```
+
+exec
+/usr/bin/zsh -lc "git status --short; /home/sdancer/neo/.venv/bin/python -B - <<'PY'
+from family import *
+s,t=one_round(32,31,keep=256)
+print([(hex(e),hex(a)) for _,a,e in t[:4]])
+PY" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+?? RESULTS.md
+[('0x1efffc0', '0x21ebfdc0'), ('0x1efffc0', '0xa1ebfdc0'), ('0x1efffc0', '0x21ec01c0'), ('0x1efffc0', '0xa1ec01c0')]
+
+exec
+/usr/bin/zsh -lc 'git diff --check; git log -5 --oneline' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+c29abbc Prove the corrected laws, endpoint modes, list certificate and recurrence obstruction
+0ff579d Certify low-bit XOR modes, stream two-round tables and record exhaustive and sample checks
+1e5ec87 Count correlated second-step differences and bound the mass of arbitrary lists using fresh rotation ranks
+39ac6d8 CORRECTION: same-block agreement is a fixed-block collision (not impossible); do not prove impossibility, report weights
+9283bde Implement weighted bit transfers, XOR mode certificates and exhaustive first-step checks
+
+exec
+/usr/bin/zsh -lc 'git show --stat 39ac6d8 && git ls-files' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+commit 39ac6d82733440828f2e171dd55c17313529b470
+Author: hermes <hermes@local>
+Date:   Wed Dec 16 11:55:28 2026 +0700
+
+    CORRECTION: same-block agreement is a fixed-block collision (not impossible); do not prove impossibility, report weights
+
+ CORRECTION.md | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+.model
+CORRECTION.md
+PROMPT.md
+REPORT.md
+arxref.py
+family.py
+lmrule.py
+results.json
+
+exec
+/usr/bin/zsh -lc 'cat CORRECTION.md' in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+# CORRECTION to PROMPT.md — read before using any "bijection" statement
+
+The round chain `rounds(·, B, R)` is a bijection of the state, but the Davies–Meyer compression
+`compress(S, B, R) = rounds(S, B, R) + S` is **not** injective in general (already at R = 1 the `b` word of
+the output is `2·b`). Consequences for the brief:
+
+* Agreement with the **same** block (B' = B) is therefore **not impossible**; it is the event
+  `rounds(S+ΔS, B, R) − rounds(S, B, R) = −ΔS`, i.e. a fixed-block collision with a prescribed input
+  difference. It is expected to have probability ≈ 2^−256 for R ≥ 8 (no freedom), but that is an
+  expectation, not a theorem of the bijection.
+  - steer-theory: do **not** try to prove the first sentence of Q1 (it is false in general). Prove the
+    rest of Q1 (the exact +α laws) and Q2 (the characterisation). If cheap, give the exact same-block
+    weight of the model at R = 8 (see next item) and compare with 2^−256.
+  - steer-search: control (i) (δw ≡ 0) is **not** expected to give probability 0 in the model; report the
+    weight the model gives (it is the weight of a fixed-block collision path, i.e. of the event
+    `rounds(S+ΔS,B,R) − rounds(S,B,R) = −ΔS` over random S). The comparison that matters is
+    W(same block) versus W(free block difference).
+  - rig: Task 3 (a) must give 0 counts at R ≥ 8 in practice (sampling floor); a nonzero count is not a
+    bug but an event to be recorded with its instance.
+* Everything about B' ≠ B is unaffected. The point of the free block difference is that it raises the
+  agreement probability from ≈ 2^−256 to 2^−W.
+* Proved exactly on `arxref` (self-test): the block-1 output difference for R = 8 is exactly
+  ΔS = (α,0,0,0,α,0,0,0); for 8 ≤ R ≤ 11 the words (R−8) and (R−4) of that difference are exactly +α
+  and all other words agree at R = 8; from R = 12 on no word is determined.
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python - <<'PY'
+p='REPORT.md'
+s=open(p).read().replace('## Horizon','''**Corollary 7.1 (large supports without sampling).** At \\\\(b=0\\\\) the new
+pair has full support \\\\(M"'^2'"\\\\) at every offset, and the vector has at
+least \\\\(M"'^3'"\\\\) possibilities. At 32 bits with \\\\(b=31,\\\\Omega=0\\\\) the
+new pair has at least \\\\(2"'^{50}'"\\\\) possibilities and the vector has at
+least \\\\(2"'^{58}'"\\\\).
+
+*Proof.* For the low bit fix \\\\(x=y=M-1\\\\), so both changed words are
+zero. Choose any \\\\(e\\\\), set \\\\(u_0=-e\\\\) and \\\\(v_0=a=0\\\\). The second choice
+difference is \\\\(f-u_0\\\\), so \\\\(f\\\\) can give any desired \\\\(p\\\\) after
+accounting for the rotation. The first choice difference is \\\\(g-f\\\\),
+so use \\\\(g\\\\) to obtain the chosen \\\\(e\\\\). The second majority difference
+is \\\\(-B\\\\), allowing arbitrary \\\\(t\\\\). The first majority difference
+is \\\\(-(B\\\\oplus C)\\\\), allowing \\\\(C\\\\) to enforce \\\\(a=0\\\\). Lemma 6 permits
+these fresh base values. Thus \\\\(e,p,t\\\\) are arbitrary.
+
+For the high bit take any of the 256 first pairs. In \\\\(e\\\\) the lowest
+rotation term has weight \\\\(2"'^6'"\\\\), and the lowest in \\\\(a-e\\\\) has weight
+\\\\(2"'^9'"\\\\). Thus both \\\\(e,a\\\\) are odd multiples of 64. For either increment
+\\\\(d\\\\), choose a fresh word \\\\(z\\\\) flipping exactly the mask
+\\\\(J=M-64\\\\). The equation \\\\(2(z\\\\mathbin{\\\\&}J)=J-d\\\\pmod M\\\\) is solvable
+because the right side is divisible by 128. Holding the first pair fixed
+leaves bits 6 through 30 of \\\\(f,B\\\\) arbitrary. In the second choice and
+majority these each have coefficient plus or minus their bit weight,
+since only the fresh bit flips at these positions. Their subset sums
+are distinct modulo \\\\(M\\\\). This gives at least \\\\(2"'^{25}'"\\\\) values per
+side independently, for each first pair. ∎
+
+## Horizon''')
+s=s.replace('The 32-bit second-step population table has not been\\nevaluated exhaustively.', 'The 32-bit second-step population table has not been\\nevaluated exhaustively.')
+open(p,'w').write(s)
+p='RESULTS.md'
+s=open(p).read().replace('## Exhaustive checks','''### Exact 32-bit support results at Ω = 0
+
+Corollary 7.1 constructs outputs directly. These results hold independently
+of the observed sample sizes.
+
+| b | New pair support | Full vector support |
+|--:|--:|--:|
+| 0 | Exactly 2"'^64 | At least 2''^96 |
+| 31 | At least 2''^50 | At least 2''^58 |
+
+## Exhaustive checks'"''').replace('No exact 32-bit\\nsecond-step support or peak is inferred from the sparse sample.', 'The exact support results above come from the construction alone.')
+open(p,'w').write(s)
+PY
+sed -n '273,325p' REPORT.md
+git status --short" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+The variable mask is the XOR of the changes in \(v,y\). Outside the
+run of \(y\), a flip of \(v_i\) contributes its signed change times
+a fair bit regardless of \(y_i\). Thus only the run and its signs need
+retaining after counting first increments. Again shift away negative
+coefficients. For each variable bit, add the row to its cyclic shift
+by the bit weight. Unused bits multiply the count by two each.
+
+`left_two`, `right_slabs` and `two_round` implement this calculation
+for widths through 12. Intermediate weighted histograms are exact since
+all partial counts are nonnegative integers at most \(2^{48}\), inside
+the exact integer range of binary64. Larger final products use split
+integer limbs with sums below \(2^{63}\) and arbitrary-precision
+recombination. `direct_two` gives a separate unrestricted-width integer
+algorithm by the defining finite sums. Its cost makes it useful only
+on tiny examples. The 32-bit second-step population table has not been
+evaluated exhaustively. ∎
+
+**Corollary 7.1 (large supports without sampling).** At \(b=0\) the new
+pair has full support \(M^2\) at every offset, and the vector has at
+least \(M^3\) possibilities. At 32 bits with \(b=31,\Omega=0\) the
+new pair has at least \(2^{50}\) possibilities and the vector has at
+least \(2^{58}\).
+
+*Proof.* For the low bit fix \(x=y=M-1\), so both changed words are
+zero. Choose any \(e\), set \(u_0=-e\) and \(v_0=a=0\). The second choice
+difference is \(f-u_0\), so \(f\) can give any desired \(p\) after
+accounting for the rotation. The first choice difference is \(g-f\),
+so use \(g\) to obtain the chosen \(e\). The second majority difference
+is \(-B\), allowing arbitrary \(t\). The first majority difference
+is \(-(B\oplus C)\), allowing \(C\) to enforce \(a=0\). Lemma 6 permits
+these fresh base values. Thus \(e,p,t\) are arbitrary.
+
+For the high bit take any of the 256 first pairs. In \(e\) the lowest
+rotation term has weight \(2^6\), and the lowest in \(a-e\) has weight
+\(2^9\). Thus both \(e,a\) are odd multiples of 64. For either increment
+\(d\), choose a fresh word \(z\) flipping exactly the mask
+\(J=M-64\). The equation \(2(z\mathbin{\&}J)=J-d\pmod M\) is solvable
+because the right side is divisible by 128. Holding the first pair fixed
+leaves bits 6 through 30 of \(f,B\) arbitrary. In the second choice and
+majority these each have coefficient plus or minus their bit weight,
+since only the fresh bit flips at these positions. Their subset sums
+are distinct modulo \(M\). This gives at least \(2^{25}\) values per
+side independently, for each first pair. ∎
+
+## Horizon
+
+**Lemma 8 (finite evolution and recurrence).** Let \(S_D\) be the support
+size of the full difference vector and \(P_D\) its greatest atom.
+For \(0\le D<3\),
+\[
+ S_D\le S_{D+1}\le M^2 S_D,\qquad P_D/M^2\le P_{D+1}\le P_D.
+\]
+The optimal mass for any given list size is nonincreasing through
+ M REPORT.md
+?? RESULTS.md
+
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python - <<'PY'
+p='family.py'
+s=open(p).read()
+pos=s.index('def build():')
+s=s[:pos]+'''def support32():
+    \"\"\"Constructive support certificates at zero offset, Corollary 7.1.\"\"\"
+    size = 1 << 32
+    _, high = one_round(32, 31, k=256, keep=256)
+    mask = size-64
+    assert len(high) == 256
+    for _, a, e in high:
+        for d in (a, e):
+            z = ((mask-d) % size)//2
+            assert z "'^ ((z+d) % size) == mask
+    return {
+        '"'32,0': dict(pair_exact=size**2, vector_lower=size**3),
+        '32,31': dict(pair_lower=1 << 50, vector_lower=len(high) << 50),
+    }
+
+
+''' + s[pos:]
+s=s.replace('    return result\\n\\n\\nif __name__', '''    result['support32'] = support32()
+    return result
+
+
+if __name__''')
+s=s.replace('    with_data = build()', '    data = build()').replace('json.dump(with_data, stream','json.dump(data, stream')
+open(p,'w').write(s)
+PY
+/home/sdancer/neo/.venv/bin/python -B - <<'PY'
+from family import *
+import json
+r=json.load(open('results.json'))
+r['support32']=support32()
+print(r['support32'])
+with open('results.json','w') as f:
+ json.dump(r,f,indent=2)
+ f.write('\\n')
+for b in [0,31]:
+ a=r['first']['32,'+str(b)]
+ assert all(abs(m['z'])<2 for m in a['mc']['first'].values())
+ assert all(a['counts'][k]/a['denominator']==p for k,p in a['mass'].items())
+ assert a['horizon']['numerator']*2 < a['horizon']['denominator']
+for n in range(6,13):
+ M=1<<n
+ x=y=M-1
+ for e,p,t in product((0,3,M-1),repeat=3):
+  u=-e%M
+  f=(p+sigma(u,n,LEFT)+u)%M
+  g=(e+sigma(x,n,LEFT)+f)%M
+  B=-t%M
+  C=B"'^((e-sigma(y,n,RIGHT))%M)
+  h=(-sigma(y,n,RIGHT)-maj(y,B,C)-sigma(x,n,LEFT)-f)%M
+  d=(u-h-sigma(x,n,LEFT)-f)%M
+  old=(y,B,C,d,x,f,g,h)
+  new=(0,B,C,d,0,f,g,h)
+  for j in range(2): old,new=step(old,0,0,n),step(new,0,0,n)
+  assert [(a-b)%M for a,b in zip(new,old)]==[(p+t)%M,0,1,0,p,e,1,0]
+print('"'Support constructions and mass checks passed')
+PY
+git add family.py REPORT.md RESULTS.md results.json && git diff --cached --check && git commit -m 'Tabulate exact and sampled results and certify large two-step supports by construction' && git status --short --branch" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 11ms:
+{'32,0': {'pair_exact': 18446744073709551616, 'vector_lower': 79228162514264337593543950336}, '32,31': {'pair_lower': 1125899906842624, 'vector_lower': 288230376151711744}}
+Traceback (most recent call last):
+  File "<stdin>", line 28, in <module>
+AssertionError
+[master f392160] Tabulate exact and sampled results and certify large two-step supports by construction
+ 4 files changed, 249 insertions(+), 2 deletions(-)
+ create mode 100644 RESULTS.md
+## master
+
+codex
+A direct check caught an error in my construction for the low-bit two-round support. I’d simplified the second choice term incorrectly. Choosing an odd first difference lets the fresh word flip every bit and preserves the full \(2^{64}\) pair support. I’ll correct the vector lower bound and add this check to the code.
+exec
+/usr/bin/zsh -lc "/home/sdancer/neo/.venv/bin/python - <<'PY'
+p='REPORT.md'
+s=open(p).read().replace('least \\\\(M"'^3'"\\\\) possibilities.', 'least \\\\(M"'^3/2'"\\\\) possibilities.')
+s=s.replace('''zero. Choose any \\\\(e\\\\), set \\\\(u_0=-e\\\\) and \\\\(v_0=a=0\\\\). The second choice
+difference is \\\\(f-u_0\\\\), so \\\\(f\\\\) can give any desired \\\\(p\\\\) after
+accounting for the rotation. The first choice difference is \\\\(g-f\\\\),
+so use \\\\(g\\\\) to obtain the chosen \\\\(e\\\\).''','''zero. Choose any odd \\\\(e\\\\), set \\\\(u_0=(M-1-e)/2\\\\) and \\\\(v_0=a=0\\\\).
+Then \\\\(u_0+e\\\\) is the complement of \\\\(u_0\\\\). The second choice changes
+from \\\\(u_0\\\\mathbin{|}f\\\\) to \\\\(u_0\\\\mathbin{\\\\&}f\\\\), giving difference
+\\\\(-(u_0\\\\oplus f)\\\\). Thus \\\\(f\\\\) can give any desired \\\\(p\\\\) after
+accounting for the rotation. The first choice difference is \\\\(g-f\\\\),
+so use \\\\(g\\\\) to obtain the chosen \\\\(e\\\\) including the public offset.''')
+s=s.replace('Thus \\\\(e,p,t\\\\) are arbitrary.', 'Thus \\\\(p,t\\\\) are arbitrary for each of \\\\(M/2\\\\) choices of \\\\(e\\\\).')
+open(p,'w').write(s)
+p='RESULTS.md'
+s=open(p).read().replace('At least 2"'^96'"','At least 2"'^95'"')
+open(p,'w').write(s)
+p='family.py'
+s=open(p).read().replace('vector_lower=size**3','vector_lower=size**3//2')
+s=s.replace('def support32():','''def check_construction(n, omega):
+    \"\"\"Realize arbitrary new pairs with odd first E, using two actual steps.\"\"\"
+    size = 1 << n
+    x = y = size-1
+    for e, p, t in product((1, 3, size-1), (0, 3, size-1), (0, 3, size-1)):
+        u = (size-1-e)//2
+        f = u "'^ ((sigma(u+e, n, LEFT)-sigma(u, n, LEFT)-p) % size)
+        g = (e-omega+sigma(x, n, LEFT)+f) % size
+        b = -t % size
+        c = b ''^ ((e-sigma(y, n, RIGHT)) % size)
+        h = (-sigma(y, n, RIGHT)-maj(y, b, c)-sigma(x, n, LEFT)-f) % size
+        d = (u-h-sigma(x, n, LEFT)-f) % size
+        old = step((y, b, c, d, x, f, g, h), 0, 0, n)
+        new = step((0, b, c, d, 0, f, g, h), omega, 0, n)
+        assert old[4] == u and old[0] == new[0] == 0
+        diff = [(a-b) % size for a, b in zip(step(new, 0, 0, n), step(old, 0, 0, n))]
+        assert diff == [(p+t) % size, 0, 1, 0, p, e, 1, 0]
+
+
+def support32():'"''')
+s=s.replace('    size = 1 << 32\\n    _, high', '''    for n in (*range(6, 13), 32):
+        for offset in (0, 17):
+            check_construction(n, offset)
+    size = 1 << 32
+    _, high''')
+open(p,'w').write(s)
+PY
+/home/sdancer/neo/.venv/bin/python -B - <<'PY'
+from family import *
+import json
+r=json.load(open('results.json'))
+r['support32']=support32()
+print(r['support32'])
+with open('results.json','w') as f:
+ json.dump(r,f,indent=2)
+ f.write('\\n')
+PY
+git diff --stat && git diff REPORT.md" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 7ms:
+{'32,0': {'pair_exact': 18446744073709551616, 'vector_lower': 39614081257132168796771975168}, '32,31': {'pair_lower': 1125899906842624, 'vector_lower': 288230376151711744}}
+ REPORT.md    | 12 +++++++-----
+ RESULTS.md   |  2 +-
+ family.py    | 24 +++++++++++++++++++++++-
+ results.json |  2 +-
+ 4 files changed, 32 insertions(+), 8 deletions(-)
+diff --git a/REPORT.md b/REPORT.md
+index 6428213..62919b3 100644
+--- a/REPORT.md
++++ b/REPORT.md
+@@ -289,18 +289,20 @@ evaluated exhaustively. ∎
+ 
+ **Corollary 7.1 (large supports without sampling).** At \(b=0\) the new
+ pair has full support \(M^2\) at every offset, and the vector has at
+-least \(M^3\) possibilities. At 32 bits with \(b=31,\Omega=0\) the
++least \(M^3/2\) possibilities. At 32 bits with \(b=31,\Omega=0\) the
+ new pair has at least \(2^{50}\) possibilities and the vector has at
+ least \(2^{58}\).
+ 
+ *Proof.* For the low bit fix \(x=y=M-1\), so both changed words are
+-zero. Choose any \(e\), set \(u_0=-e\) and \(v_0=a=0\). The second choice
+-difference is \(f-u_0\), so \(f\) can give any desired \(p\) after
++zero. Choose any odd \(e\), set \(u_0=(M-1-e)/2\) and \(v_0=a=0\).
++Then \(u_0+e\) is the complement of \(u_0\). The second choice changes
++from \(u_0\mathbin{|}f\) to \(u_0\mathbin{\&}f\), giving difference
++\(-(u_0\oplus f)\). Thus \(f\) can give any desired \(p\) after
+ accounting for the rotation. The first choice difference is \(g-f\),
+-so use \(g\) to obtain the chosen \(e\). The second majority difference
++so use \(g\) to obtain the chosen \(e\) including the public offset. The second majority difference
+ is \(-B\), allowing arbitrary \(t\). The first majority difference
+ is \(-(B\oplus C)\), allowing \(C\) to enforce \(a=0\). Lemma 6 permits
+-these fresh base values. Thus \(e,p,t\) are arbitrary.
++these fresh base values. Thus \(p,t\) are arbitrary for each of \(M/2\) choices of \(e\).
+ 
+ For the high bit take any of the 256 first pairs. In \(e\) the lowest
+ rotation term has weight \(2^6\), and the lowest in \(a-e\) has weight
+
+exec
+/usr/bin/zsh -lc "git diff --check && git add family.py REPORT.md RESULTS.md results.json && git commit -m 'Use odd first differences in the full-pair construction and test the witnesses in both steps' && git status --short --branch && grep -n 'M\\"'^3'"\\|2\\"'^96'"\\|2\\"'^95'"\\|2\\"'^64'"\\|first failure' REPORT.md RESULTS.md" in /home/sdancer/.hermes/cache/scratch/d34/repos/d34-family-law
+ succeeded in 0ms:
+[master 1d187d6] Use odd first differences in the full-pair construction and test the witnesses in both steps
+ 4 files changed, 32 insertions(+), 8 deletions(-)
+## master
+REPORT.md:128:and unused auxiliary bits. The denominators are \(M^3,M^2\), the latter
+REPORT.md:292:least \(M^3/2\) possibilities. At 32 bits with \(b=31,\Omega=0\) the
+REPORT.md:351:**Lemma 9 (a certified first failure).** For \(n=32,\Omega=0\) and either
+RESULTS.md:74:| 0 | Exactly 2^64 | At least 2^95 |
+RESULTS.md:155:| b | Best mass at D = 0 | Upper bound for D = 1, 2, 3 | Last depth before first failure |
+
+codex
+Committed all four deliverables. The working tree is clean.
+
+- [REPORT.md](REPORT.md) — numbered lemmas and proofs
+- [family.py](family.py) — exact algorithms and validation
+- [RESULTS.md](RESULTS.md) — numerical tables
+- [results.json](results.json) — machine-readable results
+
+### Main 32-bit results
+
+Assuming independent uniform base words and using \(\Omega=0\) for the later-round benchmark:
+
+| Bit | Exact first-round support | Peak probability | Best 65,536-list mass |
+|---|---:|---:|---:|
+| 0 | \(2^{64}\) | 0.001075269 | 63.1969% |
+| 31 | 256 | 0.00390625 | 100% |
+
+**Validation passed.** Exhaustive first-round comparisons matched at every bit position for widths 6–12. All \(2^{21}\)-sample first-round measurements were within two binomial standard errors.
+
+The report corrects the proposed carry and Boolean simplifications. It also proves that the first list-coverage failure occurs at \(D=1\) for both benchmark cases. No universal finite largest successful depth exists because later rounds can recur.
+
+The two-round tables are exact at reduced widths. At 32 bits, the report distinguishes proven support results from sampled probability bounds. The exact high-bit second-round support and exact second-round peak probabilities remain unresolved.
+tokens used
+110,621
+Committed all four deliverables. The working tree is clean.
+
+- [REPORT.md](REPORT.md) — numbered lemmas and proofs
+- [family.py](family.py) — exact algorithms and validation
+- [RESULTS.md](RESULTS.md) — numerical tables
+- [results.json](results.json) — machine-readable results
+
+### Main 32-bit results
+
+Assuming independent uniform base words and using \(\Omega=0\) for the later-round benchmark:
+
+| Bit | Exact first-round support | Peak probability | Best 65,536-list mass |
+|---|---:|---:|---:|
+| 0 | \(2^{64}\) | 0.001075269 | 63.1969% |
+| 31 | 256 | 0.00390625 | 100% |
+
+**Validation passed.** Exhaustive first-round comparisons matched at every bit position for widths 6–12. All \(2^{21}\)-sample first-round measurements were within two binomial standard errors.
+
+The report corrects the proposed carry and Boolean simplifications. It also proves that the first list-coverage failure occurs at \(D=1\) for both benchmark cases. No universal finite largest successful depth exists because later rounds can recur.
+
+The two-round tables are exact at reduced widths. At 32 bits, the report distinguishes proven support results from sampled probability bounds. The exact high-bit second-round support and exact second-round peak probabilities remain unresolved.

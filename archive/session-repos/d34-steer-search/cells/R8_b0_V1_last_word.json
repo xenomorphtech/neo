@@ -1,0 +1,614 @@
+{
+  "R": 8,
+  "b": 0,
+  "layout": "V1",
+  "control": "last_word",
+  "status": "timeout",
+  "lower_bound": 33,
+  "witness": {
+    "weight": 1660,
+    "delta_w": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "ffffffff",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "active_state_bits": [
+      2,
+      65,
+      123,
+      179,
+      228,
+      165,
+      107,
+      51,
+      36
+    ],
+    "states": [
+      [
+        "00000001",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000001",
+        "00000000",
+        "00000000",
+        "00000000"
+      ],
+      [
+        "fffffffe",
+        "00000001",
+        "00000000",
+        "00000000",
+        "ffffffff",
+        "00000001",
+        "00000000",
+        "00000000"
+      ],
+      [
+        "bff7fbfc",
+        "fffffffe",
+        "00000001",
+        "00000000",
+        "fffffffe",
+        "ffffffff",
+        "00000001",
+        "00000000"
+      ],
+      [
+        "aff7fbbc",
+        "bff7fbfc",
+        "fffffffe",
+        "00000001",
+        "fffffffe",
+        "fffffffe",
+        "ffffffff",
+        "00000001"
+      ],
+      [
+        "fd807fae",
+        "aff7fbbc",
+        "bff7fbfc",
+        "fffffffe",
+        "fffffffe",
+        "fffffffe",
+        "fffffffe",
+        "ffffffff"
+      ],
+      [
+        "00000000",
+        "fd807fae",
+        "aff7fbbc",
+        "bff7fbfc",
+        "00000000",
+        "fffffffe",
+        "fffffffe",
+        "fffffffe"
+      ],
+      [
+        "00000000",
+        "00000000",
+        "fd807fae",
+        "aff7fbbc",
+        "00000000",
+        "00000000",
+        "fffffffe",
+        "fffffffe"
+      ],
+      [
+        "00000000",
+        "00000000",
+        "00000000",
+        "fd807fae",
+        "00000000",
+        "00000000",
+        "00000000",
+        "fffffffe"
+      ],
+      [
+        "ffffffff",
+        "00000000",
+        "00000000",
+        "00000000",
+        "0000000f",
+        "00000000",
+        "00000000",
+        "00000000"
+      ]
+    ],
+    "round_weights": [
+      182,
+      194,
+      198,
+      218,
+      222,
+      205,
+      256,
+      150
+    ],
+    "feed_weight": 35,
+    "additions": [
+      {
+        "name": "0:h+S1",
+        "a": "00000000",
+        "b": "04200080",
+        "g": "ffffff80",
+        "weight": 24
+      },
+      {
+        "name": "0:+Ch",
+        "a": "ffffff80",
+        "b": "00000001",
+        "g": "ffffffff",
+        "weight": 31
+      },
+      {
+        "name": "0:+K",
+        "a": "ffffffff",
+        "b": "00000000",
+        "g": "ffffffff",
+        "weight": 31
+      },
+      {
+        "name": "0:+w",
+        "a": "ffffffff",
+        "b": "00000000",
+        "g": "ffffffff",
+        "weight": 31
+      },
+      {
+        "name": "0:S0+Maj",
+        "a": "40080400",
+        "b": "00000001",
+        "g": "ffffffff",
+        "weight": 31
+      },
+      {
+        "name": "0:a",
+        "a": "ffffffff",
+        "b": "ffffffff",
+        "g": "fffffffe",
+        "weight": 1
+      },
+      {
+        "name": "0:e",
+        "a": "00000000",
+        "b": "ffffffff",
+        "g": "ffffffff",
+        "weight": 31
+      },
+      {
+        "name": "1:h+S1",
+        "a": "00000000",
+        "b": "ffffffff",
+        "g": "ffffffff",
+        "weight": 31
+      },
+      {
+        "name": "1:+Ch",
+        "a": "ffffffff",
+        "b": "ffffffff",
+        "g": "fffffffe",
+        "weight": 1
+      },
+      {
+        "name": "1:+K",
+        "a": "fffffffe",
+        "b": "00000000",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "1:+w",
+        "a": "fffffffe",
+        "b": "00000000",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "1:S0+Maj",
+        "a": "bff7fbff",
+        "b": "ffffffff",
+        "g": "bff7fbfe",
+        "weight": 4
+      },
+      {
+        "name": "1:a",
+        "a": "fffffffe",
+        "b": "bff7fbfe",
+        "g": "bff7fbfc",
+        "weight": 4
+      },
+      {
+        "name": "1:e",
+        "a": "00000000",
+        "b": "fffffffe",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "2:h+S1",
+        "a": "00000000",
+        "b": "fbdfff7f",
+        "g": "ffffffff",
+        "weight": 31
+      },
+      {
+        "name": "2:+Ch",
+        "a": "ffffffff",
+        "b": "ffffffff",
+        "g": "fffffffe",
+        "weight": 1
+      },
+      {
+        "name": "2:+K",
+        "a": "fffffffe",
+        "b": "00000000",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "2:+w",
+        "a": "fffffffe",
+        "b": "00000000",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "2:S0+Maj",
+        "a": "2ff7f3bf",
+        "b": "ffffffff",
+        "g": "aff7fbbe",
+        "weight": 7
+      },
+      {
+        "name": "2:a",
+        "a": "fffffffe",
+        "b": "aff7fbbe",
+        "g": "aff7fbbc",
+        "weight": 6
+      },
+      {
+        "name": "2:e",
+        "a": "00000000",
+        "b": "fffffffe",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "3:h+S1",
+        "a": "00000001",
+        "b": "fbdfff7f",
+        "g": "fffffffe",
+        "weight": 31
+      },
+      {
+        "name": "3:+Ch",
+        "a": "fffffffe",
+        "b": "00000001",
+        "g": "ffffffff",
+        "weight": 31
+      },
+      {
+        "name": "3:+K",
+        "a": "ffffffff",
+        "b": "00000000",
+        "g": "ffffffff",
+        "weight": 31
+      },
+      {
+        "name": "3:+w",
+        "a": "ffffffff",
+        "b": "00000000",
+        "g": "ffffffff",
+        "weight": 31
+      },
+      {
+        "name": "3:S0+Maj",
+        "a": "29f673ef",
+        "b": "aff7fbbc",
+        "g": "fdff7faf",
+        "weight": 13
+      },
+      {
+        "name": "3:a",
+        "a": "ffffffff",
+        "b": "fdff7faf",
+        "g": "fd807fae",
+        "weight": 12
+      },
+      {
+        "name": "3:e",
+        "a": "00000001",
+        "b": "ffffffff",
+        "g": "fffffffe",
+        "weight": 31
+      },
+      {
+        "name": "4:h+S1",
+        "a": "ffffffff",
+        "b": "fbdfff7f",
+        "g": "fbdfff7e",
+        "weight": 4
+      },
+      {
+        "name": "4:+Ch",
+        "a": "fbdfff7e",
+        "b": "00000000",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "4:+K",
+        "a": "fffffffe",
+        "b": "00000000",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "4:+w",
+        "a": "fffffffe",
+        "b": "00000000",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "4:S0+Maj",
+        "a": "43e9481e",
+        "b": "ed807fac",
+        "g": "7dffefee",
+        "weight": 23
+      },
+      {
+        "name": "4:a",
+        "a": "fffffffe",
+        "b": "7dffefee",
+        "g": "00000000",
+        "weight": 30
+      },
+      {
+        "name": "4:e",
+        "a": "fffffffe",
+        "b": "fffffffe",
+        "g": "00000000",
+        "weight": 30
+      },
+      {
+        "name": "5:h+S1",
+        "a": "fffffffe",
+        "b": "00000000",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "5:+Ch",
+        "a": "fffffffe",
+        "b": "fffffffe",
+        "g": "fffffffc",
+        "weight": 1
+      },
+      {
+        "name": "5:+K",
+        "a": "fffffffc",
+        "b": "00000000",
+        "g": "fffffffc",
+        "weight": 29
+      },
+      {
+        "name": "5:+w",
+        "a": "fffffffc",
+        "b": "00000000",
+        "g": "fffffffc",
+        "weight": 29
+      },
+      {
+        "name": "5:S0+Maj",
+        "a": "00000000",
+        "b": "50000404",
+        "g": "fffffffc",
+        "weight": 29
+      },
+      {
+        "name": "5:a",
+        "a": "fffffffc",
+        "b": "fffffffc",
+        "g": "00000000",
+        "weight": 29
+      },
+      {
+        "name": "5:e",
+        "a": "bff7fbfc",
+        "b": "fffffffc",
+        "g": "00000000",
+        "weight": 29
+      },
+      {
+        "name": "6:h+S1",
+        "a": "fffffffe",
+        "b": "00000000",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "6:+Ch",
+        "a": "fffffffe",
+        "b": "00000002",
+        "g": "fffffffc",
+        "weight": 30
+      },
+      {
+        "name": "6:+K",
+        "a": "fffffffc",
+        "b": "00000000",
+        "g": "fffffffc",
+        "weight": 29
+      },
+      {
+        "name": "6:+w",
+        "a": "fffffffc",
+        "b": "00000000",
+        "g": "fffffffc",
+        "weight": 29
+      },
+      {
+        "name": "6:S0+Maj",
+        "a": "00000000",
+        "b": "00000004",
+        "g": "fffffffc",
+        "weight": 29
+      },
+      {
+        "name": "6:a",
+        "a": "fffffffc",
+        "b": "fffffffc",
+        "g": "00000000",
+        "weight": 29
+      },
+      {
+        "name": "6:e",
+        "a": "aff7fbbc",
+        "b": "fffffffc",
+        "g": "00000000",
+        "weight": 29
+      },
+      {
+        "name": "7:h+S1",
+        "a": "fffffffe",
+        "b": "00000000",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "7:+Ch",
+        "a": "fffffffe",
+        "b": "00000000",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "7:+K",
+        "a": "fffffffe",
+        "b": "00000000",
+        "g": "fffffffe",
+        "weight": 30
+      },
+      {
+        "name": "7:+w",
+        "a": "fffffffe",
+        "b": "ffffffff",
+        "g": "ffffffff",
+        "weight": 1
+      },
+      {
+        "name": "7:S0+Maj",
+        "a": "00000000",
+        "b": "00000000",
+        "g": "00000000",
+        "weight": 0
+      },
+      {
+        "name": "7:a",
+        "a": "ffffffff",
+        "b": "00000000",
+        "g": "ffffffff",
+        "weight": 31
+      },
+      {
+        "name": "7:e",
+        "a": "fd807fae",
+        "b": "ffffffff",
+        "g": "0000000f",
+        "weight": 28
+      },
+      {
+        "name": "feed:0",
+        "a": "ffffffff",
+        "b": "00000001",
+        "g": "00000000",
+        "weight": 31
+      },
+      {
+        "name": "feed:1",
+        "a": "00000000",
+        "b": "00000000",
+        "g": "00000000",
+        "weight": 0
+      },
+      {
+        "name": "feed:2",
+        "a": "00000000",
+        "b": "00000000",
+        "g": "00000000",
+        "weight": 0
+      },
+      {
+        "name": "feed:3",
+        "a": "00000000",
+        "b": "00000000",
+        "g": "00000000",
+        "weight": 0
+      },
+      {
+        "name": "feed:4",
+        "a": "0000000f",
+        "b": "00000001",
+        "g": "00000000",
+        "weight": 4
+      },
+      {
+        "name": "feed:5",
+        "a": "00000000",
+        "b": "00000000",
+        "g": "00000000",
+        "weight": 0
+      },
+      {
+        "name": "feed:6",
+        "a": "00000000",
+        "b": "00000000",
+        "g": "00000000",
+        "weight": 0
+      },
+      {
+        "name": "feed:7",
+        "a": "00000000",
+        "b": "00000000",
+        "g": "00000000",
+        "weight": 0
+      }
+    ]
+  },
+  "queries": [
+    {
+      "bound": null,
+      "sat": true,
+      "seconds": 0.0009549240057822317
+    },
+    {
+      "bound": 32,
+      "sat": false,
+      "seconds": 0.007685213000513613
+    }
+  ],
+  "model": "independent_xor_differences",
+  "phase": "weight <= 846",
+  "wall_seconds": 10.037404345988762,
+  "cpu_seconds": 10.032605,
+  "variables": 13796,
+  "clauses": 42390,
+  "weight_positions": 2496,
+  "budget_seconds": 10.0,
+  "exitcode": -15
+}

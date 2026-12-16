@@ -360,6 +360,21 @@ masked secrets agreeing on words `< R` give identical nonces for every `S1`, `P`
 nonces for `R ≤ 7` (`tweak_nonce_eq_word7`); and `two_sig_recover`: `d = (s' − s − e'δ)/(e' − e)`. The
 evaluable list-state form `compressL` is proved equal to `compressR` and its R = 7/16 values equal
 `sha256_rounds.compress` (re-verified here against the Python model).
+*Follow-up (D3 × D4, `experiments/d4/REPORT.md` §9; `Neo/D4Cross.lean`, 15 theorems, standard axioms only).*
+The one combination neither direction had run: the two related keys sign *different* messages, so block 2 is
+a related-state, free-message-difference setting (D3's message freedom applied to D4's tweak difference).
+Exact: the chaining values differ by precisely `(α,0,0,0,α,0,0,0)` at R = 8 (words `(R−8, R−4)` for
+R = 9…11), so the identical-nonce regime ends at exactly R = 8; no block pair gives agreement for R ≤ 7;
+same-message agreement is impossible for R ≤ 8 (proved) and a ≈ 2⁻²⁵⁶ fixed-block collision afterwards.
+Difference model (proved optima): the free message difference lowers the cross-key collision cost to
+**2⁻¹⁰¹ (b = 0) / 2⁻⁹² (b = 31) at R = 8 and 2⁻¹⁴⁸ at R = 9** — 155–164 bits of help at R = 8, none of it
+usable; and from R = 9 the family of possible input differences to block 2 already has support 2⁶⁴ (exact),
+so no public-data "relation family" survives. The tweak's key-recovery floor stays at R = 7; D4's ladder is
+exhausted with the reduction "cross-key nonce collision with message freedom ⇐ a weight-≤ 92 difference path
+for the 8-round compression with prescribed sparse input difference". Read next to D5 rung 2 below, which
+is the *same*-message counterpart of this search (input difference only, no `Δm`): 207 bits at R = 8 there
+versus 92–101 here, so D3's message freedom is worth ≈ 105–115 bits at R = 8 by the difference of two
+independent models — and both leave the tweak's floor at R = 7.
 
 ## 10. D3 — nonce-to-nonce relations in Merkle–Damgård (astra-6.2, `archive/session-repos/d3-structure`)
 
@@ -513,6 +528,10 @@ show nothing on six attacker-shaped families (D2); the formal model now covers t
 faithful block, related keys, multi-slice independence, and the real-round inert-word theorem with
 two-signature recovery at R ≤ 7 (D7, D4). **No weakness found.** For every candidate the location,
 form and cost are written down; what remains outside every tool used is the same place as in phase 1
-— the mixing behaviour of rounds ≈ 8–64 of the compression on `(S1, t‖P)` — and the next rung that
-could move it is a dedicated differential-characteristic search seeded with the D4 difference
-(`experiments/d4/REPORT.md` §7), which was not run.
+— the mixing behaviour of rounds ≈ 8–64 of the compression on `(S1, t‖P)` — and the rung named after the D2
+archive, a dedicated differential-characteristic search seeded with the D4 difference, **has since been run**
+in the only layout where it can matter (`experiments/d4/REPORT.md` §9): with the two related keys on
+*different* messages (D3's message freedom) the steered cross-key collision costs 2⁻⁹²…2⁻¹⁰¹ at R = 8 and
+≥ 2⁻¹⁴⁸ at R = 9 (proved optima of the difference model), and from R = 9 the family of possible input
+differences to the message block has support 2⁶⁴. Message freedom is therefore worth ≈ 160 bits at R = 8 and
+nothing usable beyond; D4's ladder is exhausted with its reduction stated.

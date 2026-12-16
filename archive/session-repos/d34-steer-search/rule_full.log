@@ -1,0 +1,2 @@
+n=6: 262144 (a,b,g) triples checked, mismatches=0, weight histogram={0: 4, None: 194916, 1: 120, 2: 1440, 3: 8640, 4: 25920, 5: 31104}
+n=7: 2097152 (a,b,g) triples checked, mismatches=0, weight histogram={0: 4, None: 1626556, 1: 144, 2: 2160, 3: 17280, 4: 77760, 5: 186624, 6: 186624}
