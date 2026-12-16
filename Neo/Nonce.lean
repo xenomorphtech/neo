@@ -46,7 +46,7 @@ def nonceVar {w : ℕ} : KeySpace w → Word w := fun p => nonce p.2.2 p.1 p.2.1
 def secretVar {w : ℕ} : KeySpace w → Word w := fun p => p.1
 
 /-- Group order n of secp256k1 (BIP-340 "Definitions"); same constant as `Reduction.order`. -/
-def order : ℕ := Reduction.order
+abbrev order : ℕ := Reduction.order
 
 /-- The scalar `k' = int(rand) mod n`. -/
 def scalar {w : ℕ} (H : Table w) (d h : Word w) : ℕ := (nonce H d h).toNat % order

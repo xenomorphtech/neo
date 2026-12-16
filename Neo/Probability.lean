@@ -167,8 +167,9 @@ lemma Uniform.fst_prod {α : Type*} [Fintype α] [Nonempty α] {X : Ω → α}
   have hn := (uniform_iff_fibers X).mp hu a
   simp only [← hn, mul_assoc, Fintype.card_prod]
 
+omit [Nonempty Ω] in
 /-- Joint probability of `X = y` with a fixed first component. -/
-lemma P_prod_fst {α β : Type*} [Fintype α] [Fintype β] [Nonempty β] (X : β → α) (y : α)
+lemma P_prod_fst {α β : Type*} [Fintype β] [Nonempty β] (X : β → α) (y : α)
     {γ : Type*} [Fintype γ] [Nonempty γ] (c : γ) :
     P (fun p : γ × β => X p.2 = y ∧ p.1 = c) = (1 / Fintype.card γ) * P (fun ω => X ω = y) := by
   unfold P
