@@ -89,11 +89,11 @@ def nonce_k(d: int, a: bytes, P: bytes, m: bytes) -> int:
 
 
 if __name__ == "__main__":
-    # Self-check against official test vector 0 (sk = 3, aux = 0, m = ""): the x-coordinate of
+    # Self-check against official test vector 0 (sk = 3, aux = 0^32, m = 0^32): the x-coordinate of
     # k'*G must equal the signature's first 32 bytes (R has the same x for k' and n - k').
     sk = int("0000000000000000000000000000000000000000000000000000000000000003", 16)
     aux = bytes(32)
-    m = b""
+    m = bytes(32)
     P = pubkey_bytes(sk)
     d = normalized_secret(sk)
     t, rand = nonce_input(d, aux, P, m)
