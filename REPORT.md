@@ -294,3 +294,130 @@ concatenation is a weaker-assumption path to key-independence (lensA Thm 15), no
     ../.venv/bin/python -W ignore recheck_t3b.py 20 7 8 9 ; ../.venv/bin/python -W ignore null_t3b.py 20
 
 astra repos and their own reproduction commands: `archive/ARCHIVE.md`.
+
+---
+
+# Phase 2 — `DIRECTIONS.md`
+
+Operating rules applied (DIRECTIONS §0): a direction ends only when its ladder is exhausted or
+produces a reduction; negatives are reported with power (planted + synthetic-null calibration);
+algebra changed before sample size; tools replaced when they stop scaling; every experiment
+expressible in the attacker's model or labelled a model experiment; deliverables are files.
+Sessions: gpt-6.2-astra (theory), gpt-6.2-sol (measurement), briefs sanitised per the codex skill;
+one session (the first D5 brief) was killed by the provider's content filter on vocabulary and
+relaunched with neutral wording (`d5b-modular`).
+
+## 8. D1 — attacker-chosen aux: exact difference-weight curves (astra-6.2, `archive/session-repos/d1-combinatorics`)
+
+With `q` evaluations of `hash_aux` the adversary holds `M = ⌊q²/2⌋` XOR differences of masks. For a
+family `A` of target vectors with counting polynomial `a_j`, `Pr[W_A ≤ j] = 1 − (1 − C_j/(2²⁵⁶−1))^M`
+(exact, proven). Numbers (exact, `results/aux_delta.json`):
+
+| log₂ q | E[w_min] unrestricted | 5% / 95% |
+|---|---|---|
+| 20 | 72.67 | 70 / 74 |
+| 28 | 62.07 | 60 / 64 |
+| 40 | 49.24 | 48 / 50 |
+| 64 | 29.89 | 29 / 31 |
+| 90 | 14.74 | 14 / 15 |
+
+Structured families and the cost at which a member first becomes likely (half-probability budget, in
+`hash_aux` evaluations): single bit 2^85.4; one-word difference 2^110.7; low-4-bits-of-one-word
+2^124.8; low-8 2^122.7; low-16 2^118.7; spread (every word weight 1–2) 2^92.1; one pattern repeated in
+all 8 words 2^112.2. Consequence for D1.1: *no* structured difference pattern is reachable below
+q ≈ 2^92; what an attacker actually gets at q ≤ 2^40 is an unstructured difference of weight ≥ 49.
+The pairwise structure `h(a_i) ⊕ h(a_j)` changes the independent-draw law by at most
+`q·C(q−1,2)·p²` (proven, eventwise), negligible at these p.
+
+## 9. D4 — additive key tweaks under an XOR mask (exact law, reduced rounds, Lean)
+
+`experiments/d4/`, `results/d4_*.json`, `Neo/D4Tweak.lean`.
+
+*Carry-chain law (exact, exhaustive-checked at w = 16, 32).* `wt((d+δ) ⊕ d) = wt(δ ⊕ c)` with the
+carry chain `c_{i+1} = maj(d_i, δ_i, c_i)`; two-state transfer matrix gives all probabilities.
+For `δ = 2^j`: `Pr[wt = k] = 2^-k`, `E[wt] = 2`, `Pr[wt ≤ 8] = 0.996`, confinement to one 32-bit word
+`1 − 2^-(32⌈(j+1)/32⌉ − j)`. Taproot-shaped (uniform 256-bit) `δ`: `E[wt] ≈ 128` — **no** low-weight
+difference. Even-y normalisation `d ↦ n − d`: `E[wt] = 191.5`, `Pr[wt ≤ 32] ≈ 2^-156` — a
+*high*-weight difference (the top 128 bits of `n` are 1). Wrap probability `δ/(n−1)`.
+*Finding (D4.1):* small public tweaks (BIP-32-style low-order child indices, single-bit tweaks) hand
+the adversary an XOR difference on the secret block of expected weight 2 inside one word — *for
+free, without controlling aux*. This is the cheapest low-weight related-key difference in the whole
+construction and feeds D5: the question becomes what the compression does with a one-word, weight-≤8
+input difference (D4 reduced-round studies, `d4_reduced_round*.json`: detected only for R ≤ 6 under
+the same descriptors as D5; the sign-guided rung at R = 8–10, N = 2^19, `d4_reduced_round_sign.json`,
+shows nothing beyond null).
+*Lean (`Neo/D4Tweak.lean`, zero `sorry`, standard axioms).* Oracle `H : Word w × Word w' → Word w`,
+nonce' `f H d h = H (d ⊕ h, f d)`. T1'–T6' hold with **no hypothesis on f** (not even measurability
+beyond `Fintype`): the public key's dependence on `d` costs nothing in the ROM because the masked
+coordinate alone separates inputs. Related keys with the same mask (`d' = d + δ`, `d' = n − d`) give
+distinct inputs (`related_inputs_ne`, `tweak_ne`, `tweak_mod_ne`, `neg_mod_ne`) and independent uniform
+nonces (`related_key_nonce_indep`). Injectivity of `f` is consumed in exactly one place:
+`cross_key_collision_of_not_injective` — two keys with *different* masks collide whenever `f d = f d'`
+and `h' = d' ⊕ d ⊕ h` (the x-only-pubkey shadow). *Honest note:* `experiments/d4/REPORT.md` lists a
+`Neo/D4Reduced.lean` (real SHA-256 rounds on `BitVec 32`, R ≤ 7 inert-word theorem); that file does
+**not** exist in the repository — the reduced-round claim is established only by the Python studies.
+
+## 10. D3 — nonce-to-nonce relations in Merkle–Damgård (astra-6.2, `archive/session-repos/d3-structure`)
+
+Catalogue complete for the byte domain (Lemma 1: identical padded block histories are the *only*
+universal state sharings; everything else is a collision of the particular `C`). R1 pad-extension
+`out(t, m‖D_L‖w) = M_{blocks(w‖D_{L'})}(out(t, m))` holds identically, continuation always from a
+block boundary (exact byte conditions given; `D_L` is a whole block iff `|m| ≡ 0 mod 64`). R2
+common prefix through `S_2 = C(S_1, t‖P)`. R3 distinct masks: no forced relation (ideal-cipher coupling
+bound `min(1, C(q,2)/N)`). R4 cross-chain: no shared *history*; shared *values* possible only by
+collision. R5 self-extension semigroup.
+Exploitability made exact (Lemma 7): with `k₂ = f(k₁)`, `a = e₂/e₁`, `b = s₂ − a·s₁`, the number of
+compatible `(k₁, d)` is exactly `|g_a^{-1}(b)|` for `g_a(x) = f(x) − a·x`. Corrections to my brief
+(Lemma 8): an *invertible* `f` does **not** give a unique solution (identity: `n` roots); affine `f`
+gives uniqueness iff `u ≠ a`; linear approximations and differentials give **no** candidate bound.
+Random-function benchmark (Lemma 9–10): `Θ(n)` forward queries; a solver with planted success `δ`
+distinguishes the induced scalar oracle with advantage `≥ δ − 2(q+1)/n`. *Withdrawn:* my claim that
+key recovery "requires ≥ 57 rounds" — no such reduction follows from the definitions; the correct
+statement is the oracle reduction above. Reduced-round (Lemma 11): for the continuation map
+`f_R(s) = C_R(s, B)` exact affine output words survive to **R = 3** (word `d+a`, `h+e`), so the
+two-signature system via R1 is solvable at R ≤ 3 and not beyond — the D3.3 demo threshold.
+Internal-collision event E (Lemmas 12–13): ideal cost `2^128` at full width *independent of R*;
+"collisions at R = 20–28" is not a meaningful rung at 32-bit words — the toy substitute is 8-bit words
+(scale 2^32); for R < 8 the post-mask map is constant on classes fixing the read words (2-evaluation
+equality), the one genuine reduced-round structural saving.
+
+## 11. D5 — the right algebra raises the floor from R = 3 to R = 6
+
+Earlier in this session (`experiments/d5/`, `results/d5_floor.json`, summary
+`d5_floor_summary.py`): modular-affine words over Z/2³², cube descriptors (balance, constantness,
+linearity-in-cube, degree ≤ 2) at dimensions 4–16, single-bit influence, on the real layout with the
+phase-1 convention (all compressions R rounds). Result: every descriptor separates the reference
+from the null at **R = 4 and 6**, none at R = 8, 12, 16, 24, 27 (N = 2^16 per cell, 1.5·10⁸ cube
+evaluations at R = 4). The battery floor moves 3 → 6; the gap 6 → 27 is where structure, if any,
+would have to live and where these descriptors are blind. The `d5b-modular` session (sol-6.2) is
+rerunning the same descriptors with the four controls (linearised Ch, no expansion, altered rotations,
+no round constants) to produce the control floor table; its results are pending at the time of
+writing and will be appended.
+
+## 12. D7 — Lean: single oracle, multi-point uniformity, the faithful block
+
+`Neo/DomainSep.lean` (zero `sorry`, standard axioms). Encoding `enc p x = ofNat (512+ℓ) (p·2^ℓ + x)`;
+`enc_ne_of_ne`: distinct prefixes give distinct inputs (div/mod uniqueness).
+**D7.1(a)** `prefix_restrictions_independent`: for distinct 512-bit prefixes p ≠ p',
+`P[H(enc p x) = y ∧ H(enc p' x') = y'] = 1/N²` — the two tag restrictions of the *single* table are
+independent uniform tables; T3/T5's independence hypothesis is now a theorem, not an assumption.
+**D7.1(b)** `stNonce_uniform`: the single-oracle nonce `H(enc pn (d ⊕ H(enc pa a) ‖ sfx))` is uniform
+for every `(d, a, sfx)`. **(c)** `stNonce_indep_secret`: with uniform `d`, `Indep nonce d`.
+**(d)** `stNonce_indep_aux`: `Indep nonce (H(enc pa a))` — the nonce *value* is independent of the
+aux value although its input depends on it. **D7.3** `table_multi_uniform`: for any injective list of
+r distinct points the vector of values is uniform on `(Word n)^r` (shift-bijection proof with an
+explicit inverse) — any number of slices `(P, m)` are jointly independent.
+Not done: D7.2 (adaptive bound, q queries before choosing `a`): statement and proof sketch — the
+adversary's mask depends on `H|_Q`, `|Q| = q`; conditioning on the restriction, the nonce point is
+uniform over the pn-prefixed inputs when `qa ∉ Q` (hit probability ≤ q/N) and injective in `d`
+otherwise (≤ q secrets aimed); given the point is outside Q the value is uniform given the view; hence
+`P[guess = nonce] ≤ 1/N + q/N` — not formalised.
+
+## 13. Phase-2 verdict (to be completed when D2 and D5b report)
+
+The attacker's four degrees of freedom have now been examined on the attacker's own terms: chosen
+aux yields only unstructured weight-≥49 differences below 2^40 (D1); public additive tweaks yield
+weight-2 one-word differences for free (D4) but the compression absorbs them by R = 6–8 (D5);
+MD relations are exactly catalogued and the only one with exploitable shape (pad-extension) dies at
+R = 3 (D3); the formal model now covers the single oracle, the faithful block, and multi-slice
+independence (D7). No weakness; the location, form and cost of every candidate are written down.

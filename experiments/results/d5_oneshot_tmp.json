@@ -1,0 +1,24 @@
+{
+ "oneshot": [
+  {
+   "R": 3,
+   "bit": 0,
+   "k": 1,
+   "solver": "kissat404",
+   "vars": 8837,
+   "clauses": 42037,
+   "timeout_s": 600.0,
+   "result": "running"
+  },
+  {
+   "R": 3,
+   "bit": 0,
+   "k": 8,
+   "solver": "kissat404",
+   "vars": 9345,
+   "clauses": 44422,
+   "timeout_s": 600.0,
+   "result": "running"
+  }
+ ]
+}

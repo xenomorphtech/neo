@@ -1,0 +1,1116 @@
+{
+ "N_battery": 65536,
+ "variants": {
+  "sha256_R4": {
+   "rounds": 4,
+   "battery": {
+    "N": 65536,
+    "seconds": 8.7,
+    "detected": {
+     "T1": false,
+     "T2": false,
+     "T3": false,
+     "T3b": false,
+     "T5": false,
+     "T6": false
+    },
+    "any": false,
+    "T1_max_abs_z": 3.09375,
+    "T1_chi2_p": 0.4632572279688002,
+    "T2_p": 0.7805148505439286,
+    "T3_max_abs_z": 4.7265625,
+    "T3b_max_z": 5.03125,
+    "T5_p": 0.8156711237339866,
+    "T6_min_minority": 32372
+   },
+   "modular": {
+    "detected": true,
+    "whole_word_affine_or_constant": [],
+    "mask_only_affine": {},
+    "partial_affine_pairs": 0,
+    "independent_pairs": 32,
+    "inert_input_bits_sampled": 12,
+    "active_bits_with_deterministic_nonzero_word_difference": 0,
+    "max_mod_top_prob_active": 0.0009765625,
+    "min_xor_weight_active": 81,
+    "min_modwords_active": 8,
+    "census_N": 1024,
+    "bits_tested": 32,
+    "seconds": 0.2
+   },
+   "cube": {
+    "detected": true,
+    "seconds": 38.0,
+    "F_evaluations": 151621776,
+    "per_dim": {
+     "4": {
+      "counts": {
+       "constant": 822,
+       "linear": 2,
+       "deg_le_2": 393
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": true,
+       "linear": true,
+       "deg_le_2": true
+      }
+     },
+     "8": {
+      "counts": {
+       "constant": 1059,
+       "linear": 2,
+       "deg_le_2": 293
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": true,
+       "linear": true,
+       "deg_le_2": true
+      }
+     },
+     "12": {
+      "counts": {
+       "constant": 1047,
+       "linear": 1,
+       "deg_le_2": 403
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": true,
+       "linear": false,
+       "deg_le_2": true
+      }
+     },
+     "16": {
+      "counts": {
+       "constant": 1049,
+       "linear": 1,
+       "deg_le_2": 265
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": true,
+       "linear": false,
+       "deg_le_2": true
+      }
+     }
+    }
+   },
+   "neutral": {
+    "detected": true,
+    "n_nontrivial_full_neutral_bits_max": 0,
+    "n_pairs_measure_ge_half": 98962,
+    "N": 1024,
+    "seconds": 0.5
+   },
+   "seconds": 47.4
+  },
+  "sha256_R6": {
+   "rounds": 6,
+   "battery": {
+    "N": 65536,
+    "seconds": 10.6,
+    "detected": {
+     "T1": false,
+     "T2": false,
+     "T3": false,
+     "T3b": false,
+     "T5": false,
+     "T6": false
+    },
+    "any": false,
+    "T1_max_abs_z": 3.34375,
+    "T1_chi2_p": 0.6586108195702568,
+    "T2_p": 0.0020574031612787674,
+    "T3_max_abs_z": 4.203125,
+    "T3b_max_z": 4.921875,
+    "T5_p": 0.6559872737291371,
+    "T6_min_minority": 32340
+   },
+   "modular": {
+    "detected": true,
+    "whole_word_affine_or_constant": [],
+    "mask_only_affine": {},
+    "partial_affine_pairs": 0,
+    "independent_pairs": 16,
+    "inert_input_bits_sampled": 4,
+    "active_bits_with_deterministic_nonzero_word_difference": 0,
+    "max_mod_top_prob_active": 0.0009765625,
+    "min_xor_weight_active": 97,
+    "min_modwords_active": 8,
+    "census_N": 1024,
+    "bits_tested": 32,
+    "seconds": 0.2
+   },
+   "cube": {
+    "detected": true,
+    "seconds": 49.6,
+    "F_evaluations": 151621776,
+    "per_dim": {
+     "4": {
+      "counts": {
+       "constant": 512,
+       "linear": 0,
+       "deg_le_2": 17
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": true,
+       "linear": false,
+       "deg_le_2": true
+      }
+     },
+     "8": {
+      "counts": {
+       "constant": 1024,
+       "linear": 0,
+       "deg_le_2": 7
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": true,
+       "linear": false,
+       "deg_le_2": true
+      }
+     },
+     "12": {
+      "counts": {
+       "constant": 768,
+       "linear": 0,
+       "deg_le_2": 7
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": true,
+       "linear": false,
+       "deg_le_2": true
+      }
+     },
+     "16": {
+      "counts": {
+       "constant": 1024,
+       "linear": 0,
+       "deg_le_2": 9
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": true,
+       "linear": false,
+       "deg_le_2": true
+      }
+     }
+    }
+   },
+   "neutral": {
+    "detected": true,
+    "n_nontrivial_full_neutral_bits_max": 0,
+    "n_pairs_measure_ge_half": 81664,
+    "N": 1024,
+    "seconds": 0.7
+   },
+   "seconds": 61.1
+  },
+  "sha256_R8": {
+   "rounds": 8,
+   "battery": {
+    "N": 65536,
+    "seconds": 12.1,
+    "detected": {
+     "T1": false,
+     "T2": false,
+     "T3": false,
+     "T3b": false,
+     "T5": false,
+     "T6": false
+    },
+    "any": false,
+    "T1_max_abs_z": 2.6171875,
+    "T1_chi2_p": 0.20319110030997717,
+    "T2_p": 0.3550853392628537,
+    "T3_max_abs_z": 5.0703125,
+    "T3b_max_z": 5.25,
+    "T5_p": 0.5218367023858376,
+    "T6_min_minority": 32433
+   },
+   "modular": {
+    "detected": false,
+    "whole_word_affine_or_constant": [],
+    "mask_only_affine": {},
+    "partial_affine_pairs": 0,
+    "independent_pairs": 0,
+    "inert_input_bits_sampled": 0,
+    "active_bits_with_deterministic_nonzero_word_difference": 0,
+    "max_mod_top_prob_active": 0.0009765625,
+    "min_xor_weight_active": 95,
+    "min_modwords_active": 8,
+    "census_N": 1024,
+    "bits_tested": 32,
+    "seconds": 0.2
+   },
+   "cube": {
+    "detected": false,
+    "seconds": 53.9,
+    "F_evaluations": 151621776,
+    "per_dim": {
+     "4": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "8": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "12": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "16": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     }
+    }
+   },
+   "neutral": {
+    "detected": false,
+    "n_nontrivial_full_neutral_bits_max": 0,
+    "n_pairs_measure_ge_half": 0,
+    "N": 1024,
+    "seconds": 0.8
+   },
+   "seconds": 66.9
+  },
+  "sha256_R12": {
+   "rounds": 12,
+   "battery": {
+    "N": 65536,
+    "seconds": 15.5,
+    "detected": {
+     "T1": false,
+     "T2": false,
+     "T3": false,
+     "T3b": false,
+     "T5": false,
+     "T6": false
+    },
+    "any": false,
+    "T1_max_abs_z": 2.484375,
+    "T1_chi2_p": 0.816052007747768,
+    "T2_p": 0.06661888138975681,
+    "T3_max_abs_z": 4.46875,
+    "T3b_max_z": 5.671875,
+    "T5_p": 0.9213729037960233,
+    "T6_min_minority": 32450
+   },
+   "modular": {
+    "detected": false,
+    "whole_word_affine_or_constant": [],
+    "mask_only_affine": {},
+    "partial_affine_pairs": 0,
+    "independent_pairs": 0,
+    "inert_input_bits_sampled": 0,
+    "active_bits_with_deterministic_nonzero_word_difference": 0,
+    "max_mod_top_prob_active": 0.0009765625,
+    "min_xor_weight_active": 97,
+    "min_modwords_active": 8,
+    "census_N": 1024,
+    "bits_tested": 32,
+    "seconds": 0.2
+   },
+   "cube": {
+    "detected": false,
+    "seconds": 73.7,
+    "F_evaluations": 151621776,
+    "per_dim": {
+     "4": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "8": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "12": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "16": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     }
+    }
+   },
+   "neutral": {
+    "detected": false,
+    "n_nontrivial_full_neutral_bits_max": 0,
+    "n_pairs_measure_ge_half": 0,
+    "N": 1024,
+    "seconds": 1.2
+   },
+   "seconds": 90.6
+  },
+  "sha256_R16": {
+   "rounds": 16,
+   "battery": {
+    "N": 65536,
+    "seconds": 17.9,
+    "detected": {
+     "T1": false,
+     "T2": false,
+     "T3": false,
+     "T3b": false,
+     "T5": false,
+     "T6": false
+    },
+    "any": false,
+    "T1_max_abs_z": 2.7421875,
+    "T1_chi2_p": 0.46625604246216734,
+    "T2_p": 0.9865018577124658,
+    "T3_max_abs_z": 4.5625,
+    "T3b_max_z": 4.8671875,
+    "T5_p": 0.8421188307743722,
+    "T6_min_minority": 32417
+   },
+   "modular": {
+    "detected": false,
+    "whole_word_affine_or_constant": [],
+    "mask_only_affine": {},
+    "partial_affine_pairs": 0,
+    "independent_pairs": 0,
+    "inert_input_bits_sampled": 0,
+    "active_bits_with_deterministic_nonzero_word_difference": 0,
+    "max_mod_top_prob_active": 0.0009765625,
+    "min_xor_weight_active": 90,
+    "min_modwords_active": 8,
+    "census_N": 1024,
+    "bits_tested": 32,
+    "seconds": 0.2
+   },
+   "cube": {
+    "detected": false,
+    "seconds": 80.0,
+    "F_evaluations": 151621776,
+    "per_dim": {
+     "4": {
+      "counts": {
+       "constant": 0,
+       "linear": 1,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "8": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "12": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "16": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     }
+    }
+   },
+   "neutral": {
+    "detected": false,
+    "n_nontrivial_full_neutral_bits_max": 0,
+    "n_pairs_measure_ge_half": 0,
+    "N": 1024,
+    "seconds": 1.5
+   },
+   "seconds": 99.6
+  },
+  "sha256_R24": {
+   "rounds": 24,
+   "battery": {
+    "N": 65536,
+    "seconds": 41.4,
+    "detected": {
+     "T1": false,
+     "T2": false,
+     "T3": false,
+     "T3b": false,
+     "T5": false,
+     "T6": false
+    },
+    "any": false,
+    "T1_max_abs_z": 2.5625,
+    "T1_chi2_p": 0.019068400935620594,
+    "T2_p": 0.04743979866622845,
+    "T3_max_abs_z": 4.578125,
+    "T3b_max_z": 5.1328125,
+    "T5_p": 0.6727511896293186,
+    "T6_min_minority": 32440
+   },
+   "modular": {
+    "detected": false,
+    "whole_word_affine_or_constant": [],
+    "mask_only_affine": {},
+    "partial_affine_pairs": 0,
+    "independent_pairs": 0,
+    "inert_input_bits_sampled": 0,
+    "active_bits_with_deterministic_nonzero_word_difference": 0,
+    "max_mod_top_prob_active": 0.0009765625,
+    "min_xor_weight_active": 97,
+    "min_modwords_active": 8,
+    "census_N": 1024,
+    "bits_tested": 32,
+    "seconds": 0.4
+   },
+   "cube": {
+    "detected": false,
+    "seconds": 229.7,
+    "F_evaluations": 151621776,
+    "per_dim": {
+     "4": {
+      "counts": {
+       "constant": 0,
+       "linear": 1,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "8": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "12": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "16": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     }
+    }
+   },
+   "neutral": {
+    "detected": false,
+    "n_nontrivial_full_neutral_bits_max": 0,
+    "n_pairs_measure_ge_half": 0,
+    "N": 1024,
+    "seconds": 4.3
+   },
+   "seconds": 275.9
+  },
+  "sha256_R27": {
+   "rounds": 27,
+   "battery": {
+    "N": 65536,
+    "seconds": 48.6,
+    "detected": {
+     "T1": false,
+     "T2": false,
+     "T3": false,
+     "T3b": false,
+     "T5": false,
+     "T6": false
+    },
+    "any": false,
+    "T1_max_abs_z": 2.9375,
+    "T1_chi2_p": 0.6821643533212801,
+    "T2_p": 0.5201173131000772,
+    "T3_max_abs_z": 4.1875,
+    "T3b_max_z": 5.1015625,
+    "T5_p": 0.37274331071632405,
+    "T6_min_minority": 32392
+   },
+   "modular": {
+    "detected": false,
+    "whole_word_affine_or_constant": [],
+    "mask_only_affine": {},
+    "partial_affine_pairs": 0,
+    "independent_pairs": 0,
+    "inert_input_bits_sampled": 0,
+    "active_bits_with_deterministic_nonzero_word_difference": 0,
+    "max_mod_top_prob_active": 0.0009765625,
+    "min_xor_weight_active": 93,
+    "min_modwords_active": 8,
+    "census_N": 1024,
+    "bits_tested": 32,
+    "seconds": 0.4
+   },
+   "cube": {
+    "detected": false,
+    "seconds": 251.7,
+    "F_evaluations": 151621776,
+    "per_dim": {
+     "4": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "8": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "12": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "16": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     }
+    }
+   },
+   "neutral": {
+    "detected": false,
+    "n_nontrivial_full_neutral_bits_max": 0,
+    "n_pairs_measure_ge_half": 0,
+    "N": 1024,
+    "seconds": 4.5
+   },
+   "seconds": 305.1
+  },
+  "sha256_R28": {
+   "rounds": 28,
+   "battery": {
+    "N": 65536,
+    "seconds": 45.8,
+    "detected": {
+     "T1": false,
+     "T2": false,
+     "T3": false,
+     "T3b": false,
+     "T5": false,
+     "T6": false
+    },
+    "any": false,
+    "T1_max_abs_z": 3.171875,
+    "T1_chi2_p": 0.250304667857468,
+    "T2_p": 0.23294658021787,
+    "T3_max_abs_z": 4.5859375,
+    "T3b_max_z": 5.2109375,
+    "T5_p": 0.3899598616864031,
+    "T6_min_minority": 32362
+   },
+   "modular": {
+    "detected": false,
+    "whole_word_affine_or_constant": [],
+    "mask_only_affine": {},
+    "partial_affine_pairs": 0,
+    "independent_pairs": 0,
+    "inert_input_bits_sampled": 0,
+    "active_bits_with_deterministic_nonzero_word_difference": 0,
+    "max_mod_top_prob_active": 0.0009765625,
+    "min_xor_weight_active": 95,
+    "min_modwords_active": 8,
+    "census_N": 1024,
+    "bits_tested": 32,
+    "seconds": 0.4
+   },
+   "cube": {
+    "detected": false,
+    "seconds": 244.6,
+    "F_evaluations": 151621776,
+    "per_dim": {
+     "4": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "8": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 1
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "12": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "16": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     }
+    }
+   },
+   "neutral": {
+    "detected": false,
+    "n_nontrivial_full_neutral_bits_max": 0,
+    "n_pairs_measure_ge_half": 0,
+    "N": 1024,
+    "seconds": 5.1
+   },
+   "seconds": 295.8
+  },
+  "sha256_R31": {
+   "rounds": 31,
+   "battery": {
+    "N": 65536,
+    "seconds": 61.7,
+    "detected": {
+     "T1": false,
+     "T2": false,
+     "T3": false,
+     "T3b": false,
+     "T5": false,
+     "T6": false
+    },
+    "any": false,
+    "T1_max_abs_z": 2.8984375,
+    "T1_chi2_p": 0.48451441346008334,
+    "T2_p": 0.48228861342915225,
+    "T3_max_abs_z": 4.1015625,
+    "T3b_max_z": 4.8125,
+    "T5_p": 0.7661257458499795,
+    "T6_min_minority": 32397
+   },
+   "modular": {
+    "detected": false,
+    "whole_word_affine_or_constant": [],
+    "mask_only_affine": {},
+    "partial_affine_pairs": 0,
+    "independent_pairs": 0,
+    "inert_input_bits_sampled": 0,
+    "active_bits_with_deterministic_nonzero_word_difference": 0,
+    "max_mod_top_prob_active": 0.0009765625,
+    "min_xor_weight_active": 94,
+    "min_modwords_active": 8,
+    "census_N": 1024,
+    "bits_tested": 32,
+    "seconds": 0.6
+   },
+   "cube": {
+    "detected": false,
+    "seconds": 301.0,
+    "F_evaluations": 151621776,
+    "per_dim": {
+     "4": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "8": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "12": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     },
+     "16": {
+      "counts": {
+       "constant": 0,
+       "linear": 0,
+       "deg_le_2": 0
+      },
+      "null_expected": {
+       "constant": 0.00439453125,
+       "linear": 0.002197265625,
+       "deg_le_2": 0.002197265625
+      },
+      "flagged": {
+       "constant": false,
+       "linear": false,
+       "deg_le_2": false
+      }
+     }
+    }
+   },
+   "neutral": {
+    "detected": false,
+    "n_nontrivial_full_neutral_bits_max": 0,
+    "n_pairs_measure_ge_half": 0,
+    "N": 1024,
+    "seconds": 4.7
+   },
+   "seconds": 367.9
+  }
+ },
+ "calibration": {
+  "battery_synthetic_null": {
+   "N": 65536,
+   "seconds": 64.3,
+   "detected": {
+    "T1": false,
+    "T2": false,
+    "T3": false,
+    "T3b": false,
+    "T5": false,
+    "T6": false
+   },
+   "any": false,
+   "T1_max_abs_z": 3.0703125,
+   "T1_chi2_p": 0.9481593970105247,
+   "T2_p": 0.0827964973621646,
+   "T3_max_abs_z": 4.2265625,
+   "T3b_max_z": 5.0390625,
+   "T5_p": 0.33166893440927764,
+   "T6_min_minority": 32375
+  }
+ }
+}

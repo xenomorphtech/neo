@@ -1,0 +1,364 @@
+{
+ "encoding_check": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true
+ },
+ "minweight": {
+  "1": {
+   "0": {
+    "R": 1,
+    "bit": 0,
+    "vars": 3297,
+    "clauses": 18248,
+    "queries": [
+     {
+      "k_var": 0,
+      "k": 0,
+      "result": "unsat",
+      "seconds": 0.01
+     },
+     {
+      "k_var": 1,
+      "k": 1,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "k_var": 2,
+      "k": 2,
+      "result": "unsat",
+      "seconds": 0.06
+     },
+     {
+      "k_var": 3,
+      "k": 3,
+      "result": "unsat",
+      "seconds": 0.16
+     },
+     {
+      "k_var": 4,
+      "k": 4,
+      "result": "unsat",
+      "seconds": 0.14
+     },
+     {
+      "k_var": 8,
+      "k": 8,
+      "result": "unsat",
+      "seconds": 6.46
+     },
+     {
+      "k_var": 16,
+      "k": 16,
+      "result": "sat",
+      "seconds": 0.01
+     },
+     {
+      "k_var": 12,
+      "k": 12,
+      "result": "sat",
+      "seconds": 0.15
+     },
+     {
+      "k_var": 10,
+      "k": 10,
+      "result": "unsat",
+      "seconds": 2.66
+     },
+     {
+      "k_var": 11,
+      "k": 11,
+      "result": "unsat",
+      "seconds": 5.01
+     }
+    ],
+    "proved_greater_than": 11,
+    "witness_weight": 12,
+    "witness_t": [
+     "9e8818dc",
+     "00000000",
+     "00000000",
+     "00000000",
+     "00000000",
+     "00000000",
+     "00000000",
+     "00000000"
+    ],
+    "w_min": 12,
+    "seconds": 14.7,
+    "solver": "cadical195",
+    "diffvars": false
+   },
+   "31": {
+    "R": 1,
+    "bit": 31,
+    "vars": 3297,
+    "clauses": 18248,
+    "queries": [
+     {
+      "k_var": 0,
+      "k": 2,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "k_var": 1,
+      "k": 3,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "k_var": 2,
+      "k": 4,
+      "result": "unsat",
+      "seconds": 0.02
+     },
+     {
+      "k_var": 3,
+      "k": 5,
+      "result": "unsat",
+      "seconds": 0.19
+     },
+     {
+      "k_var": 4,
+      "k": 6,
+      "result": "unsat",
+      "seconds": 0.37
+     },
+     {
+      "k_var": 8,
+      "k": 10,
+      "result": "unsat",
+      "seconds": 31.3
+     },
+     {
+      "k_var": 16,
+      "k": 18,
+      "result": "sat",
+      "seconds": 0.06
+     },
+     {
+      "k_var": 11,
+      "k": 13,
+      "result": "sat",
+      "seconds": 1.08
+     },
+     {
+      "k_var": 9,
+      "k": 11,
+      "result": "unsat",
+      "seconds": 93.97
+     },
+     {
+      "k_var": 10,
+      "k": 12,
+      "result": "timeout",
+      "seconds": 173.53
+     }
+    ],
+    "proved_greater_than": 11,
+    "witness_weight": 13,
+    "witness_t": [
+     "21922d53",
+     "00000000",
+     "00000000",
+     "00000000",
+     "00000000",
+     "00000000",
+     "00000000",
+     "00000000"
+    ],
+    "w_min": null,
+    "seconds": 300.5,
+    "solver": "cadical195",
+    "diffvars": false
+   },
+   "32": {
+    "R": 1,
+    "bit": 32,
+    "vars": 3297,
+    "clauses": 18248,
+    "queries": [
+     {
+      "k_var": 0,
+      "k": 0,
+      "result": "sat",
+      "seconds": 0.0
+     }
+    ],
+    "proved_greater_than": -1,
+    "witness_weight": 0,
+    "witness_t": [
+     "547232a5",
+     "ffffffff",
+     "ffffffff",
+     "ffffffff",
+     "ffffffff",
+     "ffffffff",
+     "ffffffff",
+     "ffffffff"
+    ],
+    "w_min": 0,
+    "seconds": 0.0,
+    "solver": "cadical195",
+    "diffvars": false
+   },
+   "64": {
+    "R": 1,
+    "bit": 64,
+    "vars": 3297,
+    "clauses": 18248,
+    "queries": [
+     {
+      "k_var": 0,
+      "k": 0,
+      "result": "sat",
+      "seconds": 0.0
+     }
+    ],
+    "proved_greater_than": -1,
+    "witness_weight": 0,
+    "witness_t": [
+     "547232a5",
+     "ffffffff",
+     "ffffffff",
+     "ffffffff",
+     "ffffffff",
+     "ffffffff",
+     "ffffffff",
+     "ffffffff"
+    ],
+    "w_min": 0,
+    "seconds": 0.0,
+    "solver": "cadical195",
+    "diffvars": false
+   }
+  },
+  "2": {
+   "0": {
+    "R": 2,
+    "bit": 0,
+    "vars": 7717,
+    "clauses": 59602,
+    "queries": [
+     {
+      "k_var": 0,
+      "k": 0,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "k_var": 1,
+      "k": 1,
+      "result": "unsat",
+      "seconds": 0.01
+     },
+     {
+      "k_var": 2,
+      "k": 2,
+      "result": "unsat",
+      "seconds": 0.07
+     },
+     {
+      "k_var": 3,
+      "k": 3,
+      "result": "unsat",
+      "seconds": 0.28
+     },
+     {
+      "k_var": 4,
+      "k": 4,
+      "result": "unsat",
+      "seconds": 0.49
+     },
+     {
+      "k_var": 8,
+      "k": 8,
+      "result": "unsat",
+      "seconds": 3.0
+     },
+     {
+      "k_var": 16,
+      "k": 16,
+      "result": "timeout",
+      "seconds": 296.34
+     }
+    ],
+    "proved_greater_than": 8,
+    "witness_weight": null,
+    "witness_t": null,
+    "w_min": null,
+    "seconds": 300.2,
+    "solver": "cadical195",
+    "diffvars": false
+   },
+   "31": {
+    "R": 2,
+    "bit": 31,
+    "vars": 7717,
+    "clauses": 59602,
+    "queries": [
+     {
+      "k_var": 0,
+      "k": 2,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "k_var": 1,
+      "k": 3,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "k_var": 2,
+      "k": 4,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "k_var": 3,
+      "k": 5,
+      "result": "unsat",
+      "seconds": 0.05
+     },
+     {
+      "k_var": 4,
+      "k": 6,
+      "result": "unsat",
+      "seconds": 0.73
+     },
+     {
+      "k_var": 8,
+      "k": 10,
+      "result": "unsat",
+      "seconds": 3.74
+     },
+     {
+      "k_var": 16,
+      "k": 18,
+      "result": "timeout",
+      "seconds": 295.65
+     }
+    ],
+    "proved_greater_than": 10,
+    "witness_weight": null,
+    "witness_t": null,
+    "w_min": null,
+    "seconds": 300.2,
+    "solver": "cadical195",
+    "diffvars": false
+   }
+  }
+ },
+ "trail": {},
+ "census": {},
+ "resources": {
+  "solver": "cadical195",
+  "budget_s_per_query": 300.0,
+  "host": "sdancer-H610M-K-DDR4",
+  "cpus": 12
+ }
+}

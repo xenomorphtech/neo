@@ -16,6 +16,20 @@ Python experiments under `experiments/`.
 | `lensD-lean/` | Lean 4 formalisation (core + Std, no Mathlib) | `MaskedOracle/Basic.lean` (T1–T5, zero `sorry`), `REPORT.md` | `export PATH="$HOME/.elan/bin:$PATH"; lake build; lake exe maskedoracle` |
 | `arx-astra/` | schedule algebra of the compression on `(S1, t‖P)` — proofs (gpt-6.2-astra) | `arx.py` (sanitised reference, verified against my model), `REPORT.md` (Thm 3, 6–7, 11, 13–16; Lemma 10 bijection of rounds 0–7), `checks.py` | `/home/sdancer/neo/.venv/bin/python -B checks.py` |
 | `arx-sol/` | same object — measurements (gpt-6.2-sol) | `analyze.py`, `run.py`, `RESULTS.md` (M1–M5 tables, planted detection), `REPORT.md` | `/home/sdancer/neo/.venv/bin/python -B run.py` (≈ 40 s) |
+| `d1-combinatorics/` | phase 2, D1.1/D4.1: exact difference-weight curves and carry laws (gpt-6.2-astra) | `aux_delta_curve.py`, `tweak_law.py`, `results/{aux_delta,multi_user,shifted,tweak_law}.json`, `REPORT.md` | `cd archive/session-repos/d1-combinatorics && PY=/home/sdancer/neo/.venv/bin/python; "$PY" -B aux_delta_curve.py; "$PY" -B tweak_law.py` |
+| `d3-structure/` | phase 2, D3: MD state-sharing catalogue, fibre criterion, collision event (gpt-6.2-astra) | `relations.py` (catalogue checks on `arx.py`), `RESULTS.md`, `REPORT.md` (Lemmas 1–13) | `"$PY" -B relations.py` |
+| `d5-tooling/` | phase 2, D5 first attempt — **killed by the provider's content filter** on vocabulary; partial `analyze_modular.py` only | — | (superseded by `d5b-modular`) |
+| `d5b-modular/` | phase 2, D5 rerun with neutral wording (gpt-6.2-sol) — pending at time of writing | `analyze.py`, `run.py`, `RESULTS.md`, `REPORT.md` | `"$PY" -B run.py` |
+| `d2-empirics/` | phase 2, D2/D6: attacker-side statistics on residues `k`, `e`, `s` (gpt-6.2-sol) — pending | `analyze.py`, `run.py`, `RESULTS.md`, `REPORT.md`, `data/*.npz` | `"$PY" -B run.py` |
+
+Coordinator-side phase-2 artifacts: `experiments/gen_sigs.py` (signature dataset generator, verified
+against official vector 0 incl. `s`), `experiments/d4/` (D4 studies + REPORT.md), `experiments/d5/`
+(D5 descriptors + `results/d5_floor.json`, summary `d5_floor_summary.py`), `Neo/DomainSep.lean`,
+`Neo/D4Tweak.lean`.
+
+Session ids (phase 2): d1 `01a27c98-aba9-7912-b243-9057423a14c6`, d3 `01a27c98-abf9-7532-92d6-35c077306989`,
+d5 (flagged) `01a27c98-aba9-7513-987b-4e7a68c321b1`, d5b and d2: see the first line of
+`~/.hermes/cache/scratch/codex-logs/{d5b-modular,d2-empirics}.r1.log`.
 
 Session ids (for `codex exec ... resume <id>` if ever needed): lensA `01a27c04-2a85-7631-9c50-02134b352481`,
 lensB `01a27c04-2a96-79e1-8b90-26b28e012733`, lensC `01a27c04-2abc-7021-b62d-fb96ff2424cf`,

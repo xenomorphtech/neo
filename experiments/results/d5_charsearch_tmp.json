@@ -1,0 +1,452 @@
+{
+ "characteristic": {
+  "1": {
+   "0": {
+    "R": 1,
+    "bit": 0,
+    "n_weight_literals": 224,
+    "vars": 702,
+    "clauses": 2253,
+    "queries": [
+     {
+      "W": 16,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 17,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 19,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 23,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 31,
+      "result": "unsat",
+      "seconds": 0.01
+     },
+     {
+      "W": 47,
+      "result": "sat",
+      "seconds": 0.0
+     },
+     {
+      "W": 33,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 34,
+      "result": "unsat",
+      "seconds": 0.01
+     },
+     {
+      "W": 35,
+      "result": "sat",
+      "seconds": 0.01
+     }
+    ],
+    "solver": "cadical195",
+    "proved_W_greater_than": 34,
+    "witness_W": 35,
+    "W_min_exact": 35,
+    "seconds": 0.1,
+    "witness": {
+     "trail_hex": [
+      [
+       "80000000",
+       "80000000"
+      ],
+      [
+       "22140240",
+       "02100040"
+      ]
+     ],
+     "out_diff_hex": [
+      "a2140240",
+      "80000000",
+      "00000000",
+      "00000000",
+      "82100040",
+      "80000000",
+      "00000000",
+      "00000000"
+     ],
+     "out_diff_weight": 13,
+     "active_bits_per_round": [
+      2,
+      9
+     ]
+    }
+   },
+   "31": {
+    "R": 1,
+    "bit": 31,
+    "n_weight_literals": 560,
+    "vars": 2022,
+    "clauses": 7328,
+    "queries": [
+     {
+      "W": 12,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 13,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 15,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 19,
+      "result": "unsat",
+      "seconds": 0.01
+     },
+     {
+      "W": 27,
+      "result": "unsat",
+      "seconds": 0.02
+     },
+     {
+      "W": 43,
+      "result": "unsat",
+      "seconds": 0.27
+     },
+     {
+      "W": 75,
+      "result": "sat",
+      "seconds": 0.33
+     },
+     {
+      "W": 57,
+      "result": "sat",
+      "seconds": 0.55
+     },
+     {
+      "W": 46,
+      "result": "sat",
+      "seconds": 0.1
+     }
+    ],
+    "solver": "cadical195",
+    "proved_W_greater_than": 43,
+    "witness_W": 44,
+    "W_min_exact": 44,
+    "seconds": 1.4,
+    "witness": {
+     "trail_hex": [
+      [
+       "00000001",
+       "00000001"
+      ],
+      [
+       "44280480",
+       "04200080"
+      ]
+     ],
+     "out_diff_hex": [
+      "c4280481",
+      "00000001",
+      "00000000",
+      "00000000",
+      "04200081",
+      "00000001",
+      "00000000",
+      "00000000"
+     ],
+     "out_diff_weight": 14,
+     "active_bits_per_round": [
+      2,
+      9
+     ]
+    }
+   },
+   "100": {
+    "R": 1,
+    "bit": 100,
+    "n_weight_literals": 0,
+    "vars": 1,
+    "clauses": 1,
+    "queries": [],
+    "solver": "cadical195",
+    "W_min": 0,
+    "certified": true,
+    "seconds": 0.0
+   }
+  },
+  "2": {
+   "0": {
+    "R": 2,
+    "bit": 0,
+    "n_weight_literals": 948,
+    "vars": 3487,
+    "clauses": 12525,
+    "queries": [
+     {
+      "W": 24,
+      "result": "unsat",
+      "seconds": 0.01
+     },
+     {
+      "W": 25,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 27,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 31,
+      "result": "unsat",
+      "seconds": 0.01
+     },
+     {
+      "W": 39,
+      "result": "unsat",
+      "seconds": 0.01
+     },
+     {
+      "W": 55,
+      "result": "unsat",
+      "seconds": 0.26
+     },
+     {
+      "W": 87,
+      "result": "unsat",
+      "seconds": 8.04
+     },
+     {
+      "W": 151,
+      "result": "sat",
+      "seconds": 15.09
+     },
+     {
+      "W": 116,
+      "result": "timeout",
+      "seconds": 276.39
+     }
+    ],
+    "solver": "cadical195",
+    "proved_W_greater_than": 87,
+    "witness_W": 145,
+    "W_min_exact": null,
+    "seconds": 300.1,
+    "witness": {
+     "trail_hex": [
+      [
+       "80000000",
+       "80000000"
+      ],
+      [
+       "1e040040",
+       "82100040"
+      ],
+      [
+       "30801008",
+       "00000000"
+      ],
+      [
+       "04042000",
+       "80000000"
+      ]
+     ],
+     "out_diff_hex": [
+      "02002040",
+      "90801008",
+      "02040040",
+      "80000000",
+      "02100040",
+      "80000000",
+      "82100040",
+      "80000000"
+     ],
+     "out_diff_weight": 21,
+     "active_bits_per_round": [
+      2,
+      10,
+      5,
+      4
+     ]
+    }
+   },
+   "31": {
+    "R": 2,
+    "bit": 31,
+    "n_weight_literals": 1308,
+    "vars": 5125,
+    "clauses": 18930,
+    "queries": [
+     {
+      "W": 14,
+      "result": "unsat",
+      "seconds": 0.01
+     },
+     {
+      "W": 15,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 17,
+      "result": "unsat",
+      "seconds": 0.02
+     },
+     {
+      "W": 21,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 29,
+      "result": "unsat",
+      "seconds": 0.01
+     },
+     {
+      "W": 45,
+      "result": "unsat",
+      "seconds": 0.14
+     },
+     {
+      "W": 77,
+      "result": "unsat",
+      "seconds": 11.6
+     },
+     {
+      "W": 141,
+      "result": "sat",
+      "seconds": 32.41
+     },
+     {
+      "W": 109,
+      "result": "timeout",
+      "seconds": 255.56
+     }
+    ],
+    "solver": "cadical195",
+    "proved_W_greater_than": 77,
+    "witness_W": 141,
+    "W_min_exact": null,
+    "seconds": 300.3,
+    "witness": {
+     "trail_hex": [
+      [
+       "000fffff",
+       "00003fff"
+      ],
+      [
+       "00000000",
+       "00000000"
+      ],
+      [
+       "00000000",
+       "00000000"
+      ],
+      [
+       "00000000",
+       "00000000"
+      ]
+     ],
+     "out_diff_hex": [
+      "00000000",
+      "00000001",
+      "00000000",
+      "00000001",
+      "00000000",
+      "00000001",
+      "00000000",
+      "00000001"
+     ],
+     "out_diff_weight": 4,
+     "active_bits_per_round": [
+      34,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "100": {
+    "R": 2,
+    "bit": 100,
+    "n_weight_literals": 0,
+    "vars": 1,
+    "clauses": 1,
+    "queries": [],
+    "solver": "cadical195",
+    "W_min": 0,
+    "certified": true,
+    "seconds": 0.0
+   }
+  },
+  "3": {
+   "0": {
+    "R": 3,
+    "bit": 0,
+    "n_weight_literals": 1646,
+    "vars": 6597,
+    "clauses": 24647,
+    "queries": [
+     {
+      "W": 22,
+      "result": "unsat",
+      "seconds": 0.02
+     },
+     {
+      "W": 23,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 25,
+      "result": "unsat",
+      "seconds": 0.0
+     },
+     {
+      "W": 29,
+      "result": "unsat",
+      "seconds": 0.03
+     },
+     {
+      "W": 37,
+      "result": "unsat",
+      "seconds": 0.01
+     },
+     {
+      "W": 53,
+      "result": "unsat",
+      "seconds": 0.43
+     },
+     {
+      "W": 85,
+      "result": "unsat",
+      "seconds": 6.19
+     },
+     {
+      "W": 149,
+      "result": "timeout",
+      "seconds": 292.83
+     }
+    ],
+    "solver": "cadical195",
+    "proved_W_greater_than": 85,
+    "witness_W": null,
+    "W_min_exact": null,
+    "seconds": 300.4
+   }
+  }
+ }
+}
