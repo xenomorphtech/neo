@@ -14,10 +14,14 @@ Python experiments under `experiments/`.
 | `lensB-structure/` | iterated-hash structure (random compression function) | `REPORT.md` (trace, Lemmas 1–16, composition theorem with explicit loss), `counterexamples.py` + `RESULTS.md` (three 8-bit toy compression functions with planted weaknesses, exhaustive) | `python counterexamples.py` |
 | `lensC-detection/` | statistical detection theory | `detect.py`, `planted.py` (reduced-round SHA-256 validated against hashlib), `run_tests.py`, `test_sha256.py`, `RESULTS.md`, `measurements.jsonl`, `REPORT.md` | `/home/sdancer/neo/.venv/bin/python -m unittest -v && /home/sdancer/neo/.venv/bin/python run_tests.py --render` |
 | `lensD-lean/` | Lean 4 formalisation (core + Std, no Mathlib) | `MaskedOracle/Basic.lean` (T1–T5, zero `sorry`), `REPORT.md` | `export PATH="$HOME/.elan/bin:$PATH"; lake build; lake exe maskedoracle` |
+| `arx-astra/` | schedule algebra of the compression on `(S1, t‖P)` — proofs (gpt-6.2-astra) | `arx.py` (sanitised reference, verified against my model), `REPORT.md` (Thm 3, 6–7, 11, 13–16; Lemma 10 bijection of rounds 0–7), `checks.py` | `/home/sdancer/neo/.venv/bin/python -B checks.py` |
+| `arx-sol/` | same object — measurements (gpt-6.2-sol) | `analyze.py`, `run.py`, `RESULTS.md` (M1–M5 tables, planted detection), `REPORT.md` | `/home/sdancer/neo/.venv/bin/python -B run.py` (≈ 40 s) |
 
 Session ids (for `codex exec ... resume <id>` if ever needed): lensA `01a27c04-2a85-7631-9c50-02134b352481`,
 lensB `01a27c04-2a96-79e1-8b90-26b28e012733`, lensC `01a27c04-2abc-7021-b62d-fb96ff2424cf`,
-lensD `01a27c04-2ad5-7702-b1f5-f44fa0df4709`. All four finished normally; none were flagged.
+lensD `01a27c04-2ad5-7702-b1f5-f44fa0df4709`, arx-astra `01a27c7d-fa65-7e70-9296-5f22f75c22d5`
+(gpt-6.2-astra), arx-sol `01a27c7d-fa80-7b53-97bf-478531c5f80a` (gpt-6.2-sol). All six finished
+normally; none were flagged.
 
 ## Coordinator artifacts
 
@@ -43,3 +47,4 @@ lensD `01a27c04-2ad5-7702-b1f5-f44fa0df4709`. All four finished normally; none w
 Build everything: `export PATH="$HOME/.elan/bin:$PATH" && lake build && lake exe neo`
 (Lean 4.37.0, Mathlib v4.37.0; ~10 000 jobs, zero `sorry`).
 Empirics: `cd experiments && ../.venv/bin/python -W ignore study.py --n 22 --n3 14 --trials 256 --studies 1,2,3,4`.
+| `../experiments/check_affinity_py.py`, `check_translation.py` | cross-check of the two reduced-round conventions (tag block reduced vs S1 fixed at 64 rounds); exact translation constants of words b, f |

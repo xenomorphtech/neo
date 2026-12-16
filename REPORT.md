@@ -146,6 +146,14 @@ pure-Python implementation on random concrete inputs before every run. Z3 return
 
 So the last affine dependence of the output on the masked key disappears at **R = 3** in this layout.
 
+*Convention note.* These counts are for the convention in which **every** block (tag block included) is
+processed with R rounds. The 6.2 sessions (Section 5d) use the other natural convention — the public
+state `S1` fixed at its true 64-round value and only the data/padding blocks reduced — and obtain the
+exact counts 128/8 at R = 1 and 0/6 at R = 2 (translation constants `bc2e70f3`/`ab41349c` in my
+convention give v₂ = 0 and 2, hence 2 + 4 affine bits; theirs differ). Both conventions agree on the
+thresholds: no constant bit from R = 2, no affine bit from R = 3, every output bit depending on every
+input bit at exactly R = 8 (`experiments/check_affinity_py.py`, `check_translation.py`).
+
 Minimum differential weight `w_min(R, i) = min_t popcount(F_R(t ⊕ e_i) ⊕ F_R(t))` for a single-bit flip of
 `t` (UNSAT proves `w_min > k`, SAT gives a witness at `≤ k'`):
 
@@ -187,19 +195,28 @@ any public state; no state word equals a round constant or an IV word; no repeat
 9–26 (one word at +3σ, unremarkable over 24 words).
 
 **G3 — reach geometry of block 1 (exact, by the schedule):** key word `t_j` enters at round `j` through
-`T1_j` into `a_j` and then shifts one position per round; after R rounds output word `i` (`a`=0 … `h`=7)
-depends on `t_j` iff `j ≤ R − 1 − i` — a perfect triangle:
+`T1_j` into the register head `a_j` and then shifts one position per round. For the *raw first-stage
+state* (after R rounds of block 1, before the second stage) output word `i` (`a`=0 … `h`=7) depends on
+`t_j` iff `j ≤ R − 1 − (i mod 4)` — each four-word register is headed by a freshly computed word, so the
+delay is `i mod 4`, not `i` (this corrects the formula `j ≤ R − 1 − i` stated in an earlier version of
+this section; astra-6.2 Theorem 15 gives the proof, and the sampled table below was always consistent
+with it):
 
 ```
-R=1  10000000     R=4  11110000     R=8  11111111
-     00000000          11100000          11111110
-     ...               ...               ...
-     00000000          10000000          11111000
+R=1  10000000     R=4  11110000     R=8   11111111     R=11  11111111
+     00000000          11100000          11111110          11111111
+     00000000          11000000          11111100          11111111
+     00000000          10000000          11111000          11111111
+     10000000          11110000          11111111          11111111
+     ...               ...               ...               ...
+     00000000          10000000          11111000          11111111
 ```
 
-(Z3 certifies the inert words for R ≤ 4, Section 5b; for larger R the triangle is forced by the
-schedule, one message word per round, and confirmed by sampling.) The last key word `t_7` therefore
-enters at round 7 and is mixed for 57 further rounds inside block 1, then through the padding and
+The raw first-stage state therefore reaches all 64 word dependencies only at **R = 11**; the composite
+`F_R` (second stage + feedforwards) reaches all 64 word dependencies and all 65,536 *bit* dependencies
+at exactly **R = 8** (certified: before 8, `t_7` is unread; at 8 every bit pair has an explicit flip
+witness — astra-6.2 Theorem 15, sol-6.2 M2, Z3 UNSAT for the inert words at R ≤ 4). The last key word
+`t_7` enters at round 7 and is mixed for 57 further rounds inside block 1, then through the padding and
 message blocks; the first key word `t_0` for 63 rounds. The pubkey `P` occupies rounds 8–15; the
 message enters only from block 2 (after 64 rounds). Nothing in this geometry is below the reach of
 current reduced-round cryptanalysis.
@@ -216,6 +233,34 @@ concentrates every remaining "hash-level" question in one place — the mixing b
 ≈ 8–64 of the compression on inputs `(S1, t ‖ P)` — which no available tool (Lean, Z3, statistics)
 can reach and which is exactly where SHA-256's own security assumption lives.
 
+### 5d. Schedule algebra of the compression on `(S1, t ‖ P)`: gpt-6.2-astra (proofs) and gpt-6.2-sol (measurements)
+
+Both sessions worked on the sanitized reference module `arx.py` (= the function of Section 5c, with
+`S1` fixed at its true 64-round value), reproduced here with exit 0 (`archive/session-repos/arx-astra`,
+`arx-sol`). Consolidated results, all exact unless marked:
+
+| Statement | Status | Source |
+|---|---|---|
+| Last R with a constant output bit: **1**; last R with an affine output bit: **2**; none for 3 ≤ R ≤ 64 | proved (carry Lemma 2 + finite witness tables); 136/128 at R=1, 6/0 at R=2 under this convention | astra Thm 3; sol M1; my Z3 (other convention) |
+| First R with every output bit depending on every input bit: **exactly 8** | proved both directions (unread `t_7` before 8; explicit flip witnesses at 8) | astra Thm 15; sol M2 |
+| Raw register-state dependence: word i depends on `t_j` iff `j ≤ R−1−(i mod 4)`; full at R = 11 | proved | astra Thm 15 |
+| **Rounds 0–7 are a bijection** from the eight free words to the state (explicit left inverse); hence for 8 ≤ R ≤ 16 the intermediate state `m` is uniform under uniform `t`, and the nonce is `compress(m, PAD, R)` with `m` a permutation of the input | proved | astra Lemma 10 |
+| Any prescribed characteristic of `F_R` has probability ≤ 1/2 for 8 ≤ R ≤ 64 (no probability multiplication used) | proved | astra Thm 11 |
+| Characteristic probabilities are multiples of 2/2²⁵⁶ (orbit argument), so "a characteristic above 2⁻²⁵⁶ exists" is trivially true for every R; the product-of-local-probabilities model is a different object | proved / clarifies the question | astra Prop 12 |
+| The cyclic-word-shift slide fails already on the zero state; unrestricted block maps `g` trivially exist, so "no transport" can only be stated for simple `g` | proved | astra Prop 13–14 |
+| Best nontrivial one-round linear correlation: 1/2 (attained); perfect correlations only via copied words; rigorous whole-function bound `|C| ≤ 1 − 4/2²⁵⁶` for R ≥ 3; **no** round-specific data complexities follow from multiplying local maxima | proved / explicit refusal of the heuristic | astra Thm 6–7, Prop 8 |
+| Planted schedule defects (rotation constants, XOR schedule) are invisible before **R = 17** (first schedule expansion index 16) and detected at 17 | proved + measured | astra Thm 16; sol M2/M5 probes |
+| Min differential weight for single-bit input flips (steepest-descent **upper bounds**): R=8: 87, R=12: 92, R=16: 90, R=24: 91 (median ≈ 99–100, max ≈ 104) | upper bounds | sol M3 |
+| Linear masks, 2²⁰ samples, R ≤ 12: max |corr| 0.0038–0.0046; synthetic-null mean 0.00407 (sd 0.00022) — no bias | measured, null-calibrated | sol M4 |
+| Boolean-trail modelled score grows ≈ 200 bits/round from R = 9 (41, 144, 311, … 2957 at R = 24); certified lower bound on −log₂ p: 0 (only fresh-input carries are certifiable) | heuristic / trivial bound | sol M5 |
+
+The one genuinely new structural fact is the bijection of rounds 0–7: because the eight key words are
+read one per round and each round's head is invertible in its message word, the first eight rounds
+*permute* the key, and the compression from round 8 on acts on a state that is a bijective image of the
+key. This is why the data complexity of any linear or differential attack on `F_R` must come from
+rounds ≥ 8, and why none of the known reduced-round techniques (which need message modification
+inside the attacked rounds) applies to a function whose only free words are consumed by round 8.
+
 ## 6. Interpretation — what is and is not ruled out
 
 Ruled out (at the stated power): bit bias, byte non-uniformity, single-bit and single-byte-linear
@@ -228,7 +273,10 @@ Not ruled out, and why: (i) algebraic structure of SHA-256 that only manifests a
 (no test can see it; only a proof could, and none exists either way; Z3 certifies exact structure
 only up to R ≈ 3, Section 5b); (ii) entropy compression of the
 output space by a factor < 2³⁰ (needs > 2¹¹³ samples to see via collisions); (iii) any deviation of
-size < 2⁻¹¹ (the per-test resolution at N = 2²²). The formal theorems make clear that (i)–(iii) would
+size < 2⁻¹¹ (the per-test resolution at N = 2²²); (iv) the algebraic/differential structure of the
+compression beyond roughly R ≈ 8–16 rounds — Z3 certifies R ≤ 4, astra-6.2 proves exact thresholds but
+its characteristic bound (≤ 1/2) and correlation bound (≤ 1 − 4/2²⁵⁶) are far too weak to be meaningful,
+and sol-6.2's trail scores are heuristic. The formal theorems make clear that (i)–(iv) would
 have to *break the random-oracle hypothesis on the (P,m)-slice* in order to matter — the
 construction adds no compositional weakness of its own beyond the 2⁻²⁵⁶ constant factors of lensB.
 
