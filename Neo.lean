@@ -3,6 +3,8 @@ import Neo.Nonce
 import Neo.Rom
 import Neo.Bias
 import Neo.Adversarial
+import Neo.DomainSep
+import Neo.D4Tweak
 import Neo.Composition
 import Neo.Reduction
 

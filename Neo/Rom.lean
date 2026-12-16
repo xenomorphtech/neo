@@ -47,8 +47,9 @@ theorem mask_uniform (d : Word w) : Uniform (fun h : Word w => mask d h) :=
 
 /-- Fibers of `H ↦ H x` all have the same size: XOR with `y' ⊕ y` at `x` is an involution
 that maps the fiber of `y` onto the fiber of `y'`. -/
-theorem table_eval_fibers (x y y' : Word w) :
-    (fibers (fun H : Table w => H x) y).card = (fibers (fun H : Table w => H x) y').card := by
+theorem table_eval_fibers {m n : ℕ} (x : Word m) (y y' : Word n) :
+    (fibers (fun H : Word m → Word n => H x) y).card
+      = (fibers (fun H : Word m → Word n => H x) y').card := by
   refine Finset.card_bij (fun H _ => fun z => if z = x then y' ^^^ y ^^^ H x else H z)
     (fun H hH => ?_) (fun H _ H' _ h => ?_) (fun H' hH' => ?_)
   · rw [mem_fibers]
@@ -76,7 +77,7 @@ theorem table_eval_fibers (x y y' : Word w) :
       · simp only [if_neg hzx]
 
 /-- **T2.** A uniformly random table evaluated at any fixed point is uniform. -/
-theorem table_eval_uniform (x : Word w) : Uniform (fun H : Table w => H x) :=
+theorem table_eval_uniform {m n : ℕ} (x : Word m) : Uniform (fun H : Word m → Word n => H x) :=
   uniform_of_fibers_eq _ (fun y y' => table_eval_fibers x y y')
 
 /-! ### T3 — composition of mask and oracle -/
@@ -121,9 +122,9 @@ theorem nonce_uniform (d : Word w) : Uniform (maskVar d) :=
 
 /-! ### T4 — pairwise independence at distinct inputs -/
 
-theorem table_pair_fibers {x x' : Word w} (hne : x ≠ x') (y y' : Word w × Word w) :
-    (fibers (fun H : Table w => (H x, H x')) y).card
-      = (fibers (fun H : Table w => (H x, H x')) y').card := by
+theorem table_pair_fibers {m n : ℕ} {x x' : Word m} (hne : x ≠ x') (y y' : Word n × Word n) :
+    (fibers (fun H : Word m → Word n => (H x, H x')) y).card
+      = (fibers (fun H : Word m → Word n => (H x, H x')) y').card := by
   obtain ⟨u, v⟩ := y
   obtain ⟨u', v'⟩ := y'
   refine Finset.card_bij
@@ -169,8 +170,8 @@ theorem table_pair_fibers {x x' : Word w} (hne : x ≠ x') (y y' : Word w × Wor
           simp only [if_neg hzx, if_neg hzx']
 
 /-- **T4.** At two distinct points, a uniform random table gives independent uniform words. -/
-theorem table_pair_uniform {x x' : Word w} (hne : x ≠ x') :
-    Uniform (fun H : Table w => (H x, H x')) :=
+theorem table_pair_uniform {m n : ℕ} {x x' : Word m} (hne : x ≠ x') :
+    Uniform (fun H : Word m → Word n => (H x, H x')) :=
   uniform_of_fibers_eq _ (table_pair_fibers hne)
 
 /-- **T4'.** Consequently, for two distinct masks the two nonces are independent and each is
@@ -179,7 +180,7 @@ theorem nonce_pair_indep {d : Word w} {h h' : Word w} (hne : h ≠ h') (y y' : W
     P (fun H : Table w => nonce H d h = y ∧ nonce H d h' = y')
       = P (fun H : Table w => nonce H d h = y) * P (fun H : Table w => nonce H d h' = y') := by
   have hx : d ^^^ h ≠ d ^^^ h' := by simpa using hne
-  have hu := table_pair_uniform (w := w) (x := d ^^^ h) (x' := d ^^^ h') hx (y, y')
+  have hu := table_pair_uniform (x := d ^^^ h) (x' := d ^^^ h') hx (y, y')
   have e1 : P (fun H : Table w => nonce H d h = y ∧ nonce H d h' = y')
       = P (fun H : Table w => (H (d ^^^ h), H (d ^^^ h')) = (y, y')) :=
     P_congr (fun H => by simp [nonce, mask, Prod.mk.injEq])
@@ -210,7 +211,7 @@ theorem nonceVar_uniform : Uniform (nonceVar : KeySpace w → Word w) :=
       (Uniform.fst_prod (γ := Word w) diagonal_uniform))
 
 /-- The first component of a product is uniform. -/
-theorem Uniform.fst_prod' {α β : Type} [Fintype α] [Nonempty α] [Fintype β] [Nonempty β] :
+theorem Uniform.fst_prod' {α β : Type*} [Fintype α] [Nonempty α] [Fintype β] [Nonempty β] :
     Uniform (fun p : α × β => p.1) := by
   rw [uniform_iff_fibers]
   intro a
