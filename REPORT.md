@@ -389,10 +389,28 @@ linearity-in-cube, degree ≤ 2) at dimensions 4–16, single-bit influence, on 
 phase-1 convention (all compressions R rounds). Result: every descriptor separates the reference
 from the null at **R = 4 and 6**, none at R = 8, 12, 16, 24, 27 (N = 2^16 per cell, 1.5·10⁸ cube
 evaluations at R = 4). The battery floor moves 3 → 6; the gap 6 → 27 is where structure, if any,
-would have to live and where these descriptors are blind. The `d5b-modular` session (sol-6.2) is
-rerunning the same descriptors with the four controls (linearised Ch, no expansion, altered rotations,
-no round constants) to produce the control floor table; its results are pending at the time of
-writing and will be appended.
+would have to live and where these descriptors are blind.
+
+**Control floor table (sol-6.2, `archive/session-repos/d5b-modular`, R = 1–32 at full sample
+sizes, 765 s).** Controls: V1 `Ch` linearised, V2 no message expansion, V3 `s0` rotations (7,7),
+V4 round constants removed. Highest R at which a descriptor separates the control from the reference
+(benchmark: the GF(2) battery's R = 3):
+
+| Descriptor | V1 | V2 | V3 | V4 | Beyond R = 3? |
+|---|---|---|---|---|---|
+| A1 affine words over Z/2³² | – | – | – | – | no (identities unchanged by controls) |
+| A2 affine bits over GF(2) | 2 | – | – | – | no |
+| S1 worst-word modular weight after a single-bit flip | **4** | – | – | 1 | yes (V1) |
+| S2 cube balance / degree ≤ 2 (dims 4–16) | **4** | – | – | **3** | yes (V1, V4) |
+| S3 single-bit influence | **6** | – | – | **4** | yes (V1, V4) |
+| S4 quadruple XOR sums (R ≤ 12) | – | – | – | – | no |
+
+The reference passes the uniform-table cube calibration from **R = 6** (dimension 4) and **R = 8**
+(dimensions 8, 12, 16); A1 confirms exactly the astra-6.2 affine words (b, f at R = 1; d, h at
+R = 2; none from R = 3). Schedule controls V2/V3 are invisible through R = 16 — exactly the
+predicted first-expansion invisibility (Section 5d). Honest scope: these are *structural* controls,
+not variants with published practical attacks (D5.5's "24/27/28/31-round" generators were not
+built); the floor table is therefore a floor for structural descriptors, not for cryptanalytic ones.
 
 ## 12. D7 — Lean: single oracle, multi-point uniformity, the faithful block
 
