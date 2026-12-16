@@ -3,3 +3,4 @@
 .lake/
 __pycache__/
 experiments/results/sigs/
+experiments/results/d2_replication_fresh.npz
