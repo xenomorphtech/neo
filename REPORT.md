@@ -630,3 +630,24 @@ Six structured input families through the vectorised reduced-round nonce map, N 
 ## 20. Phase-3 verdict
 
 E1's theory is complete and its reduction has constants (`p − 2⁻²⁵⁶`); the MuSig2 pair is the one attacker geometry fixed by a deployed specification, and its schedule weight is ≥ 471 versus 24 for the best chosen-message block. The search and sampling numbers for E1 are the last measurement in flight (§15.3). Certified statements now reach R = 7 (E3) on the algebraic side and R = 6–8 on the statistical side; E4 shows which preconditions are live in deployed code. The D7.2 Lean formalisation and the D1.3/D4 RKA reduction remain the open formal items.
+
+## 21. E5 — direct probe of the NMAC PRF assumption on SHA-256 at full rounds (`experiments/e5_nmac_probe.py`, `experiments/results/e5_nmac.json`)
+
+The assumption (§15.4): for uniform secret 256-bit `S` and attacker-chosen blocks `B ≠ B'`, the pair `(C(S,B), C(S,B'))` is two independent uniform values. A violation is any statistic of the pair that departs from the null. The probe takes the 37 most structured block pairs on the actual 64-round compression — top-bit flips of each of the 16 words (the family with exact structure at ≤ 2 active rounds), low-bit flips of each word, HMAC's ipad/opad masks (`0x36`, `0x5c`, `0x6a` in every word), the all-top-bit mask, two random control pairs — plus three two-block variants through the SHA-256 padding block (the NMAC inner-hash geometry), each with N = 2²² uniform states, against 16 random-function nulls of identical shape run through the same code.
+
+Calibration (same code, reduced rounds, exact known answers): with the difference in the last evaluated word the output difference is one value for all 2²⁰ states (R = 2, `w1`: `80000000…`, distinct = 1); with two active rounds the signed modular difference takes exactly **256 distinct values with modal count 4316 ≈ 2²⁰/256** (R = 3, `w1`), the XOR difference a modal value `22140240 80000000 …` at count ≈ 540 (null 1, z ≈ 23), identically at R = 2, 3, 5, 9; with three active rounds no XOR difference repeats in 2²⁰ (R = 3, `w0`).
+
+Full-round result (64 rounds, N = 2²² per pair, 41 real runs):
+
+| statistic | real (max over 41 runs) | null (max over 16 runs) | expected max for the real set | P(max ≥ observed) |
+|---|---|---|---|---|
+| per-bit bias of the XOR difference (256 per run) | 4.31 | 3.84 | 4.30 | 0.17 |
+| byte-Walsh over the difference (8160 per run) | 4.92 | 4.82 | 5.04 | 0.30 |
+| per-bit bias of the modular difference | 4.02 | 3.49 | — | — |
+| per-bit balance of each output; cross-bit `Y_i ∧ Y'_i` | ≤ 4.07 / ≤ 3.78 | ≤ 3.76 / ≤ 3.80 | — | — |
+| collisions `C(S,B) = C(S,B')` | 0 | 0 | 0 | — |
+| modal XOR difference count (any prescribed offset) | **1** in every run | 1 | 1 | — |
+
+Reading. At 64 rounds none of the 41 structured pairs shows a prescribed output offset, a collision, or a bit/byte bias above the random-function extreme-value level; the two-block (padding) variants are the same. The detection floor at this N is |bias| ≥ 2⁻¹⁰ (4σ) per bit; the planted two-active-round structure (2⁻⁸ signed, ≈ 2⁻¹¹ XOR) is seen at z ≈ 23 by the identical statistic, so "nothing" here is a measured negative, not an untested one. Any prescribed-offset probability is < 3.7/2²² ≈ 2⁻¹⁹·⁸ per pair (95 %, 0 in 2²²) — by the §15.4 reduction, no two-query distinguisher of advantage ≥ 2⁻¹⁹ exists in this family.
+
+Scope, stated plainly. The probe covers fixed related-block pairs and the statistics above; it does not model adaptive multi-query adversaries, and it says nothing about pair geometries not listed. The assumption remains an assumption: what is now bounded is the structural attack surface we could enumerate — exact structure exists only for ≤ 2 active rounds (deterministic, then 256 equiprobable signed offsets), is absent (p < 2⁻¹⁸·⁴) from the third active round on for the sampled low-bit pair, and at the deployed round counts (≥ 48 active rounds for any block word) the full function is indistinguishable from the null at 2²² states for every structured pair tested. The NMAC PRF assumption on SHA-256 is not refuted; it is consistent with every exact and sampled statement in this report.
