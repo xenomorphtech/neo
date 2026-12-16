@@ -600,4 +600,20 @@ With the input state offset zero, the output offset after round 1 is **exactly**
 
 Table of (implementation, mode) → which precondition is met, each cell cited to spec or header text. The one precondition met *by construction* in a deployed scheme is the MuSig2 pair (E1 layout C); P-rep (deterministic aux) is met whenever the explicitly allowed `a = 0^32` / libsecp256k1 `NULL` mode is used (header lines 113–115: "NULL … treated the same as an all-zero one"); **no deployed derivation meets P-tweak** (BIP-32/Taproot tweaks are full-width, weight ≈ 128, wrap ≈ 90 %); P-msg (attacker-chosen messages) is the normal case. Design note written as a specification "Security considerations" paragraph, with no recommendation beyond the results.
 
-## 18. E3, E6.2 — *in progress*
+## 18. E3 — certified degree bounds (sol-6.2, `archive/session-repos/e3-degree`)
+
+Bit-level division-property / monomial-prediction model of the round (modular addition by the carry-chain rules, `Ch`/`Maj` as degree-2 gates, `Σ`/`σ` linear), validated against exact ANF degree at word width 3–4. Results on the real layout (256 input bits, certified):
+
+| R | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| bit-level bound (all 256 output bits) | 0–32 | 1–64 | 56–96 | 118–128 | 157–160 | 191–192 | 224 | **255** | 255 | 255 |
+
+The bound reaches the random-function value 255 exactly at R = 8, with a weight-255 monomial trail existing at every coordinate for R = 8–10 (exact SAT feasibility). Consequence: a non-trivial integral/zero-sum distinguisher (constant sum over a cube of dimension bound+1 ≤ 225) exists for R ≤ 7 and **provably none from R = 8 on** — the certified frontier now coincides with the measured cube-tester floor (D5), replacing the "certified only to R = 3–4" row of D5 §7. Honest scope: a degree bound of 255 is the *trivial* statement (no bound); what is certified is the absence of integral distinguishers, not pseudorandomness.
+
+## 19. E6.2 — per-family reduced-round floors (sol-6.2, `archive/session-repos/e6-reduced`)
+
+Six structured input families through the vectorised reduced-round nonce map, N = 2¹⁶ per (family, R), phase-1 battery + within-group pair statistics, eight-seed null. First R with nothing flagged: **F3 (random messages) and F6 (pad-extension pairs) at R = 5; F2 and F5 (single-bit flips of a fixed 32-byte base message) at R = 14.** The latter stay flagged until the varied message words (bytes 8–31, read at rounds 8–15) have been consumed and mixed — the schedule geometry of one message word per round, now measured per family.
+
+## 20. Phase-3 verdict
+
+E1's theory is complete and its reduction has constants (`p − 2⁻²⁵⁶`); the MuSig2 pair is the one attacker geometry fixed by a deployed specification, and its schedule weight is ≥ 471 versus 24 for the best chosen-message block. The search and sampling numbers for E1 are the last measurement in flight (§15.3). Certified statements now reach R = 7 (E3) on the algebraic side and R = 6–8 on the statistical side; E4 shows which preconditions are live in deployed code. The D7.2 Lean formalisation and the D1.3/D4 RKA reduction remain the open formal items.
