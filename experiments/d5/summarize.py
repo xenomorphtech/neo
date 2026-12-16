@@ -50,8 +50,8 @@ def modular():
 
 def diffsearch():
     d = load("d5_diffsearch.json")
-    ch = load("d5_charsearch_tmp.json")
-    ce = load("d5_census_tmp.json")
+    ch = load("d5_charsearch_tmp.json") or d
+    ce = load("d5_census_tmp.json") or d
     if d and d.get("minweight"):
         print("\n### Two-copy exact min XOR weight (SAT, CaDiCaL 1.9.5, explicit carries, incremental totaliser)\n")
         print("| R | bit | proved w_min > | witness weight | exact | seconds | vars | clauses | queries |")
@@ -73,6 +73,12 @@ def diffsearch():
                 emp = w.get("empirical")
                 print(f"| {R} | {i} | {r.get('proved_W_greater_than')} | {r.get('witness_W')} | {r.get('W_min_exact')} | {w.get('out_diff_weight')} | "
                       f"{w.get('active_bits_per_round')} | {emp if emp else '—'} | {r['seconds']} | {r['n_weight_literals']} |")
+    if d and d.get("oneshot"):
+        print("\n### One-shot Kissat 4 queries (two-copy, k-modulo totaliser, hard timeout)\n")
+        print("| R | bit | weight <= k | result | seconds |")
+        print("|---|---|---|---|---|")
+        for e in d["oneshot"]:
+            print(f"| {e['R']} | {e['bit']} | {e['k']} | {e['result']} | {e.get('seconds')} |")
     if ce and ce.get("census"):
         print("\n### Empirical trail census (N = 2^16 random t; trail = XOR differences of all (a, e) registers of both compressions)\n")
         print("| R | bit | distinct trails | top-trail probability | top-trail active bits | mean active bits |")
