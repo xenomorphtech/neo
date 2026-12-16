@@ -89,7 +89,8 @@ def nonce_k(d: int, a: bytes, P: bytes, m: bytes) -> int:
 
 
 if __name__ == "__main__":
-    # BIP-340 test vector 0 (valid): sk index 0, aux 0, m ""
+    # Self-check against official test vector 0 (sk = 3, aux = 0, m = ""): the x-coordinate of
+    # k'*G must equal the signature's first 32 bytes (R has the same x for k' and n - k').
     sk = int("0000000000000000000000000000000000000000000000000000000000000003", 16)
     aux = bytes(32)
     m = b""
@@ -97,11 +98,9 @@ if __name__ == "__main__":
     d = normalized_secret(sk)
     t, rand = nonce_input(d, aux, P, m)
     k = int.from_bytes(rand, "big") % N
-    # The BIP-340 vectors give the signature, not k'; but R = k'*G must equal the
-    # signature's first 32 bytes.
-    sig_R = bytes.fromhex("E907831F80848D1069A5371B402410364BDF1C5F8307B0064C4F1C649D1FCC57")
+    sig_R = bytes.fromhex("E907831F80848D1069A5371B402410364BDF1C5F8307B0064C55F1CE2DCA821525")
     x, _ = secp256k1_point(k)
     print("P      ", P.hex().upper())
     print("t      ", t.hex().upper())
     print("rand   ", rand.hex().upper())
-    print("R==sig_R:", x.to_bytes(32, "big") == sig_R)
+    print("x(k'*G) == sig[0:32] of official vector 0:", x.to_bytes(32, "big") == sig_R)
