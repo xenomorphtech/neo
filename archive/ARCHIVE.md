@@ -75,3 +75,5 @@ filter-killed, relaunched neutral), `d8-collision/` (sol — reduced-width equal
 fixed layout with a C helper; first run filter-killed mid-way, relaunched). Reproduction: run
 `checks.py` / `run.py` inside each with `/home/sdancer/neo/.venv/bin/python -B`.
 Coordinator: `Neo/KLaw.lean` (D7.4 law of k), `experiments/k_tv.py`, `experiments/d2_check_repeats.py`.
+
+Phase-3 sessions (gpt-6.2; briefs sanitised, no web search): `e1-theory/` (astra — BIP-327 `NonceGen` layout, schedule weights, Lemmas 1–17, `checks.py` exhaustive at width 3–4), `e1-search/` (sol — offset-path search with zero input state offset for layouts A/B/C; first brief filter-killed, relaunched), `e6-reduced/` (sol — per-family reduced-round floors via `reduced_nonce.py`), `e3-degree/` (sol — division-property degree bounds). Coordinator: `Neo/Continuity.lean` (E2.2), `experiments/e4/configurations.md` (E4), `archive/bip-0327.mediawiki` (spec copy).

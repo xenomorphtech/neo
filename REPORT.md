@@ -561,3 +561,43 @@ permutation) and costs the birthday bound 2⁴ᵘ at every reduced width from R 
 flag did not replicate (§13). The only open item in the programme is the Lean formalisation of the D7.2
 adaptive bound — proved on paper with exhaustive small-width checks; it needs a decision-tree model of
 adaptive strategies and restriction-fibre lemmas for tables.
+
+---
+
+# Phase 3 — `direction1.md`
+
+Proposal written from the phase-2 record; items E6.1 (D2 replication), E5/E8 and E6.5 (archive) were closed in phase 2's final pass. Live directions: E1 (secret-IV chosen-message offsets, MuSig2 pair), E2 (machine-checked reductions), E3 (certified degree bounds), E4 (deployed configurations), E6.2 (per-family reduced-round floors).
+
+## 15. E1 — the message block is the attacker's block
+
+### 15.0 Layout (exact, BIP-327 line 384; `archive/bip-0327.mediawiki`)
+
+`NonceGen` hashes `rand (32) ‖ bytes(1,len pk) ‖ pk (33) ‖ bytes(1,len aggpk) ‖ aggpk ‖ m_prefixed ‖ bytes(4,len extra_in) ‖ extra_in ‖ bytes(1, i−1)` with `k_i = int(hash_MuSig/nonce(…)) mod n`, i = 1, 2; `rand = sk ⊕ hash_MuSig/aux(rand')` when `sk` is supplied (line 373 — the same XOR masking as BIP-340 line 150). **The two nonces of one signer therefore come from the same hash with inputs identical except the final byte `i−1 ∈ {0x00, 0x01}`**, and the first two hash blocks are byte-identical, so the differing block is processed from an *identical* chaining value (astra Lemma 2, exact). The attacker who chooses `m` and `extra_in` moves the differing byte to any of the 64 byte positions of the final block and controls the other bytes of that block (astra Lemma 3, exact word-ownership rule). This is E1's geometry with the one-bit difference *fixed by the specification* — in a deployed scheme.
+
+### 15.1 Expanded-schedule weights (astra-6.2, `archive/session-repos/e1-theory`, exact for the XOR-linear schedule image G, `schedule_weight.py`)
+
+| layout | minimum schedule weight of ΔB | notes |
+|---|---|---|
+| MuSig2 index byte (one bit at byte p) | **471** (at p = 53) over all 64 positions; per-position 471–660 | fixed by the spec |
+| BIP-340 one-block message (8 free words) | 24 (interval [24, 342]) | chosen |
+| fully free block (16 words) | 16 (interval [16, 342]) | chosen |
+| single nonzero word | 205 (interval [205, 467]) | |
+
+### 15.2 Determinism and rigorous bounds (astra Lemmas 7–14)
+
+With the input state offset zero, the output offset after round 1 is **exactly** `D₁ = (d,0,0,0,d,0,0,0)` for message-word offset `d` (the selectors see identical inputs); after round 2 six of eight words are still deterministic, `D₂ = (v+U+V, d, 0, 0, v+U, d, 0, 0)` with `U, V` the two selector changes (Lemma 8). Rigorous bound for the rounds right after injection: `p_Δ ≤ λ(d)² ≤ 1/4` for every prescribed output offset, with `λ(−2^s) = (1 + 2·4^−b)/3`, `b = 32 − s` (Lemma 13) — small. The general per-path bound is at most 64 bits and astra states plainly that *theory alone cannot certify a threshold beyond that* and that no inference "three rounds already give positive cost" is valid without path information (Lemma 14). The numbers that matter therefore come from the search (§15.3) and from sampling.
+
+### 15.3 Search and sampling — sol-6.2 (`e1-search`) — *in progress at the time of writing*
+
+### 15.4 Reduction (astra Lemma 17; E1.5) — a predictor of the modular output offset that succeeds with probability `p` on the uniform-secret-state pair yields a two-query distinguisher for the one-block keyed compression with advantage `≥ p − 2⁻²⁵⁶`; the assumption is the standard secret-prefix-MAC one (Lemma 15), and the two related-block families are compared as a lemma (HMAC's ipad/opad: every byte differs, weight 8 per byte; here: one bit).
+
+## 16. E2 — machine-checked reductions
+
+* **D3.4 converse (done, `Neo/Continuity.lean`, zero `sorry`, standard axioms):** `rom_no_relation`: for distinct inputs and every `f`, `P[H x' = f (H x)] = 1/N`; `rom_relation_indep`: `P[H x' = f (H x) ∧ H x = y₀] = 1/N²`. Together with `Neo/DomainSep.lean` this is the exact statement that the MD pad-extension identity has no analogue in the random-oracle model.
+* D1.3/D4 RKA reduction, D3.4 expected-solution count, E1 reduction in Lean, D7.2 — open (stated with constants in prose; the D7.2 proof is on paper with exhaustive small-width checks).
+
+## 17. E4 — deployed configurations (`experiments/e4/configurations.md`)
+
+Table of (implementation, mode) → which precondition is met, each cell cited to spec or header text. The one precondition met *by construction* in a deployed scheme is the MuSig2 pair (E1 layout C); P-rep (deterministic aux) is met whenever the explicitly allowed `a = 0^32` / libsecp256k1 `NULL` mode is used (header lines 113–115: "NULL … treated the same as an all-zero one"); **no deployed derivation meets P-tweak** (BIP-32/Taproot tweaks are full-width, weight ≈ 128, wrap ≈ 90 %); P-msg (attacker-chosen messages) is the normal case. Design note written as a specification "Security considerations" paragraph, with no recommendation beyond the results.
+
+## 18. E3, E6.2 — *in progress*
