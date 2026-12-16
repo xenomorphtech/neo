@@ -147,26 +147,26 @@ Each SAT result is an exact existence check on both copies and all modeled inter
 | 1 | B | SAT | `00000000 ffffffff ffffffff 00000000 00000000 ffffffff ffffffff 00000000` |
 | 1 | C | SAT | `00000000 ffffffff ffffffff 00000000 00000000 ffffffff ffffffff 00000000` |
 | 1 | C₀ | SAT | `00002000 ffffffff ffffffff 1d75d800 08080240 f7f7ffff bbdfffff 00080200` |
-| 2 | A | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 2 | B | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 2 | C | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 2 | C₀ | SAT | `00000000 00c00000 04400000 20000008 00000000 30000000 32000200 00000e00` |
-| 3 | A | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 3 | B | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 3 | C | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 3 | C₀ | SAT | `00020000 41000000 fc000000 00000000 00000000 40000000 60000000 00000000` |
-| 4 | A | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 4 | B | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 4 | C | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 4 | C₀ | SAT | `00000044 c6a00040 80000000 00000000 00000000 00000000 00000000 00000000` |
-| 5 | A | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 5 | B | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 5 | C | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 5 | C₀ | SAT | `194400e0 84400008 7ddd0c2b 80000001 06fa0983 63fb8088 0923e064 80000001` |
-| 6 | A | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 6 | B | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 6 | C | SAT | `00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000` |
-| 6 | C₀ | SAT | `6fffdfed ae0006da bc02386f 87fffff3 00002088 10002082 40800085 80000008` |
+| 2 | A | SAT | `ffffffff ffffffff 00000000 fffffffe ffffffff ffffffff 00000000 bd75d06c` |
+| 2 | B | SAT | `ffffffff ffffffff 00000000 fffffffe ffffffff ffffffff 00000000 bd75d06c` |
+| 2 | C | SAT | `ffffffff ffffffff 00000000 fffffffe ffffffff ffffffff 00000000 bd75d06c` |
+| 2 | C₀ | SAT | `fffffff8 ffffffff 0c000000 3fc7e3f6 ffffffff fffeffff 00000000 7daeec74` |
+| 3 | A | SAT | `ffffffff 00000000 fffffffe fffffffd ffffffff 00000000 8ec8bb73 bd75d06b` |
+| 3 | B | SAT | `ffffffff 00000000 fffffffe fffffffd ffffffff 00000000 8ec8bb73 bd75d06b` |
+| 3 | C | SAT | `ffffffff 00000000 fffffffe fffffffd ffffffff 00000000 8ec8bb73 bd75d06b` |
+| 3 | C₀ | SAT | `ffffffff 4163f9de 38129fea 3d73fffd ffff9fff 00000000 58517ba7 403171f7` |
+| 4 | A | SAT | `00000000 fffffffe fffffffd fffffffc 00000000 4a3f0435 8ec8bb72 2ead14f9` |
+| 4 | B | SAT | `00000000 fffffffe fffffffd fffffffc 00000000 4a3f0435 8ec8bb72 2ead14f9` |
+| 4 | C | SAT | `00000000 fffffffe fffffffd fffffffc 00000000 4a3f0435 8ec8bb72 2ead14f9` |
+| 4 | C₀ | SAT | `20000010 ffffdffe ffffdffd 00812080 00001800 523f2435 8ee9c376 25feec0e` |
+| 5 | A | SAT | `fffffffe fffffffd fffffffc bff7fbfb 164a245f 4a3f0434 4489b73e e8486edb` |
+| 5 | B | SAT | `fffffffe fffffffd fffffffc bff7fbfb 164a245f 4a3f0434 4489b73e e8486edb` |
+| 5 | C | SAT | `fffffffe fffffffd fffffffc bff7fbfb 164a245f 4a3f0434 4489b73e e8486edb` |
+| 5 | C₀ | SAT | `bfe7a3fd 5febe201 248e589d b3dde724 56628060 ea531d30 dfe4ca8d 81be2d1d` |
+| 6 | A | SAT | `fffffffd fffffffc bff7fbfb 469935a7 164a245e 33f4dfd6 50b733e4 1406f196` |
+| 6 | B | SAT | `fffffffd fffffffc bff7fbfb 469935a7 164a245e 33f4dfd6 50b733e4 1406f196` |
+| 6 | C | SAT | `fffffffd fffffffc bff7fbfb 469935a7 164a245e 33f4dfd6 50b733e4 1406f196` |
+| 6 | C₀ | SAT | `618000f9 f19209fa b132e5b3 f6e42866 b4ca235f 9782d559 b2d05d30 86f46a23` |
 
 ## Exhaustive width-five counts
 
@@ -215,10 +215,10 @@ Each pair flips the penultimate schedule word's top bit. The signed offset selec
 | 9 | 28 | 7 | 256 | `22140240 80000000 00000000 00000000 02100040 80000000 00000000 00000000` | 1/256 | 8 | 35 | 4,150 | 3.05176e-05 | 4096 | [4,024.688, 4,278.222] |
 | 17 | 60 | 7 | 256 | `22140240 80000000 00000000 00000000 02100040 80000000 00000000 00000000` | 1/256 | 8 | 35 | 4,000 | 3.05176e-05 | 4096 | [3,876.991, 4,125.919] |
 
-For each fixed pair the exact modal W is 8 for the reference, 7 for the XOR selector, 5 for the duplicate rotation, 4 for the both changes.
+For each fixed pair the exact modal W is 8 for the reference, 7 for the XOR selector, 5 for the duplicate rotation, 4 for both changes.
 
-For the fixed pair p=12 and b=7 at R=5, the full characteristic with heuristic W=35 is SAT with witness `32c3263f 4b2ad297 d1500a4e 2340181e 38ff7607 d04f5144 f08f8ad0 eca005de`.
-For the fixed pair p=12 and b=7 at R=6, the full characteristic with heuristic W=87 is unknown (timeout).
+For the fixed pair p=12 and b=7 at R=5, the full characteristic with heuristic W=35 is SAT with witness `3b9108ea 120f9253 43beb07b 922dd440 3139ce92 f438780e e63f8159 33827ac3`.
+For the fixed pair p=12 and b=7 at R=6, the full characteristic with heuristic W=87 is UNSAT.
 
 ## Controls
 
@@ -550,4 +550,3 @@ Entries are `best W @ b / W at b=0` for the given byte and round. A tilde marks 
 | 61 | ~37 @ 5 / ~40 | ~86 @ 5 / ~96 | ~182 @ 1 / ~199 | ~283 @ 1 / ~293 | ~375 @ 5 / ~382 | ~473 @ 5 / ~487 | ~578 @ 5 / ~580 | ~678 @ 5 / ~685 |
 | 62 | ~32 @ 2 / ~40 | ~94 @ 6 / ~99 | ~185 @ 0 / ~185 | ~283 @ 7 / ~299 | ~355 @ 7 / ~381 | ~457 @ 7 / ~488 | ~561 @ 7 / ~588 | ~671 @ 0 / ~671 |
 | 63 | ~32 @ 5 / ~40 | ~91 @ 5 / ~96 | ~177 @ 5 / ~182 | ~283 @ 0 / ~283 | ~372 @ 5 / ~375 | ~469 @ 0 / ~469 | ~586 @ 0 / ~586 | ~685 @ 5 / ~690 |
-
