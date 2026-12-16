@@ -1,0 +1,150 @@
+{
+ "1": {
+  "0": {
+   "witness_weight": 16,
+   "witness_t": "c100000100000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": 8
+  },
+  "1": {
+   "witness_weight": 16,
+   "witness_t": "0000041200000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": 8
+  },
+  "31": {
+   "witness_weight": 16,
+   "witness_t": "da22278700000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": 8
+  },
+  "32": {
+   "witness_weight": 0,
+   "witness_t": "0000000000000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": -1
+  },
+  "64": {
+   "witness_weight": 0,
+   "witness_t": "0000000000000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": -1
+  },
+  "128": {
+   "witness_weight": 0,
+   "witness_t": "0000000000000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": -1
+  },
+  "255": {
+   "witness_weight": 0,
+   "witness_t": "0000000000000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": -1
+  }
+ },
+ "2": {
+  "0": {
+   "witness_weight": null,
+   "proved_greater_than": 8,
+   "unknown_at": 16
+  },
+  "1": {
+   "witness_weight": null,
+   "proved_greater_than": 8,
+   "unknown_at": 16
+  },
+  "31": {
+   "witness_weight": null,
+   "proved_greater_than": 8,
+   "unknown_at": 16
+  },
+  "32": {
+   "witness_weight": null,
+   "proved_greater_than": 4,
+   "unknown_at": 8
+  },
+  "64": {
+   "witness_weight": 0,
+   "witness_t": "0000000000000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": -1
+  },
+  "128": {
+   "witness_weight": 0,
+   "witness_t": "0000000000000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": -1
+  },
+  "255": {
+   "witness_weight": 0,
+   "witness_t": "0000000000000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": -1
+  }
+ },
+ "3": {
+  "0": {
+   "witness_weight": null,
+   "proved_greater_than": -1,
+   "unknown_at": 0
+  },
+  "1": {
+   "witness_weight": null,
+   "proved_greater_than": -1,
+   "unknown_at": 0
+  },
+  "31": {
+   "witness_weight": null,
+   "proved_greater_than": -1,
+   "unknown_at": 0
+  },
+  "32": {
+   "witness_weight": null,
+   "proved_greater_than": 8,
+   "unknown_at": 16
+  },
+  "64": {
+   "witness_weight": null,
+   "proved_greater_than": 4,
+   "unknown_at": 8
+  },
+  "128": {
+   "witness_weight": 0,
+   "witness_t": "0000000000000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": -1
+  },
+  "255": {
+   "witness_weight": 0,
+   "witness_t": "0000000000000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": -1
+  }
+ },
+ "4": {
+  "0": {
+   "witness_weight": null,
+   "proved_greater_than": -1,
+   "unknown_at": 0
+  },
+  "1": {
+   "witness_weight": null,
+   "proved_greater_than": -1,
+   "unknown_at": 0
+  },
+  "31": {
+   "witness_weight": null,
+   "proved_greater_than": -1,
+   "unknown_at": 0
+  },
+  "32": {
+   "witness_weight": null,
+   "proved_greater_than": -1,
+   "unknown_at": 0
+  },
+  "64": {
+   "witness_weight": null,
+   "proved_greater_than": -1,
+   "unknown_at": 0
+  },
+  "128": {
+   "witness_weight": 0,
+   "witness_t": "0000000000000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": -1
+  },
+  "255": {
+   "witness_weight": 0,
+   "witness_t": "0000000000000000000000000000000000000000000000000000000000000000",
+   "proved_greater_than": -1
+  }
+ }
+}
