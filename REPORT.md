@@ -587,7 +587,20 @@ Proposal written from the phase-2 record; items E6.1 (D2 replication), E5/E8 and
 
 With the input state offset zero, the output offset after round 1 is **exactly** `D₁ = (d,0,0,0,d,0,0,0)` for message-word offset `d` (the selectors see identical inputs); after round 2 six of eight words are still deterministic, `D₂ = (v+U+V, d, 0, 0, v+U, d, 0, 0)` with `U, V` the two selector changes (Lemma 8). Rigorous bound for the rounds right after injection: `p_Δ ≤ λ(d)² ≤ 1/4` for every prescribed output offset, with `λ(−2^s) = (1 + 2·4^−b)/3`, `b = 32 − s` (Lemma 13) — small. The general per-path bound is at most 64 bits and astra states plainly that *theory alone cannot certify a threshold beyond that* and that no inference "three rounds already give positive cost" is valid without path information (Lemma 14). The numbers that matter therefore come from the search (§15.3) and from sampling.
 
-### 15.3 Search and sampling — sol-6.2 (`e1-search`) — *in progress at the time of writing*
+### 15.3 Search and sampling (sol-6.2, `archive/session-repos/e1-search` — exact checks + 2²⁰-state samples; heuristic path scores flagged as such)
+
+Fixed base block; difference enters at a schedule word `w_j`; "active rounds" = rounds after injection.
+
+| setting | result | status |
+|---|---|---|
+| any difference in the last evaluated word | output offset deterministic in words `a, e` (p = 1) — for A through R = 8, for B/C through R = 16 | exact + observed 2²⁰/2²⁰ |
+| top-bit flip of a word, 2 active rounds | **256 equiprobable output offsets, each p = 2⁻⁸** (W = 8), because the two selector changes at the last round depend on disjoint state triples and each adds a top-bit change with probability ½; observed 4042 / 4150 / 4000 vs expected 4096 in 2²⁰ samples at R = 5, 9, 17 | exact + sampled |
+| low-bit flip (byte 13, bit 1) injected at round 4 | 1 active round: p = 1 (several XOR paths share one signed offset); 2 active rounds: ≈ 1104/2²⁰ ≈ 2⁻⁹·⁵; **3 active rounds and beyond: 0 in 2²⁰ ⇒ p < 2⁻¹⁸·⁴ | sampled, Garwood intervals |
+| heuristic transition-count scores | overestimate the 2-active-round optimum (35 vs exact 8) and underestimate the 5-active-round low-bit pair (2⁻²⁰ vs ≈ 2⁻⁹·⁵ | heuristic, both directions |
+| first heuristic crossing of 2⁻¹⁸·⁴ | R = 9 (A), R = 17 (B, C, C₀) — i.e. 2 rounds after injection; 2⁻²⁵⁶ at R = 14 (A) / 20 (B, C) | heuristic |
+| controls (XOR `Ch`, duplicated `Σ₀` rotation) | exact modal W 8 → 7 (XOR `Ch`), → 5 (rotation), → 4 (both) at two active rounds | exact |
+
+Reading for the deployed settings. The MuSig2 index byte is a low-bit difference injected at round 15 of a 64-round block → 49 active rounds → by the sampled bound its prescribed-offset probability is below 2⁻¹⁸·⁴ from the third active round on, so the pair is independent for every purpose the reduction quantifies. For BIP-340 with attacker-chosen 32-byte messages the free words are consumed by round 7 → ≥ 57 active rounds. The exact two-active-round structure (W = 8) is a property of Davies–Meyer additions — top bits never carry — and is the first place where a transition-count heuristic is off by 27 bits; the D5 rung-2 exponents must be read with the same caution.
 
 ### 15.4 Reduction (astra Lemma 17; E1.5) — a predictor of the modular output offset that succeeds with probability `p` on the uniform-secret-state pair yields a two-query distinguisher for the one-block keyed compression with advantage `≥ p − 2⁻²⁵⁶`; the assumption is the standard secret-prefix-MAC one (Lemma 15), and the two related-block families are compared as a lemma (HMAC's ipad/opad: every byte differs, weight 8 per byte; here: one bit).
 

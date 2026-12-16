@@ -1,0 +1,6 @@
+reference: single-bit portfolio (3.7 s)
+reference: signed-weight tier 2, 12050 new masks (95.4 s)
+reference: signed-weight tier 3, 377 new masks (98.3 s)
+reference: signed-weight tier 4, 49 new masks (98.7 s)
+reference: widened 194 block pairs (111.0 s)
+xor_ch: single-bit portfolio (4.0 s)
