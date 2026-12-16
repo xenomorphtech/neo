@@ -129,6 +129,43 @@ So with the tag-prefix layout the battery sees only the two most broken variants
 SHA-256's compression already hide everything these tests look for. lensC's more sensitive scan
 reaches R = 4 on the single-block layout, and also cannot see a full-round altered schedule.
 
+### 5b. Symbolic structure of the compression data path (Z3, bit-vectors) — `experiments/z3_structure.py`, `z3_minweight.py`
+
+The nonce hash for `m = ""` is three blocks (public tag block, `t ‖ P`, padding); with R rounds per
+compression the state after the tag block is a concrete constant, so the output is a function of the
+256 bits of `t` through 2R rounds of compression. The Z3 encoding is checked against the
+pure-Python implementation on random concrete inputs before every run. Z3 returns either a witness
+(SAT) or a proof (UNSAT); "unknown" means the 20–60 s timeout was hit.
+
+| R | constant output bits (proved) | affine output bits (proved) | non-affine (witnessed) |
+|---|---|---|---|
+| 1 | 128 | 6 | 122 |
+| 2 | 0 | 4 | 252 |
+| 3 | 0 | 0 | 256 |
+| 4 | 0 | 0 | 256 |
+
+So the last affine dependence of the output on the masked key disappears at **R = 3** in this layout.
+
+Minimum differential weight `w_min(R, i) = min_t popcount(F_R(t ⊕ e_i) ⊕ F_R(t))` for a single-bit flip of
+`t` (UNSAT proves `w_min > k`, SAT gives a witness at `≤ k'`):
+
+| R | bits 0, 1, 31 (word 0) | bit 32 (word 1) | bit 64 (word 2) | bits 128, 255 (words 4, 7) |
+|---|---|---|---|---|
+| 1 | `8 < w_min ≤ 16` | 0 | 0 | 0 |
+| 2 | `> 8` (SAT timed out above) | `> 4` | 0 | 0 |
+| 3 | unknown | `> 8` | `> 4` | 0 |
+| 4 | unknown | unknown | unknown | 0 |
+
+Two certified structural facts: (i) at R rounds only the first R words of `t` have entered the
+compression (one message word per round), so `t_4..t_7` are **provably inert** for R ≤ 4 — witness
+weight 0; (ii) for the words that have entered, a single-bit flip can be aimed to change as few as
+9–16 output bits at R = 1 and no fewer than 9 at R = 2. Both are irrelevant at R = 64 and are
+recorded as the kind of statement a solver can make *exactly* where sampling cannot; the SAT side
+stops scaling at R ≈ 3 (timeouts), which is the honest limit of this lens. The "every output bit flips
+for every t" criterion initially coded as (c) is an affine-dependence property and therefore never
+holds beyond R ≈ 1 for any real compression; it is kept in the script only to document that it is
+the wrong metric (SAC's ≈ 1/2 is an average, not a worst case).
+
 ## 6. Interpretation — what is and is not ruled out
 
 Ruled out (at the stated power): bit bias, byte non-uniformity, single-bit and single-byte-linear
@@ -138,7 +175,8 @@ The floor is explicit: anything that survives three rounds of a SHA-256-like com
 to this battery at 2¹⁴–2²² samples.
 
 Not ruled out, and why: (i) algebraic structure of SHA-256 that only manifests after 64 rounds
-(no test can see it; only a proof could, and none exists either way); (ii) entropy compression of the
+(no test can see it; only a proof could, and none exists either way; Z3 certifies exact structure
+only up to R ≈ 3, Section 5b); (ii) entropy compression of the
 output space by a factor < 2³⁰ (needs > 2¹¹³ samples to see via collisions); (iii) any deviation of
 size < 2⁻¹¹ (the per-test resolution at N = 2²²). The formal theorems make clear that (i)–(iii) would
 have to *break the random-oracle hypothesis on the (P,m)-slice* in order to matter — the

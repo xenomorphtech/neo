@@ -33,7 +33,9 @@ lensD `01a27c04-2ad5-7702-b1f5-f44fa0df4709`. All four finished normally; none w
 | `../experiments/sha256_rounds.py` | round-parameterised SHA-256 (matches hashlib on 207 vectors) |
 | `../experiments/study.py` | studies 1–4 (distribution, SAC, planted ground truth, bias formula) |
 | `../experiments/recheck_t3b.py`, `null_t3b.py` | seed replication and synthetic-null calibration of the T3b statistic |
-| `../experiments/results/` | `main.log`, `main.json`, `t3b_seeds.json` |
+| `../experiments/z3_structure.py` | Z3 bit-vector model of the tagged hash; per-output-bit affinity/dependency with UNSAT proofs |
+| `../experiments/z3_minweight.py` | Z3 minimum differential weight per input bit and round (UNSAT lower bounds, SAT witnesses) |
+| `../experiments/results/` | `main.log`, `main.json`, `t3b_seeds.json`, `z3_structure.json`, `z3_minweight.json` |
 | `bip-0340.mediawiki` | the BIP text used as the specification (bips repo, master) |
 | `session-repos/lensC-detection/` also carries the official test vectors CSV copy used by `experiments/test_vectors.py` |
 
