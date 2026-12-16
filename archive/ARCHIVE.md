@@ -20,7 +20,7 @@ Python experiments under `experiments/`.
 | `d3-structure/` | phase 2, D3: MD state-sharing catalogue, fibre criterion, collision event (gpt-6.2-astra) | `relations.py` (catalogue checks on `arx.py`), `RESULTS.md`, `REPORT.md` (Lemmas 1–13) | `"$PY" -B relations.py` |
 | `d5-tooling/` | phase 2, D5 first attempt — **killed by the provider's content filter** on vocabulary; partial `analyze_modular.py` only | — | (superseded by `d5b-modular`) |
 | `d5b-modular/` | phase 2, D5 rerun with neutral wording (gpt-6.2-sol): control floor table, R = 1–32 | `analyze.py`, `run.py`, `RESULTS.md`, `REPORT.md` | `"$PY" -B run.py` |
-| `d2-empirics/` | phase 2, D2/D6: attacker-side statistics on residues `k`, `e`, `s` (gpt-6.2-sol) — pending | `analyze.py`, `run.py`, `RESULTS.md`, `REPORT.md`, `data/*.npz` | `"$PY" -B run.py` |
+| `d2-empirics/` | phase 2, D2/D6: attacker-side statistics on residues `k`, `e`, `s` (gpt-6.2-sol): all six families null after design duplicates; R5 lattice ratios at generic scale; R6 threshold derivation | `analyze.py`, `run.py`, `RESULTS.md`, `REPORT.md`, `data/*.npz` | `"$PY" -B run.py` |
 
 Coordinator-side phase-2 artifacts: `experiments/gen_sigs.py` (signature dataset generator, verified
 against official vector 0 incl. `s`), `experiments/d4/` (D4 studies + REPORT.md), `experiments/d5/`

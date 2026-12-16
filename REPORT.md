@@ -435,11 +435,42 @@ uniform over the pn-prefixed inputs when `qa ∉ Q` (hit probability ≤ q/N) an
 otherwise (≤ q secrets aimed); given the point is outside Q the value is uniform given the view; hence
 `P[guess = nonce] ≤ 1/N + q/N` — not formalised.
 
-## 13. Phase-2 verdict (to be completed when D2 and D5b report)
+## 13. D2 — the attacker's observable: residues `k`, `e`, `s` (sol-6.2, `archive/session-repos/d2-empirics`)
 
-The attacker's four degrees of freedom have now been examined on the attacker's own terms: chosen
-aux yields only unstructured weight-≥49 differences below 2^40 (D1); public additive tweaks yield
-weight-2 one-word differences for free (D4) but the compression absorbs them by R = 6–8 (D5);
-MD relations are exactly catalogued and the only one with exploitable shape (pad-extension) dies at
-R = 3 (D3); the formal model now covers the single oracle, the faithful block, and multi-slice
-independence (D7). No weakness; the location, form and cost of every candidate are written down.
+Data (`experiments/gen_sigs.py`, verifier against official vector 0 incl. `s`; 162 k signatures in six
+families, secrets withheld from the session): F1 independent rows (2¹⁶); F2 same `(d, a)`, single-bit
+message flips and length variants; F3 same `(d, m)`, counter aux; F4 same `(d, m)`, 16-random + 16-zero
+aux; F5 deterministic mode with structured keys; F6 pad-extension pairs. Tests (all eight-seed
+null-calibrated with q99.9 quantiles): Fourier bias over Z_n on `k`, `e`, `s`; within-group pair
+differences; `k`–`e` bit-pair and Walsh scans; parity strata; LLL short relations in 16-row batches
+(ratio to the Gaussian-heuristic generic norm); plus the derivation R6.
+
+Result: **null on every family** once the design of the families is accounted for. The session
+flagged "exact row repetitions" in F2, F5, F6 — verified against the secrets (`d2_check_repeats.py`)
+to be duplicate *inputs* by construction: F2's sevenfold class is the base message plus six
+length-variants of a 32-byte base that coincide; F5's groups 0 and 3 are `sk = 1` and `sk = n − 1`
+(the same x-only key); F6's short member was emitted once per choice of `w`. A deterministic nonce
+repeats on identical input — not a finding. F1/F3/F4: isolated tail flags at the eight-seed
+resolution; the one suggestive item is F4's bit-pair `k₂₂₄`–`e₉₅` (z = 5.31, hypergeometric tail
+1.1·10⁻⁷, Bonferroni 0.0074 within the scan, 0.044 across families) — a screening marker, not a
+detection; it would need replication on fresh data with that pair fixed in advance. R5: minimum
+ratios 0.64–0.72 against generic-lattice quantiles 0.60–0.67 — the generic scale, no short relation.
+R6 (derivation): with ℓ known top bits per sample the information threshold is `m·ℓ ≈ 256`; the
+lattice-heuristic threshold adds the dimension/δ overhead; a 2⁻¹¹ bias in one parity of `k` is
+¼ sd at N = 2¹⁶ — the statistical and lattice thresholds are different objects, and neither is
+reached.
+
+## 14. Phase-2 verdict
+
+The attacker's degrees of freedom have now been examined on the attacker's own terms: chosen aux
+yields only unstructured weight-≥49 differences below 2⁴⁰ (D1); small public additive tweaks yield
+weight-2 one-word differences for free (D4) but the compression absorbs them within seven diffusion
+rounds and every descriptor from R = 8 to 32 is null (D4, D5); MD relations are exactly catalogued and
+the only one with exploitable shape (pad-extension) dies at R = 3 (D3); the signature-side residues
+show nothing on six attacker-shaped families (D2); the formal model now covers the single oracle, the
+faithful block, related keys, multi-slice independence, and the real-round inert-word theorem with
+two-signature recovery at R ≤ 7 (D7, D4). **No weakness found.** For every candidate the location,
+form and cost are written down; what remains outside every tool used is the same place as in phase 1
+— the mixing behaviour of rounds ≈ 8–64 of the compression on `(S1, t‖P)` — and the next rung that
+could move it is a dedicated differential-characteristic search seeded with the D4 difference
+(`experiments/d4/REPORT.md` §7), which was not run.
