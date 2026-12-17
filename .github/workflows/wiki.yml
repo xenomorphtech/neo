@@ -1,0 +1,66 @@
+name: Research wiki
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check wiki index
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Verify the generated graph matches the research
+        run: |
+          python -m pip install -r wiki/requirements.txt
+          python wiki/build.py --check --strict
+      - name: Package the wiki and its linked source files
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        id: site
+        run: |
+          site="$(mktemp -d "$RUNNER_TEMP/neo-pages.XXXXXXXX")"
+          git archive HEAD | tar -xf - -C "$site"
+          cat > "$site/index.html" <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=wiki/">
+          <title>Neo research wiki</title>
+          <a href="wiki/">Open the Neo research wiki</a>
+          </html>
+          HTML
+          printf 'path=%s\n' "$site" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.site.outcome == 'success'
+        with:
+          path: ${{ steps.site.outputs.path }}
+
+  deploy:
+    name: Deploy wiki to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}wiki/
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

@@ -1,6 +1,6 @@
 # Neo research wiki
 
-Open [index.html](index.html) in a browser from this checkout. The search engine, index, reader, fonts and equation renderer are local. There is no server or build step for reading. Keep the wiki inside the repository so that links to original files and figures work.
+Open the [published wiki](https://xenomorphtech.github.io/neo/wiki/) or open [index.html](index.html) in a browser from this checkout. The search engine, index, reader, fonts and equation renderer are local. There is no server or build step for reading. Keep the wiki inside the repository so that links to original files and figures work.
 
 ## Find a result
 
@@ -72,6 +72,8 @@ For optional HTTP access, serve the repository root on loopback. Open `http://12
 ```sh
 python3 -m http.server --bind 127.0.0.1 8000
 ```
+
+GitHub requires **Check wiki index** on pull requests to `master`. Regenerate and commit `wiki/data.js`, `wiki/index.json` and `wiki/coverage.json` with any changes to their inputs. GitHub Pages publishes successful builds of `master` at `/neo/wiki/`.
 
 ## Add a study, topic or question
 
