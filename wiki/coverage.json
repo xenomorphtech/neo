@@ -1,6 +1,6 @@
 {
   "issues": [],
-  "revision": "6a2ef3ae1409fc0f",
+  "revision": "2bd25a4fd9a04a30",
   "topics": {
     "@after-mergers": {
       "both": 5,
@@ -44,22 +44,24 @@
       "byKind": {
         "data": 586,
         "figure": 4,
-        "guide": 9,
-        "lean": 208,
-        "note": 149,
+        "guide": 10,
+        "lean": 209,
+        "note": 151,
         "plan": 66,
         "record": 124,
         "reference": 4,
         "report": 114,
-        "script": 361
+        "script": 362
       },
-      "documents": 338,
-      "files": 1625,
+      "documents": 341,
+      "files": 1630,
       "leanLinked": 144,
       "missing": {
         "lean": [
           "geometric_disentanglement/foundations.md",
           "geometric_disentanglement/theorems.md",
+          "research/prism/LITERATURE.md",
+          "research/prism/PROTOCOL.md",
           "theory/GENERIC_HATS.md",
           "theory/GRAM_QUERIES.md",
           "theory/TWO_SCALE.md"
@@ -87,7 +89,9 @@
           "geometry/22-discovery.md",
           "geometry/24-probes.md",
           "geometry/28-learning.md",
-          "research/finite-spectrum/SUPPORT.md"
+          "research/finite-spectrum/SUPPORT.md",
+          "research/prism/LITERATURE.md",
+          "research/prism/PROTOCOL.md"
         ],
         "symbol": [
           "JOINT_LOSS.md",
@@ -100,6 +104,8 @@
           "geometry/02-retention.md",
           "geometry/03-identifiability.md",
           "geometry/04-discoverability.md",
+          "research/prism/LITERATURE.md",
+          "research/prism/PROTOCOL.md",
           "theory/ACTIVE_LISTS.md",
           "theory/ACTIVE_TRANSFER.md",
           "theory/ADAPTIVE_STRIP.md",
@@ -253,6 +259,8 @@
         "geometry/38-erased-records.md",
         "research/finite-spectrum/AMBIGUITY.md",
         "research/finite-spectrum/SUPPORT.md",
+        "research/prism/LITERATURE.md",
+        "research/prism/PROTOCOL.md",
         "theory/ACTIVE_LISTS.md",
         "theory/ACTIVE_TRANSFER.md",
         "theory/ADAPTIVE_STRIP.md",
@@ -355,7 +363,7 @@
         "theory/WIDE_RANK.md",
         "theory/WIDTH_PRODUCT.md"
       ],
-      "notes": 149,
+      "notes": 151,
       "questionStates": {
         "?census-certificates": "open",
         "?erasure-risk": "answered",
@@ -376,7 +384,7 @@
       },
       "scriptLinked": 126,
       "symbolLinked": 38,
-      "theorems": 1503,
+      "theorems": 1506,
       "unreferenced": [
         "Main.lean",
         "Neo.lean",
@@ -1224,23 +1232,40 @@
     },
     "@inbox": {
       "both": 0,
-      "byKind": {},
-      "documents": 0,
-      "files": 0,
+      "byKind": {
+        "guide": 1,
+        "lean": 1,
+        "note": 2,
+        "script": 1
+      },
+      "documents": 3,
+      "files": 5,
       "leanLinked": 0,
       "missing": {
-        "lean": [],
-        "script": [],
-        "symbol": []
+        "lean": [
+          "research/prism/LITERATURE.md",
+          "research/prism/PROTOCOL.md"
+        ],
+        "script": [
+          "research/prism/LITERATURE.md",
+          "research/prism/PROTOCOL.md"
+        ],
+        "symbol": [
+          "research/prism/LITERATURE.md",
+          "research/prism/PROTOCOL.md"
+        ]
       },
       "needsTopic": [],
-      "noteIds": [],
-      "notes": 0,
+      "noteIds": [
+        "research/prism/LITERATURE.md",
+        "research/prism/PROTOCOL.md"
+      ],
+      "notes": 2,
       "questionStates": {},
       "questions": {},
       "scriptLinked": 0,
       "symbolLinked": 0,
-      "theorems": 0,
+      "theorems": 3,
       "unreferenced": []
     },
     "@information": {
