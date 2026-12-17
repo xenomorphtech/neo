@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "datasets": [
+    {
+      "dataset": "validation",
+      "raw_trials": 240,
+      "checked_summaries": 12
+    },
+    {
+      "dataset": "trees",
+      "raw_trials": 220,
+      "checked_summaries": 22
+    },
+    {
+      "dataset": "signed_trees",
+      "raw_trials": 110,
+      "checked_summaries": 11
+    },
+    {
+      "dataset": "lattice",
+      "raw_trials": 290,
+      "checked_summaries": 25
+    },
+    {
+      "dataset": "bounded",
+      "raw_trials": 1250,
+      "checked_summaries": 125
+    },
+    {
+      "dataset": "large_bound",
+      "raw_trials": 60,
+      "checked_summaries": 6
+    }
+  ],
+  "gate_count": 12,
+  "wall_seconds": 0.11205584098934196
+}

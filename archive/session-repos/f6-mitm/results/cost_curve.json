@@ -1,0 +1,458 @@
+{
+  "exact": {
+    "scale": "floor",
+    "widths_certified": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
+    "support": [
+      [0],
+      [1],
+      [2],
+      [3],
+      [4],
+      [5],
+      [6],
+      [7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [0, 1],
+      [1, 2],
+      [0, 1, 2, 3],
+      [1, 2, 3, 4],
+      [0, 1, 2, 3, 4, 5],
+      [1, 2, 3, 4, 5, 6],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7]
+    ],
+    "neutral": [
+      [1, 2, 3, 4, 5, 6, 7],
+      [0, 2, 3, 4, 5, 6, 7],
+      [0, 1, 3, 4, 5, 6, 7],
+      [0, 1, 2, 4, 5, 6, 7],
+      [0, 1, 2, 3, 5, 6, 7],
+      [0, 1, 2, 3, 4, 6, 7],
+      [0, 1, 2, 3, 4, 5, 7],
+      [0, 1, 2, 3, 4, 5, 6],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [2, 3, 4, 5, 6, 7],
+      [0, 3, 4, 5, 6, 7],
+      [4, 5, 6, 7],
+      [0, 5, 6, 7],
+      [6, 7],
+      [0, 7],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "partial_match_rounds": [16, 17, 18, 19, 20, 21, 22, 23, 24],
+    "all_state_bits_depend_on_every_input_word": true,
+    "outer_collisions_u3": [
+      {
+        "R": 15,
+        "z": [[3, 2, 6, 7, 7, 1, 7, 7], [2, 1, 6, 4, 4, 0, 0, 7]],
+        "t": [[1, 0, 2, 3, 7, 4, 3, 0], [7, 1, 5, 6, 3, 0, 3, 1]],
+        "y": [7, 7, 1, 1, 7, 2, 2, 2]
+      },
+      {
+        "R": 16,
+        "z": [[5, 3, 7, 2, 6, 0, 2, 2], [0, 4, 7, 4, 4, 0, 1, 1]],
+        "t": [[3, 3, 6, 7, 4, 3, 3, 3], [2, 6, 6, 7, 5, 2, 5, 0]],
+        "y": [7, 4, 5, 0, 2, 1, 2, 6]
+      }
+    ],
+    "g_definition": "2^(g*u) trials for a complete scan. Input and expanded require z. Full scan uses only y.",
+    "curve": [
+      {"R": 16, "input_indices": [], "g_input": 0, "g_expanded": 0, "g_full_scan": 8},
+      {"R": 17, "input_indices": [0, 1], "g_input": 2, "g_expanded": 1, "g_full_scan": 8},
+      {"R": 18, "input_indices": [0, 1, 2], "g_input": 3, "g_expanded": 2, "g_full_scan": 8},
+      {"R": 19, "input_indices": [0, 1, 2, 3], "g_input": 4, "g_expanded": 3, "g_full_scan": 8},
+      {"R": 20, "input_indices": [0, 1, 2, 3, 4], "g_input": 5, "g_expanded": 4, "g_full_scan": 8},
+      {"R": 21, "input_indices": [0, 1, 2, 3, 4, 5], "g_input": 6, "g_expanded": 5, "g_full_scan": 8},
+      {"R": 22, "input_indices": [0, 1, 2, 3, 4, 5, 6], "g_input": 7, "g_expanded": 6, "g_full_scan": 8},
+      {"R": 23, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 7, "g_full_scan": 8},
+      {"R": 24, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 25, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 26, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 27, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 28, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 29, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 30, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 31, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 32, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 33, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 34, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 35, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 36, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 37, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 38, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 39, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 40, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 41, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 42, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 43, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 44, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 45, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 46, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 47, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 48, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 49, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 50, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 51, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 52, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 53, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 54, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 55, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 56, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 57, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 58, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 59, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 60, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 61, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 62, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 63, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8},
+      {"R": 64, "input_indices": [0, 1, 2, 3, 4, 5, 6, 7], "g_input": 8, "g_expanded": 8, "g_full_scan": 8}
+    ],
+    "optimal_F_cost": null,
+    "design": {
+      "trials": 50,
+      "seed": "913 + 100*u + R",
+      "cap": 4096,
+      "order": "lexicographic, one-based hits, zero-based trials",
+      "miss": "null or absent hit means no success within cap",
+      "planted_ranks": "computed from known test inputs, not searches",
+      "counts": "one per vector lane, shared across targets for y only"
+    }
+  },
+  "measured": [
+    {
+      "u": 3,
+      "R": 15,
+      "y_only": {"shared_evaluations": 4096, "successes": 0, "first_hits_by_trial": {}},
+      "inverse_pad_permutation_passes_feedforward": 0,
+      "given_z_input": {
+        "evaluated_per_target": 1,
+        "successes": 50,
+        "first_hits": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "given_z_expanded": {
+        "evaluated_per_target": 1,
+        "successes": 50,
+        "first_hits": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      }
+    },
+    {
+      "u": 3,
+      "R": 16,
+      "y_only": {"shared_evaluations": 4096, "successes": 0, "first_hits_by_trial": {}},
+      "inverse_pad_permutation_passes_feedforward": 0,
+      "given_z_input": {
+        "evaluated_per_target": 1,
+        "successes": 50,
+        "first_hits": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "given_z_expanded": {
+        "evaluated_per_target": 1,
+        "successes": 50,
+        "first_hits": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      }
+    },
+    {
+      "u": 3,
+      "R": 17,
+      "y_only": {"shared_evaluations": 4096, "successes": 0, "first_hits_by_trial": {}},
+      "inverse_pad_permutation_passes_feedforward": 0,
+      "given_z_input": {
+        "evaluated_per_target": 64,
+        "successes": 50,
+        "first_hits": [39, 47, 16, 25, 8, 13, 58, 27, 26, 39, 38, 22, 45, 4, 42, 58, 51, 12, 62, 23, 3, 49, 11, 7, 30, 2, 10, 35, 10, 11, 38, 37, 8, 38, 14, 50, 26, 34, 40, 8, 42, 41, 8, 4, 46, 4, 48, 12, 5, 45],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [39, 47, 16, 25, 35, 31, 58, 27, 26, 64, 38, 22, 45, 24, 42, 58, 51, 12, 62, 23, 3, 49, 18, 50, 30, 2, 10, 35, 36, 11, 38, 37, 22, 38, 14, 50, 64, 34, 40, 62, 42, 63, 11, 4, 46, 4, 51, 12, 8, 53]
+      },
+      "given_z_expanded": {
+        "evaluated_per_target": 8,
+        "successes": 50,
+        "first_hits": [3, 4, 4, 7, 1, 2, 7, 8, 3, 2, 6, 4, 2, 1, 3, 7, 3, 2, 1, 1, 5, 2, 1, 1, 5, 2, 1, 1, 1, 6, 6, 2, 3, 6, 3, 6, 1, 4, 7, 1, 4, 1, 3, 1, 7, 1, 3, 2, 3, 3],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [3, 4, 4, 7, 1, 2, 7, 8, 3, 2, 6, 4, 3, 5, 5, 7, 3, 2, 1, 1, 5, 2, 2, 6, 5, 8, 1, 1, 5, 6, 6, 2, 4, 6, 3, 6, 2, 4, 7, 1, 5, 6, 6, 1, 7, 1, 3, 2, 3, 4]
+      }
+    },
+    {
+      "u": 3,
+      "R": 18,
+      "y_only": {"shared_evaluations": 4096, "successes": 0, "first_hits_by_trial": {}},
+      "inverse_pad_permutation_passes_feedforward": 0,
+      "given_z_input": {
+        "evaluated_per_target": 512,
+        "successes": 50,
+        "first_hits": [103, 314, 278, 173, 19, 175, 269, 51, 15, 89, 326, 359, 140, 467, 236, 239, 56, 49, 224, 21, 168, 473, 503, 211, 481, 386, 45, 221, 38, 400, 389, 150, 200, 207, 148, 259, 11, 117, 44, 37, 33, 42, 22, 4, 247, 437, 15, 351, 209, 119],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [227, 314, 278, 274, 108, 175, 269, 67, 15, 89, 326, 359, 141, 467, 236, 239, 56, 49, 262, 330, 168, 473, 503, 459, 481, 499, 178, 221, 38, 400, 389, 150, 200, 394, 148, 281, 43, 164, 44, 37, 33, 42, 351, 310, 462, 437, 427, 351, 209, 285]
+      },
+      "given_z_expanded": {
+        "evaluated_per_target": 64,
+        "successes": 50,
+        "first_hits": [4, 50, 7, 5, 17, 31, 26, 32, 8, 10, 5, 11, 10, 26, 33, 34, 20, 53, 25, 35, 20, 58, 48, 49, 35, 11, 1, 27, 41, 47, 9, 18, 54, 19, 28, 34, 13, 40, 9, 31, 40, 6, 23, 19, 16, 39, 7, 45, 57, 36],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [4, 50, 7, 5, 17, 31, 26, 40, 59, 10, 5, 22, 10, 26, 33, 39, 52, 53, 61, 36, 58, 58, 48, 49, 35, 46, 1, 28, 41, 47, 9, 55, 54, 44, 54, 34, 13, 64, 9, 45, 43, 16, 45, 19, 54, 39, 61, 45, 57, 36]
+      }
+    },
+    {
+      "u": 3,
+      "R": 20,
+      "y_only": {"shared_evaluations": 4096, "successes": 0, "first_hits_by_trial": {}},
+      "inverse_pad_permutation_passes_feedforward": 0,
+      "given_z_input": {
+        "evaluated_per_target": 4096,
+        "successes": 13,
+        "first_hits": [null, null, null, null, null, null, 1795, 1423, null, 1874, null, 794, 955, null, 3938, null, null, 3007, null, null, 1445, null, null, 3236, 3647, null, null, null, null, null, null, null, null, 1189, null, null, null, 615, null, null, null, null, null, null, null, null, null, null, null, 1107],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [9490, 20825, 27357, 31564, 23214, 29711, 1795, 1423, 29590, 1874, 31739, 14181, 5816, 11244, 3938, 29842, 8771, 3007, 14644, 24634, 1445, 29467, 12064, 3236, 30232, 12540, 25763, 9670, 27182, 11475, 31884, 19046, 30493, 1189, 21432, 21316, 15359, 23680, 24705, 12338, 17311, 20053, 16482, 4293, 11674, 22089, 18763, 30748, 21656, 1107]
+      },
+      "given_z_expanded": {
+        "evaluated_per_target": 4096,
+        "successes": 50,
+        "first_hits": [3238, 285, 961, 85, 3389, 1013, 234, 1551, 3256, 507, 192, 707, 701, 1674, 1233, 1661, 730, 958, 261, 911, 2287, 1831, 2551, 3420, 1365, 1357, 1148, 3037, 2668, 106, 499, 3023, 3790, 595, 2229, 2392, 963, 1572, 56, 3478, 1726, 3036, 3744, 2243, 484, 2908, 544, 2200, 624, 2365],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [3238, 285, 3587, 85, 3389, 1538, 234, 2301, 3256, 507, 192, 2011, 701, 1674, 1233, 1661, 730, 958, 261, 911, 2287, 3139, 2551, 3420, 3664, 3277, 1148, 3571, 3828, 106, 2913, 3023, 3790, 2125, 2229, 2392, 2202, 1572, 997, 3478, 1726, 3147, 3744, 2243, 484, 2908, 544, 2200, 624, 2365]
+      }
+    },
+    {
+      "u": 3,
+      "R": 24,
+      "y_only": {"shared_evaluations": 4096, "successes": 0, "first_hits_by_trial": {}},
+      "inverse_pad_permutation_passes_feedforward": 0,
+      "given_z_input": {
+        "evaluated_per_target": 4096,
+        "successes": 0,
+        "first_hits": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [4039627, 9524992, 12983269, 5842012, 6687438, 14572618, 8702123, 7608634, 7974621, 7039571, 7924160, 4759118, 4335211, 16009026, 11106860, 8856011, 10880803, 9471240, 13530258, 2504653, 1783353, 2372634, 14581880, 74814, 8232809, 5619888, 7134978, 16391154, 14732988, 3828573, 1018084, 10204710, 13559217, 16484345, 15359830, 3585495, 6239152, 194466, 16756206, 9846146, 4833121, 10238189, 11760244, 5276519, 1200308, 9109916, 7222573, 14126175, 14566774, 7872599]
+      },
+      "given_z_expanded": {
+        "evaluated_per_target": 4096,
+        "successes": 0,
+        "first_hits": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [6836445, 2958796, 10966095, 1463710, 4703114, 1952538, 7333979, 9223771, 2585732, 15516791, 2317154, 13770361, 10601866, 890959, 2470173, 6919657, 8699175, 3788544, 13437858, 354565, 14502825, 2031622, 984515, 8385150, 11203911, 6329659, 7727438, 12264938, 4926880, 16512260, 29663, 5211497, 14662106, 11460544, 7026465, 4631906, 8407243, 7363641, 3239833, 12025964, 14141833, 14056170, 5528334, 16314435, 11559851, 1017246, 7258701, 15442629, 2072358, 3259948]
+      }
+    },
+    {
+      "u": 4,
+      "R": 15,
+      "y_only": {"shared_evaluations": 4096, "successes": 0, "first_hits_by_trial": {}},
+      "inverse_pad_permutation_passes_feedforward": 0,
+      "given_z_input": {
+        "evaluated_per_target": 1,
+        "successes": 50,
+        "first_hits": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "given_z_expanded": {
+        "evaluated_per_target": 1,
+        "successes": 50,
+        "first_hits": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      }
+    },
+    {
+      "u": 4,
+      "R": 16,
+      "y_only": {"shared_evaluations": 4096, "successes": 0, "first_hits_by_trial": {}},
+      "inverse_pad_permutation_passes_feedforward": 0,
+      "given_z_input": {
+        "evaluated_per_target": 1,
+        "successes": 50,
+        "first_hits": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      },
+      "given_z_expanded": {
+        "evaluated_per_target": 1,
+        "successes": 50,
+        "first_hits": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      }
+    },
+    {
+      "u": 4,
+      "R": 17,
+      "y_only": {"shared_evaluations": 4096, "successes": 0, "first_hits_by_trial": {}},
+      "inverse_pad_permutation_passes_feedforward": 0,
+      "given_z_input": {
+        "evaluated_per_target": 256,
+        "successes": 50,
+        "first_hits": [28, 109, 132, 133, 63, 81, 101, 86, 25, 209, 31, 58, 32, 89, 10, 30, 173, 202, 172, 56, 236, 149, 56, 180, 55, 83, 5, 7, 190, 255, 76, 123, 140, 191, 185, 49, 90, 84, 230, 18, 54, 8, 95, 13, 189, 212, 204, 210, 101, 66],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [84, 109, 132, 133, 194, 90, 232, 86, 25, 209, 81, 190, 32, 89, 196, 62, 225, 236, 172, 247, 236, 149, 56, 180, 55, 225, 5, 7, 190, 255, 76, 170, 140, 191, 185, 49, 132, 84, 230, 18, 54, 166, 95, 56, 189, 212, 204, 210, 101, 138]
+      },
+      "given_z_expanded": {
+        "evaluated_per_target": 16,
+        "successes": 50,
+        "first_hits": [1, 10, 6, 11, 2, 7, 9, 12, 5, 15, 7, 4, 2, 9, 8, 10, 14, 4, 10, 2, 14, 12, 2, 9, 14, 15, 3, 11, 4, 12, 4, 2, 8, 8, 15, 5, 3, 3, 5, 1, 10, 1, 2, 2, 4, 11, 12, 3, 9, 9],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [3, 11, 6, 11, 2, 13, 13, 12, 5, 15, 7, 4, 2, 9, 10, 12, 16, 14, 10, 10, 14, 12, 2, 9, 14, 16, 3, 11, 4, 12, 4, 2, 8, 8, 15, 5, 6, 3, 5, 7, 10, 1, 2, 2, 16, 11, 12, 3, 9, 16]
+      }
+    },
+    {
+      "u": 4,
+      "R": 18,
+      "y_only": {"shared_evaluations": 4096, "successes": 0, "first_hits_by_trial": {}},
+      "inverse_pad_permutation_passes_feedforward": 0,
+      "given_z_input": {
+        "evaluated_per_target": 4096,
+        "successes": 50,
+        "first_hits": [747, 1926, 943, 2076, 662, 335, 3307, 2415, 371, 1072, 376, 56, 1237, 2444, 331, 1683, 3002, 1836, 164, 318, 1794, 4067, 3624, 2731, 2347, 914, 1756, 1338, 655, 1770, 2872, 2957, 811, 723, 1251, 849, 2727, 989, 1970, 1226, 3296, 950, 1169, 654, 429, 2615, 59, 1483, 1343, 3135],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [2440, 1926, 3547, 2076, 662, 335, 3373, 2415, 371, 1072, 1545, 2664, 1237, 2444, 331, 1683, 3002, 1836, 164, 1652, 1794, 4067, 3624, 2731, 2347, 2238, 1756, 1338, 3225, 1770, 2872, 2957, 3252, 723, 2844, 1101, 2727, 989, 1970, 1226, 3296, 3599, 2553, 654, 429, 2615, 59, 3557, 2897, 3135]
+      },
+      "given_z_expanded": {
+        "evaluated_per_target": 256,
+        "successes": 50,
+        "first_hits": [141, 167, 81, 217, 152, 57, 111, 59, 249, 219, 14, 77, 117, 208, 56, 60, 171, 10, 192, 64, 142, 192, 121, 94, 38, 124, 140, 35, 53, 46, 60, 229, 177, 77, 9, 3, 93, 76, 105, 92, 70, 42, 155, 89, 199, 118, 188, 134, 31, 152],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [207, 167, 81, 217, 152, 57, 111, 59, 249, 219, 124, 77, 200, 208, 56, 219, 171, 10, 192, 77, 142, 192, 121, 94, 38, 124, 229, 35, 53, 46, 138, 229, 177, 175, 9, 97, 93, 186, 105, 140, 70, 245, 155, 89, 199, 118, 215, 153, 31, 152]
+      }
+    },
+    {
+      "u": 4,
+      "R": 20,
+      "y_only": {"shared_evaluations": 4096, "successes": 0, "first_hits_by_trial": {}},
+      "inverse_pad_permutation_passes_feedforward": 0,
+      "given_z_input": {
+        "evaluated_per_target": 4096,
+        "successes": 0,
+        "first_hits": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [482978, 959728, 888451, 259165, 393719, 618946, 548946, 869709, 308670, 685626, 995899, 463930, 1030592, 771167, 72805, 446523, 515831, 53881, 467388, 488497, 737595, 639864, 599167, 534486, 177317, 349284, 12625, 807462, 523499, 749233, 284150, 305048, 16354, 566023, 76404, 466189, 440697, 69940, 737874, 1006440, 825053, 668184, 893698, 107031, 15295, 207317, 717323, 296399, 983918, 182024]
+      },
+      "given_z_expanded": {
+        "evaluated_per_target": 4096,
+        "successes": 6,
+        "first_hits": [null, null, 2464, null, null, null, null, null, null, null, 1574, null, null, null, null, 1630, null, null, 3974, null, null, null, null, null, null, null, null, null, 727, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1365, null],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [55672, 38085, 3228, 14642, 32196, 29704, 12278, 62062, 14812, 35315, 50389, 52212, 60021, 63129, 27923, 59078, 61918, 36550, 3974, 20921, 53699, 53754, 11454, 6268, 5491, 49087, 53339, 9808, 31539, 23158, 41771, 61660, 56221, 16342, 42331, 49609, 23060, 28316, 54625, 23807, 15227, 29734, 36609, 52053, 55937, 49652, 40976, 30288, 1365, 25140]
+      }
+    },
+    {
+      "u": 4,
+      "R": 24,
+      "y_only": {"shared_evaluations": 4096, "successes": 0, "first_hits_by_trial": {}},
+      "inverse_pad_permutation_passes_feedforward": 0,
+      "given_z_input": {
+        "evaluated_per_target": 4096,
+        "successes": 0,
+        "first_hits": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [2659932572, 752184006, 4014406461, 2917471963, 1847114335, 1724630177, 3583079411, 3445276394, 2035038235, 2409602050, 1873711265, 2737914748, 4022948047, 2506736513, 3482035423, 972195971, 3389750202, 2145437817, 3401472909, 2588154672, 237359416, 4174700675, 1704718049, 1690247336, 1444108971, 2494771831, 2525242304, 3580443856, 2658020218, 3125807252, 2790064006, 3335863887, 2037360170, 3570087644, 397431263, 1200463472, 551520612, 2803512328, 3409282533, 2669337331, 2358943913, 1946298354, 3987445736, 3137520420, 3282090696, 2076615878, 191220253, 565241003, 3542757651, 2330368319]
+      },
+      "given_z_expanded": {
+        "evaluated_per_target": 4096,
+        "successes": 0,
+        "first_hits": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+        "supplied_guess_checks": 50,
+        "planted_ranks": [1494857304, 1827239122, 3923652879, 568198916, 735097574, 37020582, 880109373, 1268956456, 3816720016, 2387734341, 1645908604, 2017138923, 3945294390, 4156877449, 3395278193, 2707014129, 1940825078, 1940470842, 1898464362, 1141898526, 3479717050, 680012205, 3295527634, 2339462442, 4091436789, 3143227129, 825357481, 929929355, 1355505811, 1746478592, 1075901664, 1726568108, 3948106301, 4037809730, 4273073031, 580488749, 811997375, 2223869354, 2959870344, 2626466385, 3408835755, 2639600580, 1615235206, 2758587588, 2524349286, 1729674999, 4256412193, 2020877287, 2762854024, 1041825004]
+      }
+    }
+  ]
+}

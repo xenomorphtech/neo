@@ -1,0 +1,23 @@
+#09 fa30e11 wall=500s r4: BitOutGPT bit-level AR output (8 bit positions per byte, per-bit CE), DBS 32 TBS 2^13 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.9377 word_exact_rate=0.7509 num_steps=1579
+val_bpb:          0.000000
+rounds:           4
+valid_rate:       0.000000
+exact_rate:       0.000000
+word_true_rate:   0.000000
+bpb_w0:           0.000000
+bpb_w1:           0.000000
+bpb_w2:           0.000000
+bpb_w3:           44.709940
+byte_acc:         0.937730
+word_exact_rate:  0.750919
+wordexact_w0:     1.000000
+wordexact_w1:     1.000000
+wordexact_w2:     1.000000
+wordexact_w3:     0.003677
+training_seconds: 300.2
+total_seconds:    494.4
+peak_vram_mb:     712.0
+total_tokens_M:   12.9
+num_steps:        1579
+num_params_M:     11.0
+depth:            6

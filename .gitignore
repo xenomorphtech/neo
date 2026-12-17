@@ -4,3 +4,5 @@
 __pycache__/
 experiments/results/sigs/
 experiments/results/d2_replication_fresh.npz
+/experiments/results/build/gexact
+/archive/session-repos/f3-funcgraph/.funcgraph

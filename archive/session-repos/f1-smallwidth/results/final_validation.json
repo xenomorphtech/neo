@@ -1,0 +1,12 @@
+{
+  "status": "OK",
+  "main_rows": 322,
+  "methods": {
+    "exact": 114,
+    "sampled": 208
+  },
+  "width_fit_series": 80,
+  "projection_cases": 66,
+  "base_cases": 8,
+  "report_sentences": 5
+}

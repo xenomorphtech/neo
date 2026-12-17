@@ -1,0 +1,98 @@
+[
+  {
+    "columns_without_constant": 24,
+    "equations_used": 25,
+    "rank": 16,
+    "augmented_rank": 17,
+    "dimension_beyond_constants": 8,
+    "anti_consistent": false,
+    "basis": [
+      "0x7",
+      "0x38",
+      "0x1c0",
+      "0xe00",
+      "0x7000",
+      "0x38000",
+      "0x1c0000",
+      "0xe00000"
+    ],
+    "anti_particular": null,
+    "object": "word_rotation_control",
+    "u": 3,
+    "d": 1,
+    "exact": true,
+    "certificate": "linear map; zero and unit inputs span all equations"
+  },
+  {
+    "columns_without_constant": 32,
+    "equations_used": 33,
+    "rank": 24,
+    "augmented_rank": 25,
+    "dimension_beyond_constants": 8,
+    "anti_consistent": false,
+    "basis": [
+      "0xf",
+      "0xf0",
+      "0xf00",
+      "0xf000",
+      "0xf0000",
+      "0xf00000",
+      "0xf000000",
+      "0xf0000000"
+    ],
+    "anti_particular": null,
+    "object": "word_rotation_control",
+    "u": 4,
+    "d": 1,
+    "exact": true,
+    "certificate": "linear map; zero and unit inputs span all equations"
+  },
+  {
+    "columns_without_constant": 40,
+    "equations_used": 41,
+    "rank": 32,
+    "augmented_rank": 33,
+    "dimension_beyond_constants": 8,
+    "anti_consistent": false,
+    "basis": [
+      "0x1f",
+      "0x3e0",
+      "0x7c00",
+      "0xf8000",
+      "0x1f00000",
+      "0x3e000000",
+      "0x7c0000000",
+      "0xf800000000"
+    ],
+    "anti_particular": null,
+    "object": "word_rotation_control",
+    "u": 5,
+    "d": 1,
+    "exact": true,
+    "certificate": "linear map; zero and unit inputs span all equations"
+  },
+  {
+    "columns_without_constant": 48,
+    "equations_used": 49,
+    "rank": 40,
+    "augmented_rank": 41,
+    "dimension_beyond_constants": 8,
+    "anti_consistent": false,
+    "basis": [
+      "0x3f",
+      "0xfc0",
+      "0x3f000",
+      "0xfc0000",
+      "0x3f000000",
+      "0xfc0000000",
+      "0x3f000000000",
+      "0xfc0000000000"
+    ],
+    "anti_particular": null,
+    "object": "word_rotation_control",
+    "u": 6,
+    "d": 1,
+    "exact": true,
+    "certificate": "linear map; zero and unit inputs span all equations"
+  }
+]

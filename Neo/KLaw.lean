@@ -1,20 +1,9 @@
 /-
-D7.4 — Law of the final scalar `k` under even-output normalisation.
+Auxiliary fair-coin model. This file studies an independent sign bit on the
+unconditioned digest space. At zero residue the two coin values give outputs
+0 and n. The marginal and joint laws below cover only 0 < x < n.
 
-Signer: `k' = int(rand) mod n`; then `k = k'` if the public parity bit is 0 and `k = n − k'` if it is 1.
-Modelling the parity bit as an independent fair coin `π` (the y-parity of `k'·G` is modelled as
-uniform and independent of `k'` — the standard heuristic; the deterministic alternative differs by
-at most the bias computed here), the joint sample space is `Bool × Word 256`.
-
-Results (exact over the counting measure, zero `sorry`):
-  `k_cond_law`   P[k = x ∧ π = b] = (1 + [x_b < r]) / 2^257,  x_b = x (b = 0) or n − x (b = 1), r = 2^256 − n
-  `k_law`        P[k = x]        = (2 + [x < r] + [n − x < r]) / 2^257
-  `k_tv` (computed, not formalised) TV(k, uniform on Z_n) = TV(k', U) = r(n − r)/(n·2^256) to full
-                 precision — normalisation leaves the distance *unchanged* (the favoured sets
-                 `{x < r}` and `{n − x < r}` are disjoint and the pointwise deviations of the two
-                 laws have matching signs, so the mixture's absolute deviations add);
-                 `experiments/k_tv.py` recomputes both exactly.
-  `k_bias_pi`    |P[k = x | π = 0] − P[k = x | π = 1]| = |[x < r] − [n − x < r]| / 2^256 ≤ 2^-256.
+For deterministic sign selection after rejecting zero see Neo.ParityLaw.
 -/
 import Neo.Bias
 import Neo.DomainSep

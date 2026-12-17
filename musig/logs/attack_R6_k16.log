@@ -1,0 +1,11 @@
+group r = 72057594037928017 (57 bits); R = 6 rounds; k = 16 lists
+R= 6: distinct= 378328  top p=0.0022  offset=7fc427fc 01000000 00000000 00000000 80042000 01000000 00000000 00000000  det=False
+predicted word offset 7fc427fc 01000000 00000000 00000000 80042000 01000000 00000000 00000000  (model p = 0.0022); 16 scalar candidates
+linked sessions: 16/6824 opened (p_emp = 0.0023); 5.2s
+lists: 16 × 5405 = 86480 samples (86480 grindings) in 39.7s
+Wagner: solution in 0.0s  (Σ c̃ = 0x80298c315f7433, c* = 0x80298c315f7433)
+collapse verified on 16/16 genuine partial signatures:  s̃·G = R₁ + c̃·a₁·g'·X₁
+Σ s̃·G == Π R₁ · X₁^(c* a₁ g') : True
+BIP-340 verification of the unauthorised signature under the aggregate key: True
+victim key recovered? False  (x₁ not computable: the data is consistent with every x₁)
+wrote /home/sdancer/neo/musig/results/attack_R6_k16.json

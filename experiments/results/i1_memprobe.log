@@ -1,0 +1,19 @@
+affine_1_2^100 built rss 34 35688
+affine_1_2^100 stats rss 63 42604
+affine_1_2^100 gc rss 63 42604
+affine_2_5 built rss 63 42740
+affine_2_5 stats rss 64 44232
+affine_2_5 gc rss 64 44232
+affine_half_0 built rss 64 44232
+affine_half_0 stats rss 64 44232
+affine_half_0 gc rss 64 44232
+affine_7_random built rss 64 44232
+affine_7_random stats rss 64 44232
+affine_7_random gc rss 64 44232
+affine_1_random built rss 64 44232
+affine_1_random stats rss 64 44232
+affine_1_random gc rss 64 44232
+xor_w32 built rss 64 44232
+xor_w32 stats rss 64 44232
+xor_w32 gc rss 64 44232
+EXIT 0

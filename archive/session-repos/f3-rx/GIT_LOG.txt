@@ -1,0 +1,5 @@
+265b2ad Session close-out (coordinator commit of any uncommitted deliverables)
+4d8b0d3 Validate stored count tables and preserve self-test provenance
+997becc Record sampled defects, exact selector laws, and measurement limitations
+bf4f372 Implement feedforward-inclusive rotation measurements and controls
+3af5a95 Record authoritative width map and conventions

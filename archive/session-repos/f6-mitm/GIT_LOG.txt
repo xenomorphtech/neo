@@ -1,0 +1,5 @@
+b9149d8 Test reachable short prefixes and account for unread words
+59c843d Document published SHA-256 preimage models and message budgets
+ec29561 Prove schedule and partial-match counts across widths and record search limits
+ae5b288 Check dependencies and distinguish bounded target searches from conditional trials
+20dfea2 Separate the padding equation from the exact eight-word inverse

@@ -1,0 +1,23 @@
+#15 963b2ea wall=359s r4: aligned trunk + shared subtractor cell (astra r2 Q2: leaf/merge/diff MLPs, gathers 1,2,4,8,16, borrow + diff labels from the batch) valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0039 word_exact_rate=0.0000 num_steps=10817
+val_bpb:          8.000083
+rounds:           4
+valid_rate:       0.000000
+exact_rate:       0.000000
+word_true_rate:   0.000000
+bpb_w0:           8.000007
+bpb_w1:           8.000192
+bpb_w2:           8.000022
+bpb_w3:           8.000111
+byte_acc:         0.003866
+word_exact_rate:  0.000000
+wordexact_w0:     0.000000
+wordexact_w1:     0.000000
+wordexact_w2:     0.000000
+wordexact_w3:     0.000000
+training_seconds: 300.0
+total_seconds:    356.9
+peak_vram_mb:     435.0
+total_tokens_M:   177.2
+num_steps:        10817
+num_params_M:     4.5
+depth:            10

@@ -1,0 +1,6 @@
+{
+  "command": "/home/sdancer/neo/.venv/bin/python arxw.py --selftest",
+  "status": "OK",
+  "reference32": "arx.py absent; optional parity skipped",
+  "geometry": "OK: 8 secrets, 53 words, idx at block 3 word 4"
+}

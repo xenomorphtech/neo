@@ -1,0 +1,23 @@
+#03 b783b73 wall=409s r4: factorised bit head (byte logit = sum of 8 per-bit scores -> per-bit CE signal) valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0039 word_exact_rate=0.0000 num_steps=1798
+val_bpb:          8.000038
+rounds:           4
+valid_rate:       0.000000
+exact_rate:       0.000000
+word_true_rate:   0.000000
+bpb_w0:           8.000028
+bpb_w1:           8.000048
+bpb_w2:           8.000068
+bpb_w3:           8.000008
+byte_acc:         0.003919
+word_exact_rate:  0.000000
+wordexact_w0:     0.000000
+wordexact_w1:     0.000000
+wordexact_w2:     0.000000
+wordexact_w3:     0.000000
+training_seconds: 300.1
+total_seconds:    404.3
+peak_vram_mb:     649.5
+total_tokens_M:   29.5
+num_steps:        1798
+num_params_M:     11.0
+depth:            6

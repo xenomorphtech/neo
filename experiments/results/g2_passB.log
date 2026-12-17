@@ -1,0 +1,17 @@
+passB r=1: adjacent-chord max 1 (362.0 sd) at {'out_word': 4, 'out_b': 30, 'chord': 'adj01:m=30,m2=0'} [42s]
+passB r=2: adjacent-chord max 1 (362.0 sd) at {'out_word': 5, 'out_b': 30, 'chord': 'adj01:m=30,m2=0'} [47s]
+passB r=3: adjacent-chord max 1 (362.0 sd) at {'out_word': 6, 'out_b': 30, 'chord': 'adj01:m=30,m2=0'} [43s]
+passB r=4: adjacent-chord max 1 (362.0 sd) at {'out_word': 7, 'out_b': 30, 'chord': 'adj01:m=30,m2=0'} [45s]
+passB r=5: adjacent-chord max 0.01129 (4.1 sd) at {'out_word': 5, 'out_b': 2097151, 'chord': 'adj01:m=56,m2=4294967240'} [51s]
+passB r=6: adjacent-chord max 0.01129 (4.1 sd) at {'out_word': 6, 'out_b': 2097151, 'chord': 'adj01:m=56,m2=4294967240'} [44s]
+passB r=7: adjacent-chord max 0.01129 (4.1 sd) at {'out_word': 4, 'out_b': 4096, 'chord': 'adj01:m=27,m2=4294967269'} [46s]
+passB r=8: adjacent-chord max 0.01129 (4.1 sd) at {'out_word': 5, 'out_b': 4096, 'chord': 'adj01:m=27,m2=4294967269'} [31s]
+passB r=10: adjacent-chord max 0.01129 (4.1 sd) at {'out_word': 7, 'out_b': 4096, 'chord': 'adj01:m=27,m2=4294967269'} [35s]
+passB r=12: adjacent-chord max 0.009902 (3.6 sd) at {'out_word': 5, 'out_b': 3097580226, 'chord': 'adj12:m=10,m2=0'} [30s]
+passB r=16: adjacent-chord max 0.0109 (3.9 sd) at {'out_word': 0, 'out_b': 1048575, 'chord': 'adj01:m=36,m2=4294967260'} [36s]
+passB r=24: adjacent-chord max 0.01053 (3.8 sd) at {'out_word': 6, 'out_b': 8191, 'chord': 'adj34:m=32,m2=32'} [30s]
+passB r=32: adjacent-chord max 0.01033 (3.7 sd) at {'out_word': 2, 'out_b': 33, 'chord': 'adj01:m=43,m2=43'} [28s]
+passB r=48: adjacent-chord max 0.01091 (3.9 sd) at {'out_word': 6, 'out_b': 16777215, 'chord': 'adj23:m=3,m2=2147483648'} [30s]
+passB r=64: adjacent-chord max 0.01116 (4.0 sd) at {'out_word': 2, 'out_b': 3814306995, 'chord': 'adj67:m=18,m2=0'} [30s]
+wrote sampled32_passB 4.01 GB 588s
+exit 0

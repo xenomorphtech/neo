@@ -1,0 +1,4 @@
+81568bc Connect the single-row scope example to the formal witness and bound the embedded length
+39bf6fa State the counting, reuse, cancellation and single-row claims as typed propositions
+8aa9d29 Derive transcript counts, conditional list estimates and scaled integer bases
+573771b Exhaustively check small-field fibre counts across subsets and normalized rows

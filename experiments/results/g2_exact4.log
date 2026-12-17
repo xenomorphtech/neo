@@ -1,0 +1,18 @@
+exact4 r=1: diag max 0.0625 at (j,i)=[0, 0]; off-diag max 3.47e-18 at {'j': 0, 'i': 0, 'm': 1, 'b': 9}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=2: diag max 0.0625 at (j,i)=[0, 1]; off-diag max 3.47e-18 at {'j': 0, 'i': 1, 'm': 1, 'b': 9}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=3: diag max 0.0625 at (j,i)=[0, 2]; off-diag max 3.47e-18 at {'j': 0, 'i': 2, 'm': 1, 'b': 9}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=4: diag max 0.0625 at (j,i)=[0, 3]; off-diag max 3.47e-18 at {'j': 0, 'i': 3, 'm': 1, 'b': 9}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=5: diag max 0.0282 at (j,i)=[1, 7]; off-diag max 2.45e-18 at {'j': 1, 'i': 3, 'm': 2, 'b': 10}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=6: diag max 0.0109 at (j,i)=[2, 7]; off-diag max 1.02e-18 at {'j': 2, 'i': 3, 'm': 1, 'b': 9}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=7: diag max 0.0011 at (j,i)=[3, 3]; off-diag max 1.12e-19 at {'j': 3, 'i': 3, 'm': 7, 'b': 15}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=8: diag max 0.0007 at (j,i)=[4, 3]; off-diag max 7.67e-20 at {'j': 4, 'i': 3, 'm': 2, 'b': 10}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=9: diag max 0.0001 at (j,i)=[5, 3]; off-diag max 7.69e-06 at {'j': 1, 'i': 0, 'm': 4, 'b': 12}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=10: diag max 0.0000 at (j,i)=[6, 3]; off-diag max 7.69e-06 at {'j': 1, 'i': 1, 'm': 4, 'b': 12}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=11: diag max 0.0000 at (j,i)=[0, 2]; off-diag max 7.69e-06 at {'j': 1, 'i': 2, 'm': 4, 'b': 12}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=12: diag max 0.0000 at (j,i)=[0, 3]; off-diag max 7.69e-06 at {'j': 1, 'i': 3, 'm': 4, 'b': 12}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=13: diag max 0.0000 at (j,i)=[1, 3]; off-diag max 7.37e-06 at {'j': 5, 'i': 7, 'm': 2, 'b': 12}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=14: diag max 0.0000 at (j,i)=[2, 7]; off-diag max 3.63e-06 at {'j': 6, 'i': 7, 'm': 8, 'b': 4}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=15: diag max 0.0000 at (j,i)=[0, 3]; off-diag max 3.02e-06 at {'j': 6, 'i': 5, 'm': 7, 'b': 13}; uniform chord max 0.0000; copies with |C|>0.99: []
+exact4 r=16: diag max 0.0000 at (j,i)=[6, 4]; off-diag max 3.11e-06 at {'j': 6, 'i': 4, 'm': 6, 'b': 10}; uniform chord max 0.0000; copies with |C|>0.99: []
+wrote exact4 0.08 GB 2398s
+exit 0

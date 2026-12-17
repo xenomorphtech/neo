@@ -1,0 +1,782 @@
+{
+ "meta": {
+  "date": "2026-12-17 11:48",
+  "note": "BIP-340 words are big-endian: integer bit b of d sits in block-1 word (255-b)//32, bit (255-b)%32 (from the word's LSB).  A tweak 2^b is confined to word 7 iff b < 32."
+ },
+ "rows": [
+  {
+   "delta": "2^31",
+   "mode": "uniform key",
+   "R": 1,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^31",
+   "mode": "uniform key",
+   "R": 2,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^31",
+   "mode": "uniform key",
+   "R": 3,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^31",
+   "mode": "uniform key",
+   "R": 4,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^31",
+   "mode": "uniform key",
+   "R": 6,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^31",
+   "mode": "uniform key",
+   "R": 7,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^31",
+   "mode": "uniform key",
+   "R": 8,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^31",
+   "mode": "uniform key",
+   "R": 64,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^0",
+   "mode": "uniform key",
+   "R": 1,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^0",
+   "mode": "uniform key",
+   "R": 2,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^0",
+   "mode": "uniform key",
+   "R": 3,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^0",
+   "mode": "uniform key",
+   "R": 4,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^0",
+   "mode": "uniform key",
+   "R": 6,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^0",
+   "mode": "uniform key",
+   "R": 7,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^0",
+   "mode": "uniform key",
+   "R": 8,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^0",
+   "mode": "uniform key",
+   "R": 64,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^32",
+   "mode": "uniform key",
+   "R": 1,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^32",
+   "mode": "uniform key",
+   "R": 2,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^32",
+   "mode": "uniform key",
+   "R": 3,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^32",
+   "mode": "uniform key",
+   "R": 4,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^32",
+   "mode": "uniform key",
+   "R": 6,
+   "identical_nonces": 1000,
+   "k_diff_support": 1,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^32",
+   "mode": "uniform key",
+   "R": 7,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^32",
+   "mode": "uniform key",
+   "R": 8,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^32",
+   "mode": "uniform key",
+   "R": 64,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^224",
+   "mode": "small key (< 2^250), model experiment",
+   "R": 1,
+   "identical_nonces": 0,
+   "k_diff_support": 970,
+   "SGD": {
+    "1": 30,
+    "-1": 35
+   },
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 65,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 65,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^224",
+   "mode": "small key (< 2^250), model experiment",
+   "R": 2,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^224",
+   "mode": "small key (< 2^250), model experiment",
+   "R": 3,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^224",
+   "mode": "small key (< 2^250), model experiment",
+   "R": 64,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^255",
+   "mode": "small key (< 2^250), model experiment",
+   "R": 1,
+   "identical_nonces": 0,
+   "k_diff_support": 728,
+   "SGD": {
+    "1": 272,
+    "-1": 207
+   },
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 80,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 80,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^255",
+   "mode": "small key (< 2^250), model experiment",
+   "R": 2,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^255",
+   "mode": "small key (< 2^250), model experiment",
+   "R": 3,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  },
+  {
+   "delta": "2^255",
+   "mode": "small key (< 2^250), model experiment",
+   "R": 64,
+   "identical_nonces": 0,
+   "k_diff_support": 1000,
+   "SGD": {},
+   "SGR_nonzero_beta_hits": 0,
+   "PRc_one_key_formula": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PR_related_two_key": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   },
+   "PRh": {
+    "candidates": 0,
+    "recovered": 0,
+    "d_recovered": null
+   }
+  }
+ ]
+}

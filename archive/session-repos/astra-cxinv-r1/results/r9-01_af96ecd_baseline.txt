@@ -1,0 +1,2 @@
+#01 af96ecd wall=5s baseline r9: GPT d=384 L=6 byte tokens, TBS 2^14, DBS 64
+

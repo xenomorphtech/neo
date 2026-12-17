@@ -1,0 +1,12 @@
+[floor] law3.law3: support 704, total count 16777216 (2^24 = 16777216), 0.0s
+[floor] brute force 2^24 states: support 704, 9.2s
+[floor] supports equal: True (same sign); max |brute - law3| over atom counts: 0
+[floor] mode 98304/2^24 = 0.00585938  (-log2 = 7.42)
+[round] law3.law3: support 576, total count 16777216 (2^24 = 16777216), 0.0s
+[round] brute force 2^24 states: support 576, 10.1s
+[round] supports equal: True (same sign); max |brute - law3| over atom counts: 0
+[round] mode 98304/2^24 = 0.00585938  (-log2 = 7.42)
+[u4 floor] sample 2^26: support 4096 (exact 4096); top-1 37366/2^26 = 0.000556797 (exact mode 0.000549316, expected count 36864.0, observed 37366); P2 0.00028006 (exact 0.000280067); 35s
+[u4 round] sample 2^26: support 6272 (exact 6272); top-1 180744/2^26 = 0.0026933 (exact mode 0.00268555, expected count 180224.0, observed 180744); P2 0.000423879 (exact 0.000423983); 36s
+ALL CONSISTENT
+exit=0

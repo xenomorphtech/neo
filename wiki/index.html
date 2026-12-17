@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'none'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Research map · Neo</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="vendor/katex/katex.min.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="graph.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <div id="app">
+    <aside id="sidebar" aria-label="Research navigation">
+      <div class="brandbar">
+        <a href="#/map" class="brand"><img src="mark.svg" width="34" height="34" alt="">Neo<span>Research</span></a>
+        <button class="icon-btn mobile" id="close-nav" aria-label="Close navigation" data-icon="close"></button>
+      </div>
+      <div class="nav-scroll" id="navigation"></div>
+      <div class="side-bottom">
+        <a href="#/about" class="side-link" id="about-link"><span data-icon="info"></span>About this index</a>
+        <span class="rev" id="revision"></span>
+      </div>
+    </aside>
+    <div id="backdrop" hidden></div>
+    <div id="workspace">
+      <header id="topbar">
+        <button type="button" id="open-nav" aria-expanded="false" aria-label="Open navigation" aria-controls="sidebar" class="icon-btn mobile" data-icon="menu"></button>
+        <div role="search" class="searchbox">
+          <span data-icon="search"></span>
+          <input id="query" type="search" aria-label="Search research" placeholder="Search notes, theorems, files…" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <kbd id="search-hotkey">/</kbd>
+          <button id="clear-search" class="icon-btn" aria-label="Clear search" data-icon="close" hidden></button>
+        </div>
+        <div class="tools">
+          <button id="guide" class="text-btn" aria-label="Search help"><span data-icon="help"></span><span>Search help</span></button>
+          <button class="icon-btn" id="theme" aria-label="Switch theme" data-icon="moon"></button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <p class="loading">Opening the research index…</p>
+        <noscript><p>Enable JavaScript to explore this local index, or use <a href="index.json">the research graph</a> and <a href="coverage.json">coverage data</a>.</p></noscript>
+      </main>
+    </div>
+  </div>
+  <dialog id="help" aria-labelledby="help-heading"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,361 @@
+{
+  "u": 4,
+  "r": 3,
+  "seed": 20261216,
+  "blocks": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      8,
+      8,
+      2,
+      0,
+      14,
+      15,
+      6,
+      9,
+      5,
+      3,
+      4,
+      10,
+      14,
+      6,
+      1,
+      15
+    ]
+  ],
+  "proof": "After injection the state is uniform. Absorb the first following round constant into its entering h; the final round constant cancels from the offset. If q changes sign, exchange the two paired evaluations, reflecting every offset. This is a bijection of all states.",
+  "caveat": "At u=4 the truncated padding length is zero, so default and zero-except-word-j blocks are identical.",
+  "rows": [
+    {
+      "scale": "floor",
+      "b": 0,
+      "q_by_block": [
+        1,
+        1,
+        15
+      ],
+      "pairs": [
+        {
+          "blocks": [
+            0,
+            1
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            0,
+            2
+          ],
+          "total_variation": 1.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            1,
+            2
+          ],
+          "total_variation": 1.0,
+          "method": "exact via bijection"
+        }
+      ],
+      "pointwise_bijection_checks": 4096,
+      "method": "exact via bijection"
+    },
+    {
+      "scale": "floor",
+      "b": 1,
+      "q_by_block": [
+        2,
+        2,
+        2
+      ],
+      "pairs": [
+        {
+          "blocks": [
+            0,
+            1
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            0,
+            2
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            1,
+            2
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        }
+      ],
+      "pointwise_bijection_checks": 4096,
+      "method": "exact via bijection"
+    },
+    {
+      "scale": "floor",
+      "b": 2,
+      "q_by_block": [
+        4,
+        4,
+        12
+      ],
+      "pairs": [
+        {
+          "blocks": [
+            0,
+            1
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            0,
+            2
+          ],
+          "total_variation": 1.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            1,
+            2
+          ],
+          "total_variation": 1.0,
+          "method": "exact via bijection"
+        }
+      ],
+      "pointwise_bijection_checks": 4096,
+      "method": "exact via bijection"
+    },
+    {
+      "scale": "floor",
+      "b": 3,
+      "q_by_block": [
+        8,
+        8,
+        8
+      ],
+      "pairs": [
+        {
+          "blocks": [
+            0,
+            1
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            0,
+            2
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            1,
+            2
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        }
+      ],
+      "pointwise_bijection_checks": 4096,
+      "method": "exact via bijection"
+    },
+    {
+      "scale": "round",
+      "b": 0,
+      "q_by_block": [
+        1,
+        1,
+        15
+      ],
+      "pairs": [
+        {
+          "blocks": [
+            0,
+            1
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            0,
+            2
+          ],
+          "total_variation": 1.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            1,
+            2
+          ],
+          "total_variation": 1.0,
+          "method": "exact via bijection"
+        }
+      ],
+      "pointwise_bijection_checks": 4096,
+      "method": "exact via bijection"
+    },
+    {
+      "scale": "round",
+      "b": 1,
+      "q_by_block": [
+        2,
+        2,
+        2
+      ],
+      "pairs": [
+        {
+          "blocks": [
+            0,
+            1
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            0,
+            2
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            1,
+            2
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        }
+      ],
+      "pointwise_bijection_checks": 4096,
+      "method": "exact via bijection"
+    },
+    {
+      "scale": "round",
+      "b": 2,
+      "q_by_block": [
+        4,
+        4,
+        12
+      ],
+      "pairs": [
+        {
+          "blocks": [
+            0,
+            1
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            0,
+            2
+          ],
+          "total_variation": 1.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            1,
+            2
+          ],
+          "total_variation": 1.0,
+          "method": "exact via bijection"
+        }
+      ],
+      "pointwise_bijection_checks": 4096,
+      "method": "exact via bijection"
+    },
+    {
+      "scale": "round",
+      "b": 3,
+      "q_by_block": [
+        8,
+        8,
+        8
+      ],
+      "pairs": [
+        {
+          "blocks": [
+            0,
+            1
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            0,
+            2
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        },
+        {
+          "blocks": [
+            1,
+            2
+          ],
+          "total_variation": 0.0,
+          "method": "exact via bijection"
+        }
+      ],
+      "pointwise_bijection_checks": 4096,
+      "method": "exact via bijection"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+8f98a13 Sweep v2 complete (410 tasks): floors in active rounds; summary
+fbb95dd Fix resume index (seed is t[4]); deduplicate rows from the un-skipped rerun
+791c4bc sweep v2: resume (skip task keys already in the output file) after an external SIGTERM
+d82f1e2 Sweep v2: fixed injection word (j=0 top/low1, j=4 index-byte bit), r = total rounds, active_rounds recorded; smoke anchors verified
+d335aee Withdraw sweep v1: injection word pinned at a fixed distance from the end, so every cell measured 1-3 active rounds regardless of r (rows kept for the record, DO NOT USE)
+d089244 Coordinator: sweep summariser
+4597e8b Coordinator: classifier sweep on real-map pairs vs independent pairs (the measurement the delegated session declined); anchors verified at u=8, r<=3
+3cf6bdc Record five-seed null calibration and reference self-check
+aa7331e Add independent-output null calibration harness

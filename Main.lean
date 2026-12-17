@@ -10,7 +10,9 @@ def summary : List String :=
    "T6  fixed_mask_uniform           : constant mask still gives a uniform nonce in the ROM",
    "T7  adversarial_mask_breaks_...  : with mask chosen from the table, Indep FAILS (width 2)",
    "T8  nonce_residue_prob/tv_eq     : law of int(rand) mod n, TV = r(n-r)/(n 2^256)",
-   "    tv_bounds                    : 1.27·2^-128 < TV < 1.28·2^-128 (kernel decide)"]
+   "    tv_bounds                    : 1.27·2^-128 < TV < 1.28·2^-128 (kernel decide)",
+   "D7.4 Parity.conditional_law       : after rejection each selected pair has mass 2/D or 3/D",
+   "     Parity.tv_drop               : canonical TV decreases by B²/(2HD) after pairing"]
 
 def main : IO Unit :=
   for s in summary do

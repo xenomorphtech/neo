@@ -1,0 +1,11 @@
+fcbd284 Coordinator: independent exhaustive check at u=3 (law3 == brute force atom-for-atom) and u=4 sampled check
+8b460de Record exact three-round mode, support and repeat probability and all small-width counts
+274a6b9 Document exact pair and support recurrences, classify projections and test all small XOR changes
+9f3a877 Expose exact offset queries and assemble the joint statistics and small probability tables
+429f6a3 Count equal output pairs exactly with a memoized carry recurrence
+2efd045 Verify the complete four-bit sweep and add exact support counting and collision bounds
+2850e01 Prove the conditional carry mixture and prefix certificate with explicit sign convention
+ad06aa3 Certify modal mass using an exact prefix search over independent pivot bits
+aa6183c Factor conditioned three-round offsets into affine carry mixtures and verify joint class tables
+63adc4e Derive signed counts by binary elimination and check fixture statistics and projection inverses
+8ee6b5c Batch every four-bit state through paired reference rounds for both scalings

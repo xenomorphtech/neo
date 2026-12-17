@@ -1,0 +1,8 @@
+ccb87d4 Document experiment conventions, TV tables, sampling limits and finite law equivalence
+1452b4f Check free-state classes in the reference round and measure paired M changes
+c19bca9 Separate modular inversion conventions and count endpoint-corrected first-word masses
+1c64aef Derive the marked borrow transfer and distinguish the two signed offsets
+60178ea Record exact laws and seeded width-32 measurements with sparse-sample diagnostics
+7f5d8ad Enumerate read-word classes and tabulate exact pair laws and TV comparisons
+f99d81b Count borrow paths and verify signed, modular and triangular laws exhaustively
+bf69d51 Derive signed changes, conditional read-word laws and state averaging

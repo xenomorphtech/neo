@@ -1,0 +1,8 @@
+[real] msg u=8 R= 4 emb     seed=0 N=8388608 max=1.0000 z=362.0 | w0(r4):1.000 w1(r3):1.000 w2(r2):1.000 | gen 28s train 387s
+[real] msg u=8 R= 5 emb     seed=0 N=8388608 max=0.9944 z=358.0 | w0(r5):0.994 w1(r4):0.990 w2(r3):0.969 | gen 28s train 387s
+[real] msg u=8 R= 6 emb     seed=0 N=8388608 max=0.9631 z=335.3 | w0(r6):0.963 w1(r5):0.656 w2(r4):0.584 | gen 31s train 387s
+[real] msg u=8 R= 7 emb     seed=0 N=8388608 max=0.5141 z= 10.2 | w0(r7):0.514 w1(r6):0.513 w2(r5):0.508 | gen 30s train 387s
+[real] msg u=8 R= 8 emb     seed=0 N=8388608 max=0.5035 z=  2.5 | w0(r8):0.504 w1(r7):0.503 w2(r6):0.502 | gen 30s train 388s
+[real] msg u=8 R=12 emb     seed=0 N=8388608 max=0.5027 z=  2.0 | w0(r12):0.502 w1(r11):0.503 w2(r10):0.501 | gen 30s train 387s
+[real] msg u=8 R=64 emb     seed=0 N=8388608 max=0.5030 z=  2.2 | w0(r64):0.503 w1(r63):0.502 w2(r62):0.503 | gen 74s train 387s
+B DONE

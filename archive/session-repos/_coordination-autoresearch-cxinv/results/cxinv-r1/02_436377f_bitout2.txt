@@ -1,0 +1,17 @@
+#02 436377f wall=398s r1: BitOutGPT v2 (query/value positions per bit, no leak; per-bit CE), DBS 32 TBS 2^13 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0039 word_exact_rate=0.0000 num_steps=2317
+val_bpb:          8.000004
+rounds:           1
+valid_rate:       0.000000
+exact_rate:       0.000000
+word_true_rate:   0.000000
+bpb_w0:           8.000004
+byte_acc:         0.003857
+word_exact_rate:  0.000000
+wordexact_w0:     0.000000
+training_seconds: 300.1
+total_seconds:    394.8
+peak_vram_mb:     541.6
+total_tokens_M:   19.0
+num_steps:        2317
+num_params_M:     11.0
+depth:            6

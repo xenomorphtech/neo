@@ -1,0 +1,8 @@
+{
+  "status": "OK",
+  "scalar_pair_checks": 612,
+  "histogram_overflow": "OK",
+  "scalar_authority": "arxw.ARX.compress; feedforward included explicitly",
+  "packing": "word 0 most significant",
+  "indices": "0 and 1 << floor(3*u/4)"
+}

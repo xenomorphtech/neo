@@ -1,0 +1,24 @@
+{
+  "note": "Sampled counts at width 32 for the two-active-round law (top bit of the penultimate evaluated schedule word). Read these in code; never hand-type an expected value.",
+  "base_block": "padding-shaped: [0]*8 + [0x80000000] + [0]*6 + [256]",
+  "rows_e1search": {
+    "sample_size": 1048576,
+    "beam_selected_offset_hex": ["22140240", "80000000", "00000000", "00000000", "02100040", "80000000", "00000000", "00000000"],
+    "rows": [
+      {"R": 5, "injection_word": 3, "byte": 12, "bit": 7, "observed_count": 4042, "expected_under_law": 4096},
+      {"R": 9, "injection_word": 7, "byte": 28, "bit": 7, "observed_count": 4150, "expected_under_law": 4096},
+      {"R": 17, "injection_word": 15, "byte": 60, "bit": 7, "observed_count": 4000, "expected_under_law": 4096}
+    ]
+  },
+  "rows_coordinator_probe": {
+    "sample_size": 262144,
+    "note": "all 256 offsets equiprobable; the modal value is noise. Support and the top-1 fraction are the check.",
+    "rows": [
+      {"R": 3, "injection_word": 1, "support": 256, "top1_count": 1117},
+      {"R": 5, "injection_word": 3, "support": 256, "top1_count": 1116},
+      {"R": 9, "injection_word": 7, "support": 256, "top1_count": 1104}
+    ],
+    "word_structure": {"a_distinct": 128, "e_distinct": 16, "t1_distinct": 16, "t2_distinct": 16, "Sigma1_distinct": 8, "Sigma0_distinct": 8, "Ch_offsets": [0, 2147483648], "Maj_offsets": [0, 2147483648]}
+  },
+  "three_active_rounds_sampled_bound": {"source": "e1-search, low bit of byte 13 injected at round 4, 2^20 states", "observed": 0, "bound": "p < 2^-18.4 (95%)"}
+}

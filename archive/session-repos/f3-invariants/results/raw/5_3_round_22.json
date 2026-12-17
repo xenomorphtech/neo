@@ -1,0 +1,18 @@
+{
+  "columns_without_constant": 10700,
+  "equations_used": 21912,
+  "rank": 10700,
+  "augmented_rank": 10701,
+  "dimension_beyond_constants": 0,
+  "anti_consistent": false,
+  "basis": [],
+  "anti_particular": null,
+  "u": 5,
+  "d": 3,
+  "object": "round",
+  "constant": 22,
+  "seed": 20261216,
+  "seconds": 17.091,
+  "exact": true,
+  "certificate": "full column rank witness"
+}

@@ -1,0 +1,23 @@
+#04 30831b0 wall=415s r4: bit-factorised embedding + factorised bit head valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0039 word_exact_rate=0.0000 num_steps=1580
+val_bpb:          8.000000
+rounds:           4
+valid_rate:       0.000000
+exact_rate:       0.000000
+word_true_rate:   0.000000
+bpb_w0:           8.000000
+bpb_w1:           8.000000
+bpb_w2:           8.000000
+bpb_w3:           8.000000
+byte_acc:         0.003882
+word_exact_rate:  0.000000
+wordexact_w0:     0.000000
+wordexact_w1:     0.000000
+wordexact_w2:     0.000000
+wordexact_w3:     0.000000
+training_seconds: 300.0
+total_seconds:    410.3
+peak_vram_mb:     712.3
+total_tokens_M:   25.9
+num_steps:        1580
+num_params_M:     10.9
+depth:            6

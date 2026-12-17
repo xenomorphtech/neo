@@ -1,0 +1,29 @@
+5b02f27 Coordinator note addendum: u=4 R=64 confirms the random-composition occupancy law at a second width
+4fc206f Aggregate u=4 with the exact R=64 row; re-render RESULTS.md/REPORT.md
+26dece0 Exact u=4, R=64 row (all 2^32 secrets; three dense histograms; run under 16 GB scope)
+8440b62 Seeded independent-table reference at u=4 (dense 2^32 histogram, run under 16 GB scope)
+46dd6a2 Coordinator note: u=3 full-round tables = occupancy law of a random 3-fold DM composition (support 0.374, P2 4x, entropy deficit 1.73 all match)
+db24261 Reference check, RESULTS.md and REPORT.md (coordinator finish after OOM at u4 R64)
+ebcefd5 Complete width 3/4/5 measurement tables (u4 R=64 omitted: memory)
+06251fa Record width 5 rounds 64 sampled measurements
+41bcfe7 Record width 5 rounds 8 sampled measurements
+25eebd8 Record width 5 rounds 6 sampled measurements
+5a96023 Honor continuation round budget without recomputing saved tables
+7d3e21f Continuation brief after two client-side interruptions
+a37585f Record width 4 rounds 6 measurements
+a162bfb Record width 4 rounds 5 measurements
+36dae42 Allow measurement suite to resume completed widths
+169dc79 Complete width 3 tables and validated batched measurement engine
+d728426 Record width 3 rounds 64 measurements
+3e088a9 Record width 3 rounds 48 measurements
+dd18bad Record width 3 rounds 32 measurements
+abdc793 Record width 3 rounds 24 measurements
+1572ec4 Record width 3 rounds 16 measurements
+a091708 Record width 3 rounds 12 measurements
+014ecea Record width 3 rounds 10 measurements
+02b4550 Record width 3 rounds 8 measurements
+7911c7a Record width 3 rounds 7 measurements
+c302fda Record width 3 rounds 6 measurements
+4dc6f12 Record width 3 rounds 5 measurements
+81f312a Record width 3 rounds 4 measurements
+7fd45eb Add scalar four-block layout and geometry checks

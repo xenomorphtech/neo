@@ -1,0 +1,23 @@
+#05 5878f3e wall=373s r4: TOTAL_BATCH_SIZE 2^13 (2x optimizer steps per run) valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0040 word_exact_rate=0.0000 num_steps=4866
+val_bpb:          8.000862
+rounds:           4
+valid_rate:       0.000000
+exact_rate:       0.000000
+word_true_rate:   0.000000
+bpb_w0:           8.000790
+bpb_w1:           8.000958
+bpb_w2:           8.000931
+bpb_w3:           8.000767
+byte_acc:         0.004010
+word_exact_rate:  0.000000
+wordexact_w0:     0.000000
+wordexact_w1:     0.000000
+wordexact_w2:     0.000000
+wordexact_w3:     0.000000
+training_seconds: 300.0
+total_seconds:    368.0
+peak_vram_mb:     586.1
+total_tokens_M:   39.9
+num_steps:        4866
+num_params_M:     11.1
+depth:            6

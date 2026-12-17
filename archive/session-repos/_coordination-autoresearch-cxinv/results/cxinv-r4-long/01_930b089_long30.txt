@@ -1,0 +1,23 @@
+#01 930b089 wall=1898s LONG RUN 30 min: aligned columns + E-register auxiliary (astra #2+#3), depth 16, R=4 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0040 word_exact_rate=0.0000 num_steps=21301
+val_bpb:          8.000026
+rounds:           4
+valid_rate:       0.000000
+exact_rate:       0.000000
+word_true_rate:   0.000000
+bpb_w0:           8.000002
+bpb_w1:           8.000003
+bpb_w2:           8.000020
+bpb_w3:           8.000076
+byte_acc:         0.003976
+word_exact_rate:  0.000000
+wordexact_w0:     0.000000
+wordexact_w1:     0.000000
+wordexact_w2:     0.000000
+wordexact_w3:     0.000000
+training_seconds: 1800.1
+total_seconds:    1895.4
+peak_vram_mb:     1179.3
+total_tokens_M:   349.0
+num_steps:        21301
+num_params_M:     19.7
+depth:            16

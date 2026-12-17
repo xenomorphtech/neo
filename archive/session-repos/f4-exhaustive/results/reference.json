@@ -1,0 +1,129 @@
+{
+  "u": 4,
+  "seed": 20262116,
+  "generator": "numpy PCG64; interleaved pairs of uniform packed words in increasing secret order",
+  "entries": 4294967296,
+  "classification": "exact for the fixed seeded tables",
+  "identical_table_offset": {
+    "domain": 4294967296,
+    "observations": 4294967296,
+    "support": 1,
+    "top_count": 4294967296,
+    "top_mass": 1.0,
+    "top_key": 0,
+    "P2_numerator": 18446744073709551616,
+    "P2_denominator": 18446744073709551616,
+    "P2": 1.0,
+    "neg_log2_P2": -0.0,
+    "entropy_bits": -0.0,
+    "equal_output_count": 4294967296,
+    "total_variation_from_uniform": 0.9999999997671694,
+    "TV_numerator": 4294967295,
+    "TV_denominator": 4294967296,
+    "count_spectrum": [
+      [
+        0,
+        4294967295
+      ],
+      [
+        4294967296,
+        1
+      ]
+    ],
+    "top_words": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "independent_table_offset": {
+    "domain": 4294967296,
+    "observations": 4294967296,
+    "support": 2714982759,
+    "top_count": 12,
+    "top_mass": 2.7939677238464355e-09,
+    "top_key": 978823748,
+    "P2_numerator": 8589725280,
+    "P2_denominator": 18446744073709551616,
+    "P2": 4.656499404814829e-10,
+    "neg_log2_P2": 31.00003515475704,
+    "entropy_bits": 31.172784462662325,
+    "equal_output_count": 0,
+    "total_variation_from_uniform": 0.3678688167128712,
+    "TV_numerator": 1579984537,
+    "TV_denominator": 4294967296,
+    "count_spectrum": [
+      [
+        0,
+        1579984537
+      ],
+      [
+        1,
+        1580085659
+      ],
+      [
+        2,
+        790027045
+      ],
+      [
+        3,
+        263324409
+      ],
+      [
+        4,
+        65830387
+      ],
+      [
+        5,
+        13165064
+      ],
+      [
+        6,
+        2193209
+      ],
+      [
+        7,
+        312985
+      ],
+      [
+        8,
+        39212
+      ],
+      [
+        9,
+        4325
+      ],
+      [
+        10,
+        424
+      ],
+      [
+        11,
+        38
+      ],
+      [
+        12,
+        2
+      ]
+    ],
+    "top_words": [
+      3,
+      10,
+      5,
+      7,
+      10,
+      10,
+      4,
+      4
+    ]
+  },
+  "ensemble_law": "For two independent random tables each fixed-secret offset is uniform. For a fixed realized table pair, the secret-indexed histogram fluctuates and is not exactly uniform.",
+  "expected_independent_support": 2714937127.481839,
+  "expected_independent_P2": 4.6566128725352915e-10,
+  "wall_seconds": 490.2174487730081
+}

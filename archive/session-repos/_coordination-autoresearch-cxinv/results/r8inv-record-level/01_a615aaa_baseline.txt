@@ -1,0 +1,2 @@
+#01 a615aaa wall=12s baseline: nanochat GPT d=384 L=6 bytes, TBS 2^14, DBS 64
+

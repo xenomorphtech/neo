@@ -1,0 +1,2 @@
+#03 166f259 wall=3s r8: AlignedGPT (astra #2) bit-aligned columns + rotated wires, full attention, bit-product readout, AdamW recipe; 10xd192 B128
+

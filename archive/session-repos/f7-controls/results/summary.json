@@ -1,0 +1,2070 @@
+{
+  "classification": {
+    "s1.bit_bias": {
+      "firing_rounds": {
+        "A": [
+          5,
+          16,
+          24,
+          48
+        ],
+        "B": [
+          12
+        ],
+        "C": [
+          4,
+          12,
+          32
+        ],
+        "C-expand": [
+          32
+        ],
+        "D": [
+          12
+        ]
+      },
+      "label": "layout-specific",
+      "shared_ABC_rounds": []
+    },
+    "s2.byte_chi2": {
+      "firing_rounds": {
+        "A": [],
+        "B": [],
+        "C": [],
+        "C-expand": [],
+        "D": []
+      },
+      "label": "does not fire",
+      "shared_ABC_rounds": []
+    },
+    "s3.and_balance": {
+      "firing_rounds": {
+        "A": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ],
+        "B": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          48
+        ],
+        "C": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          48,
+          64
+        ],
+        "C-expand": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          32,
+          64
+        ],
+        "D": [
+          1,
+          2,
+          3,
+          9
+        ]
+      },
+      "label": "transfers",
+      "shared_ABC_rounds": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ]
+    },
+    "s3.offset_bias": {
+      "firing_rounds": {
+        "A": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ],
+        "B": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12
+        ],
+        "C": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ],
+        "C-expand": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12
+        ],
+        "D": [
+          1,
+          2
+        ]
+      },
+      "label": "transfers",
+      "shared_ABC_rounds": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ]
+    },
+    "s3.xor_bias": {
+      "firing_rounds": {
+        "A": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ],
+        "B": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12
+        ],
+        "C": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          64
+        ],
+        "C-expand": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12,
+          32
+        ],
+        "D": [
+          1,
+          2,
+          3
+        ]
+      },
+      "label": "transfers",
+      "shared_ABC_rounds": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10
+      ]
+    },
+    "s3.xor_modal": {
+      "firing_rounds": {
+        "A": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "B": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12
+        ],
+        "C": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "C-expand": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          12
+        ],
+        "D": [
+          1
+        ]
+      },
+      "label": "transfers",
+      "shared_ABC_rounds": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "s4.and_balance": {
+      "firing_rounds": {
+        "A": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          32
+        ],
+        "B": [
+          2,
+          3,
+          16
+        ],
+        "C": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          32
+        ],
+        "C-expand": [
+          2,
+          3,
+          32,
+          64
+        ],
+        "D": [
+          1
+        ]
+      },
+      "label": "transfers",
+      "shared_ABC_rounds": [
+        2,
+        3
+      ]
+    },
+    "s4.offset_bias": {
+      "firing_rounds": {
+        "A": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "B": [
+          2,
+          3
+        ],
+        "C": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "C-expand": [
+          2,
+          3,
+          64
+        ],
+        "D": [
+          1
+        ]
+      },
+      "label": "transfers",
+      "shared_ABC_rounds": [
+        2,
+        3
+      ]
+    },
+    "s4.xor_bias": {
+      "firing_rounds": {
+        "A": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10
+        ],
+        "B": [
+          2,
+          3,
+          8,
+          48
+        ],
+        "C": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "C-expand": [
+          2,
+          3,
+          10
+        ],
+        "D": [
+          1
+        ]
+      },
+      "label": "transfers",
+      "shared_ABC_rounds": [
+        2,
+        3,
+        8
+      ]
+    },
+    "s4.xor_modal": {
+      "firing_rounds": {
+        "A": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "B": [],
+        "C": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "C-expand": [],
+        "D": []
+      },
+      "label": "layout-specific",
+      "shared_ABC_rounds": []
+    }
+  },
+  "d_mapping": [
+    {
+      "actual_common": 3,
+      "own": 1,
+      "requested_common": 2
+    },
+    {
+      "actual_common": 3,
+      "own": 1,
+      "requested_common": 3
+    },
+    {
+      "actual_common": 5,
+      "own": 2,
+      "requested_common": 4
+    },
+    {
+      "actual_common": 5,
+      "own": 2,
+      "requested_common": 5
+    },
+    {
+      "actual_common": 5,
+      "own": 2,
+      "requested_common": 6
+    },
+    {
+      "actual_common": 8,
+      "own": 3,
+      "requested_common": 7
+    },
+    {
+      "actual_common": 8,
+      "own": 3,
+      "requested_common": 8
+    },
+    {
+      "actual_common": 11,
+      "own": 4,
+      "requested_common": 10
+    },
+    {
+      "actual_common": 11,
+      "own": 4,
+      "requested_common": 12
+    },
+    {
+      "actual_common": 16,
+      "own": 6,
+      "requested_common": 16
+    },
+    {
+      "actual_common": 24,
+      "own": 9,
+      "requested_common": 24
+    },
+    {
+      "actual_common": 32,
+      "own": 12,
+      "requested_common": 32
+    },
+    {
+      "actual_common": 48,
+      "own": 18,
+      "requested_common": 48
+    },
+    {
+      "actual_common": 64,
+      "own": 24,
+      "requested_common": 64
+    }
+  ],
+  "floors": {
+    "s1.bit_bias": {
+      "A": {
+        "common": 48,
+        "own": 48
+      },
+      "B": {
+        "common": 12,
+        "own": 12
+      },
+      "C": {
+        "common": 32,
+        "own": 32
+      },
+      "C-expand": {
+        "common": 32,
+        "own": 32
+      },
+      "D": {
+        "common": 32,
+        "own": 12
+      }
+    },
+    "s2.byte_chi2": {
+      "A": null,
+      "B": null,
+      "C": null,
+      "C-expand": null,
+      "D": null
+    },
+    "s3.and_balance": {
+      "A": {
+        "common": 10,
+        "own": 10
+      },
+      "B": {
+        "common": 48,
+        "own": 48
+      },
+      "C": {
+        "common": 64,
+        "own": 64
+      },
+      "C-expand": {
+        "common": 64,
+        "own": 64
+      },
+      "D": {
+        "common": 24,
+        "own": 9
+      }
+    },
+    "s3.offset_bias": {
+      "A": {
+        "common": 10,
+        "own": 10
+      },
+      "B": {
+        "common": 12,
+        "own": 12
+      },
+      "C": {
+        "common": 10,
+        "own": 10
+      },
+      "C-expand": {
+        "common": 12,
+        "own": 12
+      },
+      "D": {
+        "common": 5,
+        "own": 2
+      }
+    },
+    "s3.xor_bias": {
+      "A": {
+        "common": 10,
+        "own": 10
+      },
+      "B": {
+        "common": 12,
+        "own": 12
+      },
+      "C": {
+        "common": 64,
+        "own": 64
+      },
+      "C-expand": {
+        "common": 32,
+        "own": 32
+      },
+      "D": {
+        "common": 8,
+        "own": 3
+      }
+    },
+    "s3.xor_modal": {
+      "A": {
+        "common": 6,
+        "own": 6
+      },
+      "B": {
+        "common": 12,
+        "own": 12
+      },
+      "C": {
+        "common": 6,
+        "own": 6
+      },
+      "C-expand": {
+        "common": 12,
+        "own": 12
+      },
+      "D": {
+        "common": 3,
+        "own": 1
+      }
+    },
+    "s4.and_balance": {
+      "A": {
+        "common": 32,
+        "own": 32
+      },
+      "B": {
+        "common": 16,
+        "own": 16
+      },
+      "C": {
+        "common": 32,
+        "own": 32
+      },
+      "C-expand": {
+        "common": 64,
+        "own": 64
+      },
+      "D": {
+        "common": 3,
+        "own": 1
+      }
+    },
+    "s4.offset_bias": {
+      "A": {
+        "common": 8,
+        "own": 8
+      },
+      "B": {
+        "common": 3,
+        "own": 3
+      },
+      "C": {
+        "common": 8,
+        "own": 8
+      },
+      "C-expand": {
+        "common": 64,
+        "own": 64
+      },
+      "D": {
+        "common": 3,
+        "own": 1
+      }
+    },
+    "s4.xor_bias": {
+      "A": {
+        "common": 10,
+        "own": 10
+      },
+      "B": {
+        "common": 48,
+        "own": 48
+      },
+      "C": {
+        "common": 8,
+        "own": 8
+      },
+      "C-expand": {
+        "common": 10,
+        "own": 10
+      },
+      "D": {
+        "common": 3,
+        "own": 1
+      }
+    },
+    "s4.xor_modal": {
+      "A": {
+        "common": 8,
+        "own": 8
+      },
+      "B": null,
+      "C": {
+        "common": 8,
+        "own": 8
+      },
+      "C-expand": null,
+      "D": null
+    }
+  },
+  "n": 262144,
+  "n4": 16384,
+  "null_round_reuse": true,
+  "primary_rule": "family_wise",
+  "removed_hits": {
+    "core_count": 0,
+    "core_isolated_count": 0,
+    "entries": [
+      {
+        "common_rounds": 4,
+        "construction": "C-expand",
+        "family_wise_cutoff": 4.781181916726589,
+        "isolated": false,
+        "q999": 4.779161190784426,
+        "rounds": 4,
+        "statistic": "s4.and_balance",
+        "value": 4.781181916726589
+      }
+    ],
+    "isolated_definition": "No adjacent sampled grid point in the same construction/statistic also fires under q999.",
+    "supplementary_count": 1
+  },
+  "rules": {
+    "family_wise": {
+      "classification": {
+        "s1.bit_bias": {
+          "firing_rounds": {
+            "A": [
+              5,
+              16,
+              24,
+              48
+            ],
+            "B": [
+              12
+            ],
+            "C": [
+              4,
+              12,
+              32
+            ],
+            "C-expand": [
+              32
+            ],
+            "D": [
+              12
+            ]
+          },
+          "label": "layout-specific",
+          "shared_ABC_rounds": []
+        },
+        "s2.byte_chi2": {
+          "firing_rounds": {
+            "A": [],
+            "B": [],
+            "C": [],
+            "C-expand": [],
+            "D": []
+          },
+          "label": "does not fire",
+          "shared_ABC_rounds": []
+        },
+        "s3.and_balance": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10
+            ],
+            "B": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12,
+              48
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12,
+              48,
+              64
+            ],
+            "C-expand": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12,
+              32,
+              64
+            ],
+            "D": [
+              1,
+              2,
+              3,
+              9
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ]
+        },
+        "s3.offset_bias": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10
+            ],
+            "B": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10
+            ],
+            "C-expand": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12
+            ],
+            "D": [
+              1,
+              2
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ]
+        },
+        "s3.xor_bias": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10
+            ],
+            "B": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              64
+            ],
+            "C-expand": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12,
+              32
+            ],
+            "D": [
+              1,
+              2,
+              3
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ]
+        },
+        "s3.xor_modal": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "B": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "C-expand": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12
+            ],
+            "D": [
+              1
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "s4.and_balance": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              32
+            ],
+            "B": [
+              2,
+              3,
+              16
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              32
+            ],
+            "C-expand": [
+              2,
+              3,
+              32,
+              64
+            ],
+            "D": [
+              1
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3
+          ]
+        },
+        "s4.offset_bias": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "B": [
+              2,
+              3
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "C-expand": [
+              2,
+              3,
+              64
+            ],
+            "D": [
+              1
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3
+          ]
+        },
+        "s4.xor_bias": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10
+            ],
+            "B": [
+              2,
+              3,
+              8,
+              48
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "C-expand": [
+              2,
+              3,
+              10
+            ],
+            "D": [
+              1
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3,
+            8
+          ]
+        },
+        "s4.xor_modal": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "B": [],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "C-expand": [],
+            "D": []
+          },
+          "label": "layout-specific",
+          "shared_ABC_rounds": []
+        }
+      },
+      "floors": {
+        "s1.bit_bias": {
+          "A": {
+            "common": 48,
+            "own": 48
+          },
+          "B": {
+            "common": 12,
+            "own": 12
+          },
+          "C": {
+            "common": 32,
+            "own": 32
+          },
+          "C-expand": {
+            "common": 32,
+            "own": 32
+          },
+          "D": {
+            "common": 32,
+            "own": 12
+          }
+        },
+        "s2.byte_chi2": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "C-expand": null,
+          "D": null
+        },
+        "s3.and_balance": {
+          "A": {
+            "common": 10,
+            "own": 10
+          },
+          "B": {
+            "common": 48,
+            "own": 48
+          },
+          "C": {
+            "common": 64,
+            "own": 64
+          },
+          "C-expand": {
+            "common": 64,
+            "own": 64
+          },
+          "D": {
+            "common": 24,
+            "own": 9
+          }
+        },
+        "s3.offset_bias": {
+          "A": {
+            "common": 10,
+            "own": 10
+          },
+          "B": {
+            "common": 12,
+            "own": 12
+          },
+          "C": {
+            "common": 10,
+            "own": 10
+          },
+          "C-expand": {
+            "common": 12,
+            "own": 12
+          },
+          "D": {
+            "common": 5,
+            "own": 2
+          }
+        },
+        "s3.xor_bias": {
+          "A": {
+            "common": 10,
+            "own": 10
+          },
+          "B": {
+            "common": 12,
+            "own": 12
+          },
+          "C": {
+            "common": 64,
+            "own": 64
+          },
+          "C-expand": {
+            "common": 32,
+            "own": 32
+          },
+          "D": {
+            "common": 8,
+            "own": 3
+          }
+        },
+        "s3.xor_modal": {
+          "A": {
+            "common": 6,
+            "own": 6
+          },
+          "B": {
+            "common": 12,
+            "own": 12
+          },
+          "C": {
+            "common": 6,
+            "own": 6
+          },
+          "C-expand": {
+            "common": 12,
+            "own": 12
+          },
+          "D": {
+            "common": 3,
+            "own": 1
+          }
+        },
+        "s4.and_balance": {
+          "A": {
+            "common": 32,
+            "own": 32
+          },
+          "B": {
+            "common": 16,
+            "own": 16
+          },
+          "C": {
+            "common": 32,
+            "own": 32
+          },
+          "C-expand": {
+            "common": 64,
+            "own": 64
+          },
+          "D": {
+            "common": 3,
+            "own": 1
+          }
+        },
+        "s4.offset_bias": {
+          "A": {
+            "common": 8,
+            "own": 8
+          },
+          "B": {
+            "common": 3,
+            "own": 3
+          },
+          "C": {
+            "common": 8,
+            "own": 8
+          },
+          "C-expand": {
+            "common": 64,
+            "own": 64
+          },
+          "D": {
+            "common": 3,
+            "own": 1
+          }
+        },
+        "s4.xor_bias": {
+          "A": {
+            "common": 10,
+            "own": 10
+          },
+          "B": {
+            "common": 48,
+            "own": 48
+          },
+          "C": {
+            "common": 8,
+            "own": 8
+          },
+          "C-expand": {
+            "common": 10,
+            "own": 10
+          },
+          "D": {
+            "common": 3,
+            "own": 1
+          }
+        },
+        "s4.xor_modal": {
+          "A": {
+            "common": 8,
+            "own": 8
+          },
+          "B": null,
+          "C": {
+            "common": 8,
+            "own": 8
+          },
+          "C-expand": null,
+          "D": null
+        }
+      },
+      "thresholds": {
+        "s1.bit_bias": 3.6171875,
+        "s2.byte_chi2": 344.994140625,
+        "s3.and_balance": 3.283679656015997,
+        "s3.offset_bias": 3.8203125,
+        "s3.xor_bias": 3.65625,
+        "s3.xor_modal": 1.0,
+        "s4.and_balance": 4.781181916726589,
+        "s4.offset_bias": 3.5625,
+        "s4.xor_bias": 3.703125,
+        "s4.xor_modal": 1.0
+      }
+    },
+    "q999": {
+      "classification": {
+        "s1.bit_bias": {
+          "firing_rounds": {
+            "A": [
+              5,
+              16,
+              24,
+              48
+            ],
+            "B": [
+              12
+            ],
+            "C": [
+              4,
+              12,
+              32
+            ],
+            "C-expand": [
+              32
+            ],
+            "D": [
+              12
+            ]
+          },
+          "label": "layout-specific",
+          "shared_ABC_rounds": []
+        },
+        "s2.byte_chi2": {
+          "firing_rounds": {
+            "A": [],
+            "B": [],
+            "C": [],
+            "C-expand": [],
+            "D": []
+          },
+          "label": "does not fire",
+          "shared_ABC_rounds": []
+        },
+        "s3.and_balance": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10
+            ],
+            "B": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12,
+              48
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12,
+              48,
+              64
+            ],
+            "C-expand": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12,
+              32,
+              64
+            ],
+            "D": [
+              1,
+              2,
+              3,
+              9
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ]
+        },
+        "s3.offset_bias": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10
+            ],
+            "B": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10
+            ],
+            "C-expand": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12
+            ],
+            "D": [
+              1,
+              2
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ]
+        },
+        "s3.xor_bias": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10
+            ],
+            "B": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              64
+            ],
+            "C-expand": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12,
+              32
+            ],
+            "D": [
+              1,
+              2,
+              3
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10
+          ]
+        },
+        "s3.xor_modal": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "B": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "C-expand": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10,
+              12
+            ],
+            "D": [
+              1
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "s4.and_balance": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              32
+            ],
+            "B": [
+              2,
+              3,
+              16
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              32
+            ],
+            "C-expand": [
+              2,
+              3,
+              4,
+              32,
+              64
+            ],
+            "D": [
+              1
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3
+          ]
+        },
+        "s4.offset_bias": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "B": [
+              2,
+              3
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "C-expand": [
+              2,
+              3,
+              64
+            ],
+            "D": [
+              1
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3
+          ]
+        },
+        "s4.xor_bias": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              10
+            ],
+            "B": [
+              2,
+              3,
+              8,
+              48
+            ],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "C-expand": [
+              2,
+              3,
+              10
+            ],
+            "D": [
+              1
+            ]
+          },
+          "label": "transfers",
+          "shared_ABC_rounds": [
+            2,
+            3,
+            8
+          ]
+        },
+        "s4.xor_modal": {
+          "firing_rounds": {
+            "A": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "B": [],
+            "C": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "C-expand": [],
+            "D": []
+          },
+          "label": "layout-specific",
+          "shared_ABC_rounds": []
+        }
+      },
+      "floors": {
+        "s1.bit_bias": {
+          "A": {
+            "common": 48,
+            "own": 48
+          },
+          "B": {
+            "common": 12,
+            "own": 12
+          },
+          "C": {
+            "common": 32,
+            "own": 32
+          },
+          "C-expand": {
+            "common": 32,
+            "own": 32
+          },
+          "D": {
+            "common": 32,
+            "own": 12
+          }
+        },
+        "s2.byte_chi2": {
+          "A": null,
+          "B": null,
+          "C": null,
+          "C-expand": null,
+          "D": null
+        },
+        "s3.and_balance": {
+          "A": {
+            "common": 10,
+            "own": 10
+          },
+          "B": {
+            "common": 48,
+            "own": 48
+          },
+          "C": {
+            "common": 64,
+            "own": 64
+          },
+          "C-expand": {
+            "common": 64,
+            "own": 64
+          },
+          "D": {
+            "common": 24,
+            "own": 9
+          }
+        },
+        "s3.offset_bias": {
+          "A": {
+            "common": 10,
+            "own": 10
+          },
+          "B": {
+            "common": 12,
+            "own": 12
+          },
+          "C": {
+            "common": 10,
+            "own": 10
+          },
+          "C-expand": {
+            "common": 12,
+            "own": 12
+          },
+          "D": {
+            "common": 5,
+            "own": 2
+          }
+        },
+        "s3.xor_bias": {
+          "A": {
+            "common": 10,
+            "own": 10
+          },
+          "B": {
+            "common": 12,
+            "own": 12
+          },
+          "C": {
+            "common": 64,
+            "own": 64
+          },
+          "C-expand": {
+            "common": 32,
+            "own": 32
+          },
+          "D": {
+            "common": 8,
+            "own": 3
+          }
+        },
+        "s3.xor_modal": {
+          "A": {
+            "common": 6,
+            "own": 6
+          },
+          "B": {
+            "common": 12,
+            "own": 12
+          },
+          "C": {
+            "common": 6,
+            "own": 6
+          },
+          "C-expand": {
+            "common": 12,
+            "own": 12
+          },
+          "D": {
+            "common": 3,
+            "own": 1
+          }
+        },
+        "s4.and_balance": {
+          "A": {
+            "common": 32,
+            "own": 32
+          },
+          "B": {
+            "common": 16,
+            "own": 16
+          },
+          "C": {
+            "common": 32,
+            "own": 32
+          },
+          "C-expand": {
+            "common": 64,
+            "own": 64
+          },
+          "D": {
+            "common": 3,
+            "own": 1
+          }
+        },
+        "s4.offset_bias": {
+          "A": {
+            "common": 8,
+            "own": 8
+          },
+          "B": {
+            "common": 3,
+            "own": 3
+          },
+          "C": {
+            "common": 8,
+            "own": 8
+          },
+          "C-expand": {
+            "common": 64,
+            "own": 64
+          },
+          "D": {
+            "common": 3,
+            "own": 1
+          }
+        },
+        "s4.xor_bias": {
+          "A": {
+            "common": 10,
+            "own": 10
+          },
+          "B": {
+            "common": 48,
+            "own": 48
+          },
+          "C": {
+            "common": 8,
+            "own": 8
+          },
+          "C-expand": {
+            "common": 10,
+            "own": 10
+          },
+          "D": {
+            "common": 3,
+            "own": 1
+          }
+        },
+        "s4.xor_modal": {
+          "A": {
+            "common": 8,
+            "own": 8
+          },
+          "B": null,
+          "C": {
+            "common": 8,
+            "own": 8
+          },
+          "C-expand": null,
+          "D": null
+        }
+      },
+      "thresholds": {
+        "s1.bit_bias": 3.61683203125,
+        "s2.byte_chi2": 344.908568359375,
+        "s3.and_balance": 3.28254299767353,
+        "s3.offset_bias": 3.81924609375,
+        "s3.xor_bias": 3.65173828125,
+        "s3.xor_modal": 1.0,
+        "s4.and_balance": 4.779161190784426,
+        "s4.offset_bias": 3.5616250000000003,
+        "s4.xor_bias": 3.701921875,
+        "s4.xor_modal": 1.0
+      }
+    }
+  },
+  "s4_pairing": "adjacent",
+  "sha_round_grid": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "sponge_round_grid": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    9,
+    12,
+    18,
+    24
+  ],
+  "threshold_method": "q999: linear empirical q0.999 of eight seeds; family_wise: maximum over seed/round null entries; strict greater-than for both",
+  "thresholds": {
+    "s1.bit_bias": 3.6171875,
+    "s2.byte_chi2": 344.994140625,
+    "s3.and_balance": 3.283679656015997,
+    "s3.offset_bias": 3.8203125,
+    "s3.xor_bias": 3.65625,
+    "s3.xor_modal": 1.0,
+    "s4.and_balance": 4.781181916726589,
+    "s4.offset_bias": 3.5625,
+    "s4.xor_bias": 3.703125,
+    "s4.xor_modal": 1.0
+  }
+}

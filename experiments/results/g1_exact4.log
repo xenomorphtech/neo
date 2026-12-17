@@ -1,0 +1,34 @@
+exact4 bit 3 r=2: add pair conn 1 triple 1 | walsh pair conn 1 | marg add 1 walsh 0.25
+exact4 bit 3 r=3: add pair conn 1 triple 1 | walsh pair conn 0.9844 | marg add 1 walsh 0.125
+exact4 bit 3 r=4: add pair conn 1 triple 1 | walsh pair conn 0.9844 | marg add 1 walsh 0.125
+exact4 bit 3 r=5: add pair conn 1 triple 0.1633 | walsh pair conn 0.248 | marg add 1 walsh 0.06249
+exact4 bit 3 r=6: add pair conn 0.1076 triple 0.1081 | walsh pair conn 0.02605 | marg add 0.125 walsh 0.0205
+exact4 bit 3 r=7: add pair conn 0.1076 triple 0.1068 | walsh pair conn 0.01703 | marg add 0.02485 walsh 0.01575
+exact4 bit 3 r=8: add pair conn 0.01202 triple 0.1067 | walsh pair conn 0.01583 | marg add 0.007996 walsh 0.01575
+exact4 bit 3 r=9: add pair conn 0.0001465 triple 0.0002077 | walsh pair conn 0.01545 | marg add 0.002975 walsh 0.01569
+exact4 bit 3 r=10: add pair conn 6.081e-05 triple 0.0001478 | walsh pair conn 0.01539 | marg add 0.0001068 walsh 0.01563
+exact4 bit 3 r=11: add pair conn 6.119e-05 triple 6.654e-05 | walsh pair conn 0.01539 | marg add 5.238e-05 walsh 0.01563
+exact4 bit 3 r=12: add pair conn 6.081e-05 triple 6.651e-05 | walsh pair conn 0.01539 | marg add 5.81e-05 walsh 0.01563
+exact4 bit 3 r=13: add pair conn 5.372e-05 triple 6.651e-05 | walsh pair conn 0.01539 | marg add 5.81e-05 walsh 0.01563
+exact4 bit 3 r=14: add pair conn 5.672e-05 triple 6.651e-05 | walsh pair conn 0.01539 | marg add 5.81e-05 walsh 0.01563
+exact4 bit 3 r=15: add pair conn 5.255e-05 triple 6.797e-05 | walsh pair conn 0.01539 | marg add 5.81e-05 walsh 0.01563
+exact4 bit 3 r=16: add pair conn 5.02e-05 triple 6.797e-05 | walsh pair conn 0.01539 | marg add 4.633e-05 walsh 0.01563
+exact4 bit 3 r=17: add pair conn 5.067e-05 triple 6.797e-05 | walsh pair conn 0.01539 | marg add 4.375e-05 walsh 0.01563
+exact4 bit 1 r=2: add pair conn 0.2948 triple 0.2948 | walsh pair conn 0.9844 | marg add 1 walsh 0.125
+exact4 bit 1 r=3: add pair conn 0.2948 triple 0.2948 | walsh pair conn 0.9844 | marg add 1 walsh 0.1249
+exact4 bit 1 r=4: add pair conn 0.2948 triple 0.2948 | walsh pair conn 0.9844 | marg add 1 walsh 0.1248
+exact4 bit 1 r=5: add pair conn 0.2948 triple 0.25 | walsh pair conn 0.03037 | marg add 0.5 walsh 0.02345
+exact4 bit 1 r=6: add pair conn 0.07496 triple 0.125 | walsh pair conn 0.01999 | marg add 0.02656 walsh 0.01678
+exact4 bit 1 r=7: add pair conn 0.053 triple 0.1068 | walsh pair conn 0.0165 | marg add 0.02332 walsh 0.01602
+exact4 bit 1 r=8: add pair conn 0.01197 triple 0.001734 | walsh pair conn 0.01606 | marg add 0.006589 walsh 0.01581
+exact4 bit 1 r=9: add pair conn 0.0005678 triple 0.0001335 | walsh pair conn 0.01541 | marg add 0.0003695 walsh 0.01564
+exact4 bit 1 r=10: add pair conn 4.581e-05 triple 6.157e-05 | walsh pair conn 0.01539 | marg add 5.175e-05 walsh 0.01563
+exact4 bit 1 r=11: add pair conn 4.717e-05 triple 5.159e-05 | walsh pair conn 0.01539 | marg add 2.969e-05 walsh 0.01563
+exact4 bit 1 r=12: add pair conn 4.717e-05 triple 5.602e-05 | walsh pair conn 0.01539 | marg add 2.969e-05 walsh 0.01563
+exact4 bit 1 r=13: add pair conn 4.717e-05 triple 5.557e-05 | walsh pair conn 0.01539 | marg add 2.969e-05 walsh 0.01563
+exact4 bit 1 r=14: add pair conn 3.975e-05 triple 4.976e-05 | walsh pair conn 0.01539 | marg add 2.969e-05 walsh 0.01563
+exact4 bit 1 r=15: add pair conn 5.043e-05 triple 5.474e-05 | walsh pair conn 0.01539 | marg add 2.999e-05 walsh 0.01563
+exact4 bit 1 r=16: add pair conn 5.043e-05 triple 5.474e-05 | walsh pair conn 0.01539 | marg add 2.999e-05 walsh 0.01563
+exact4 bit 1 r=17: add pair conn 5.043e-05 triple 5.077e-05 | walsh pair conn 0.01539 | marg add 2.999e-05 walsh 0.01563
+wrote exact4
+exit 0

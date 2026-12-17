@@ -1,0 +1,28 @@
+{
+  "selftest": "OK",
+  "small_width_exact_completed": false,
+  "small_width_method": "2^20 uniform samples per configuration; exact enumeration not performed",
+  "bit_mixing_first_round": 6,
+  "bit_mixing_threshold": 4.18994843217646,
+  "family_size": 1792,
+  "family_error_rate": 0.05,
+  "max_abs_bit_z": {
+    "1": 1024.0,
+    "2": 1024.0,
+    "3": 1024.0,
+    "4": 983.40625,
+    "5": 139.806640625,
+    "6": 3.587890625,
+    "7": 3.41015625,
+    "8": 3.751953125,
+    "9": 3.7578125,
+    "10": 3.4453125,
+    "11": 3.45703125,
+    "12": 4.01953125,
+    "13": 3.658203125,
+    "14": 3.7578125,
+    "15": 3.484375,
+    "16": 3.83203125
+  },
+  "warning": "Marginal bit checks do not establish joint uniformity; no empirical zero is a proof of impossibility."
+}

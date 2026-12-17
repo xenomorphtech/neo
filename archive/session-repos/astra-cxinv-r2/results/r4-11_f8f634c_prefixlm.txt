@@ -1,0 +1,23 @@
+#11 f8f634c wall=402s r4: prefix-LM mask (bidirectional over [BOS] H S) -- rerun, previous run executed a half-edited working tree valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0040 word_exact_rate=0.0000 num_steps=2066
+val_bpb:          8.000714
+rounds:           4
+valid_rate:       0.000000
+exact_rate:       0.000000
+word_true_rate:   0.000000
+bpb_w0:           8.000679
+bpb_w1:           8.000666
+bpb_w2:           8.000739
+bpb_w3:           8.000772
+byte_acc:         0.003970
+word_exact_rate:  0.000000
+wordexact_w0:     0.000000
+wordexact_w1:     0.000000
+wordexact_w2:     0.000000
+wordexact_w3:     0.000000
+training_seconds: 300.1
+total_seconds:    398.3
+peak_vram_mb:     629.2
+total_tokens_M:   33.8
+num_steps:        2066
+num_params_M:     11.1
+depth:            6

@@ -1,0 +1,5 @@
+commit	val_bpb	memory_gb	status	description
+b520e1b	0.000000	0.0	crash	baseline r8: GPT d=384 L=6 byte tokens, TBS 2^14, DBS 64
+f9bcf0d	8.000365	0.7	keep	baseline r8: GPT d=384 L=6 byte tokens, TBS 2^14, DBS 64 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0040 word_exact_rate=0.0000 num_steps=2564
+166f259	0.000000	0.0	crash	r8: AlignedGPT (astra #2) bit-aligned columns + rotated wires, full attention, bit-product readout, AdamW recipe; 10xd192 B128
+b62f81b	8.000030	0.4	keep	r8: AlignedGPT (astra #2) bit-aligned columns + rotated wires, full attention, bit-product readout, AdamW recipe; 10xd192 B128 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0039 word_exact_rate=0.0000 num_steps=11372

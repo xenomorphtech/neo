@@ -1,0 +1,8 @@
+5bb9843 Publish complete graph measurements, reference comparisons, and five-sentence report
+7a28b5a Make the full driver reproducible and distinguish orbit caps from evaluation costs
+cf18a4e Complete width-five block sweeps and separate reference sampling streams
+c96b25b Record width-four samples and width-five padding walks; extend block coverage
+c4fb155 Record exhaustive width-three graphs and validate detection and moment formulas
+9a14929 Derive finite mapping moments and add reproducible reporting and independent audits
+cde364a Record exact tail sums, basin sizes, collision witnesses, and finite-size reference formulas
+9fee712 Implement native graph enumeration and Brent sampling with reference parity checks

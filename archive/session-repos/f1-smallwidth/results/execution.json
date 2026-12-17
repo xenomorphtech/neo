@@ -1,0 +1,12 @@
+{
+  "selftest": "OK",
+  "selftest_optional_reference": "arx.py absent; branch skipped",
+  "native_parity": "OK; see validation.json",
+  "u4_r5_pilot_states": 1048576,
+  "pilot_enumeration_seconds": 0.823603677,
+  "projected_all_eight_r5_case_minutes": 449.7974214656,
+  "projected_one_r5_case_minutes": 56.2246776832,
+  "cutoff_minutes": 40,
+  "decision": "u4 restricted to r=1..4",
+  "completed_u4_cells": 32
+}

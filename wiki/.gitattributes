@@ -1,0 +1,5 @@
+# Review changes in index.json and coverage.json. The reader bundle repeats that data.
+data.js -diff linguist-generated=true
+index.json linguist-generated=true
+coverage.json linguist-generated=true
+vendor/** linguist-vendored=true

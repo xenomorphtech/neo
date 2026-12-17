@@ -1,0 +1,86 @@
+20:30:42 start table-u3-r1-padding-default-s20261216-n4096
+20:30:44 done table-u3-r1-padding-default-s20261216-n4096 2.04
+20:30:44 start table-u3-r1-zero-default-s20261216-n4096
+20:30:46 done table-u3-r1-zero-default-s20261216-n4096 2.09
+20:30:46 start table-u3-r1-random-default-s20261216-n4096
+20:30:48 done table-u3-r1-random-default-s20261216-n4096 2.25
+20:30:48 start table-u3-r8-padding-default-s20261216-n4096
+20:30:50 done table-u3-r8-padding-default-s20261216-n4096 2.45
+20:30:50 start table-u3-r16-padding-default-s20261216-n4096
+20:30:54 done table-u3-r16-padding-default-s20261216-n4096 3.1
+20:30:54 start table-u3-r24-padding-default-s20261216-n4096
+20:30:57 done table-u3-r24-padding-default-s20261216-n4096 3.16
+20:30:57 start table-u3-r32-padding-default-s20261216-n4096
+20:31:00 done table-u3-r32-padding-default-s20261216-n4096 2.98
+20:31:00 start table-u3-r48-padding-default-s20261216-n4096
+20:31:03 done table-u3-r48-padding-default-s20261216-n4096 3.13
+20:31:03 start table-u3-r64-padding-default-s20261216-n4096
+20:31:06 done table-u3-r64-padding-default-s20261216-n4096 3.61
+20:31:06 start table-u3-r64-padding-zero-s20261216-n4096
+20:31:10 done table-u3-r64-padding-zero-s20261216-n4096 3.48
+20:31:10 start table-u3-r64-padding-random-s20261216-n4096
+20:31:14 done table-u3-r64-padding-random-s20261216-n4096 3.61
+20:31:14 start table-u3-r8-zero-default-s20261216-n4096
+20:31:16 done table-u3-r8-zero-default-s20261216-n4096 2.78
+20:31:16 start table-u3-r16-zero-default-s20261216-n4096
+20:31:19 done table-u3-r16-zero-default-s20261216-n4096 2.52
+20:31:19 start table-u3-r24-zero-default-s20261216-n4096
+20:31:22 done table-u3-r24-zero-default-s20261216-n4096 2.97
+20:31:22 start table-u3-r32-zero-default-s20261216-n4096
+20:31:25 done table-u3-r32-zero-default-s20261216-n4096 3.01
+20:31:25 start table-u3-r48-zero-default-s20261216-n4096
+20:31:28 done table-u3-r48-zero-default-s20261216-n4096 2.73
+20:31:28 start table-u3-r64-zero-default-s20261216-n4096
+20:31:31 done table-u3-r64-zero-default-s20261216-n4096 3.05
+20:31:31 start table-u3-r64-zero-zero-s20261216-n4096
+20:31:34 done table-u3-r64-zero-zero-s20261216-n4096 3.6
+20:31:34 start table-u3-r64-zero-random-s20261216-n4096
+20:31:38 done table-u3-r64-zero-random-s20261216-n4096 3.41
+20:31:38 start table-u3-r8-random-default-s20261216-n4096
+20:31:40 done table-u3-r8-random-default-s20261216-n4096 2.7
+20:31:40 start table-u3-r16-random-default-s20261216-n4096
+20:31:43 done table-u3-r16-random-default-s20261216-n4096 2.52
+20:31:43 start table-u3-r24-random-default-s20261216-n4096
+20:31:46 done table-u3-r24-random-default-s20261216-n4096 3.24
+20:31:46 start table-u3-r32-random-default-s20261216-n4096
+20:31:49 done table-u3-r32-random-default-s20261216-n4096 3.05
+20:31:49 start table-u3-r48-random-default-s20261216-n4096
+20:31:53 done table-u3-r48-random-default-s20261216-n4096 3.37
+20:31:53 start table-u3-r64-random-default-s20261216-n4096
+20:31:56 done table-u3-r64-random-default-s20261216-n4096 3.05
+20:31:56 start table-u3-r64-random-zero-s20261216-n4096
+20:31:59 done table-u3-r64-random-zero-s20261216-n4096 3.57
+20:31:59 start table-u3-r64-random-random-s20261216-n4096
+20:32:02 done table-u3-r64-random-random-s20261216-n4096 3.04
+20:32:02 start random-table-u3-r0-padding-default-s101-n4096
+20:32:05 done random-table-u3-r0-padding-default-s101-n4096 2.55
+20:32:05 start random-table-u3-r0-padding-default-s202-n4096
+20:32:08 done random-table-u3-r0-padding-default-s202-n4096 2.76
+20:32:08 start random-table-u3-r0-padding-default-s303-n4096
+20:32:11 done random-table-u3-r0-padding-default-s303-n4096 2.98
+20:32:11 start walk-u5-r64-padding-default-s20261216-n8
+20:32:13 done walk-u5-r64-padding-default-s20261216-n8 1.82
+20:32:13 start walk-u4-r16-padding-default-s20261216-n4096
+20:32:27 done walk-u4-r16-padding-default-s20261216-n4096 14.39
+20:32:27 start walk-u4-r32-padding-default-s20261216-n4096
+20:33:05 done walk-u4-r32-padding-default-s20261216-n4096 37.78
+20:33:05 start walk-u4-r64-padding-default-s20261216-n4096
+20:33:45 done walk-u4-r64-padding-default-s20261216-n4096 40.24
+20:33:45 start walk-u4-r16-zero-default-s20261216-n4096
+20:33:58 done walk-u4-r16-zero-default-s20261216-n4096 13.07
+20:33:58 start walk-u4-r32-zero-default-s20261216-n4096
+20:34:19 done walk-u4-r32-zero-default-s20261216-n4096 21.06
+20:34:19 start walk-u4-r64-zero-default-s20261216-n4096
+20:34:56 done walk-u4-r64-zero-default-s20261216-n4096 36.51
+20:34:56 start walk-u4-r16-random-default-s20261216-n4096
+20:35:10 done walk-u4-r16-random-default-s20261216-n4096 14.33
+20:35:10 start walk-u4-r32-random-default-s20261216-n4096
+20:35:24 done walk-u4-r32-random-default-s20261216-n4096 13.6
+20:35:24 start walk-u4-r64-random-default-s20261216-n4096
+20:36:18 done walk-u4-r64-random-default-s20261216-n4096 54.18
+20:36:18 start random-walk-u4-r0-padding-default-s101-n4096
+20:43:54 done random-walk-u4-r0-padding-default-s101-n4096 455.7
+20:43:54 start random-walk-u4-r0-padding-default-s202-n4096
+21:04:45 done random-walk-u4-r0-padding-default-s202-n4096 1251.2
+cached random-walk-u4-r0-padding-default-s303-n4096
+cached walk-u5-r64-padding-default-s20261216-n1024

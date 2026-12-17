@@ -60,18 +60,55 @@ modification possible (the state is unknown) and therefore only probabilistic ch
 Nothing in phase 2 measured it. The same geometry appears, without any attacker choice, in a deployed
 sibling:
 
-* **MuSig2 (BIP-327) `NonceGen`.** `k_i = int(hash_MuSig/nonce(rand ‖ … ‖ m ‖ … ‖ bytes(1, i−1))) mod n`
-  for `i = 1, 2`: the two secret nonces of *one* signer in *one* session are outputs of the same hash on
-  inputs that differ in **one bit of the last byte** of the final block, from a secret chaining state.
-  The signature uses `k₁ + b·k₂` with public `b`. Any correlation between `k₁` and `k₂` is a correlation
-  inside `s`. The MuSig2 proof treats the two as independent oracle outputs. (Task 0: re-read BIP-327
-  and confirm the exact byte layout and block boundary before anything else; the same for the FROST
-  draft's `NonceGen`.)
+* **MuSig2 (BIP-327) `NonceGen` — verified against the BIP text and vectors (2026-12-16,
+  `experiments/e1/layouts.py`).** `rand = sk ⊕ hash_MuSig/aux(rand')` with `rand'` fresh per session, then
+  `k_i = int(hash_MuSig/nonce(rand ‖ b1(len pk) ‖ pk ‖ b1(len aggpk) ‖ aggpk ‖ m_prefixed ‖ b4(len extra_in) ‖
+  extra_in ‖ b1(i−1))) mod n`, `i = 1, 2`. The two secret nonces of *one* signer in *one* session are the
+  same tagged hash on inputs differing in **one bit** (`0x00`/`0x01`, the last data byte). For the
+  standard call (33-byte `pk`, 32-byte `aggpk`, 32-byte `m`, empty `extra_in`) the hash is 4 blocks, the
+  difference is bit 24 of `W₄` of the last block (XOR weight 1, modular `+2²⁴`); `extra_in` moves it to any
+  offset 0…55 (`W₁₂` in vector 1). Block 1 carries `rand`, so the chaining value into the last block is
+  **secret and fresh per session**; every other word of every block is public and the 15 other words of
+  the last block are attacker-influenceable through `m`, `extra_in` and (as co-signer) `aggpk`. Both
+  points `k₁G, k₂G` are published in `pubnonce`; the partial signature is `s = k₁ + b·k₂ + e·a·d` with
+  `b = hash_MuSig/noncecoef(aggnonce ‖ Q ‖ m)`. The BIP's rationale says nothing about why `i` is appended
+  or about the two nonces being derived from one hash; the two-point nonce is justified by the AGM proof,
+  which models the two as independent. FROST (BIP-445, draft) has the identical structure
+  (`rand' = secshare ⊕ hash_BIP0445/aux(rand)`, index byte `b1(i−1)`; `W₅` bit 16 for the standard call,
+  layout from spec text only).
+  *Why a relation would matter here even without key recovery:* if `k₂ − k₁ = Δ` were predictable (and
+  the attacker can **see** it hold, `R₂ − R₁ = Δ·G`), then `s = (1+b)k₁ + bΔ + e·a·d`, i.e. the signer
+  has one effective nonce committed before the co-signer's choices fix `b` and `e` — the single-nonce
+  setting that the second nonce exists to prevent, open to the Wagner/ROS concurrent-session attacks
+  on a `p`-fraction of sessions.  (Check the MuSig2 paper's own threat description before citing it.)
+
+  *Follow-up (2026-12-16, `musig/REPORT.md`; `Neo/MuSigDelta.lean`, `Neo/MuSigReduction.lean`).* The
+  paper's threat description was checked (eprint 2020/1261 §2.1: the defence is that the honest signer's
+  effective nonce `R₁ + b·R₂` moves with `b`; Drijvers/Wagner ≈ 2³⁹ at 128 sessions, Benhamouda et al.
+  polynomial beyond log₂p sessions). **Under a seen offset `k₂ = k₁ + Δ` the share collapses**:
+  `(σs − bΔ)/(1+b) = k₁ + (σe/(1+b))·a·d`, a one-nonce share whose nonce point `R₁` is `b`-independent
+  (`collapse`, proved) — the concurrent construction applies verbatim. Demonstrated end to end on genuine
+  BIP-327 shares (all 76 vectors pass) at reduced rounds: forgery verifies at R = 5 (deterministic Δ) and
+  R = 6 (p ≈ 2⁻⁹). **Not key recovery** (`fiber`: consistent with every d); a single secnonce reuse becomes
+  key-determining (`reuse_unique`). Only *exact, identified* offsets count (`partial_offset_no_collapse`),
+  so the complete measure is top-q mass / Rényi-2 (`musig/floors.py`): top-1 < 2⁻²² from R = 7 (2²²
+  states), white-box path model ≥ 2⁻²⁰ from R = 6 and ≥ 2⁻¹²⁸ from R = 8 (heuristic, ≈ 23 bits low at
+  R = 6). Formal reduction with loss `n·q·(2⁻²⁵⁶+ε)/ℓ` (`instantiation`). Same structure in FROST/BIP-445
+  (`z = d + ρe + cs`, `collapse_frost`; index byte W₅, floor one round later; the FROST paper samples
+  `(d,e)` independently — Figure 2, 1.a) and in DeterministicSign (index byte W₁₀ bit 8: deterministic to
+  **R = 11**); CounterNonceGen is NonceGen's layout. Design margin (`idx1`, `tags` variants) in
+  `musig/results/floors.json`.
 
 **Tasks.**
-0. *Layouts.* Exact block/word positions of `Δm` for BIP-340 with |m| = 32 (one block, words 0–7 free,
-   words 8–15 padding+length fixed), |m| = 64 + ε (two blocks, first fully free), and MuSig2's
-   `i`-byte (single bit, fixed position; confirm). Script: `experiments/e1/layouts.py`.
+0. *Layouts.* Done for MuSig2/FROST (`experiments/e1/layouts.py`, vector-checked for BIP-327; BIP-445
+   from spec text). Remaining: BIP-340 with |m| = 32 (one block after `t ‖ P`, words 0–7 free, words 8–15
+   padding+length fixed) and |m| = 64 + ε (two blocks, first fully free).
+0b. *Schedule freedom with a secret state.* In the MuSig2 last block the 16 words are public, so the
+   expanded schedule `W₁₆…W₆₃` and its *actual* (value-dependent, modular and signed) difference are
+   computable by the attacker per session and shapeable by the choice of `extra_in` content and length.
+   Minimise the signed weight of the expanded difference over the attacker's public words, for each
+   admissible position of the index byte. Exact; no secret involved. This is the first number E1 must
+   produce for MuSig2 and it has no analogue in the BIP-340 key block.
 1. *Expanded-schedule difference.* For the linear part of the schedule, the XOR difference
    `ΔW₀..ΔW₆₃` induced by `Δm` is exact and cheap. Compute, for each layout: the minimum weight of the
    expanded difference over all `Δm` with the padding words fixed to zero difference (a linear code

@@ -1,0 +1,34 @@
+delta=  2^31 [uniform key] R= 1 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^31 [uniform key] R= 2 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^31 [uniform key] R= 3 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^31 [uniform key] R= 4 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^31 [uniform key] R= 6 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^31 [uniform key] R= 7 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^31 [uniform key] R= 8 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^31 [uniform key] R=64 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=   2^0 [uniform key] R= 1 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=   2^0 [uniform key] R= 2 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=   2^0 [uniform key] R= 3 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=   2^0 [uniform key] R= 4 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=   2^0 [uniform key] R= 6 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=   2^0 [uniform key] R= 7 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=   2^0 [uniform key] R= 8 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=   2^0 [uniform key] R=64 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^32 [uniform key] R= 1 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^32 [uniform key] R= 2 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^32 [uniform key] R= 3 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^32 [uniform key] R= 4 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^32 [uniform key] R= 6 identical=1000 support=   1 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^32 [uniform key] R= 7 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^32 [uniform key] R= 8 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta=  2^32 [uniform key] R=64 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta= 2^224 [small key (< 2^250), model experiment] R= 1 identical=   0 support= 970 SGD={'1': 30, '-1': 35} SGR(nonzero beta)=0 PRc(one-key)=0/65 PR-related(two-key)=0/65
+delta= 2^224 [small key (< 2^250), model experiment] R= 2 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta= 2^224 [small key (< 2^250), model experiment] R= 3 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta= 2^224 [small key (< 2^250), model experiment] R=64 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta= 2^255 [small key (< 2^250), model experiment] R= 1 identical=   0 support= 728 SGD={'1': 272, '-1': 207} SGR(nonzero beta)=0 PRc(one-key)=0/80 PR-related(two-key)=0/80
+delta= 2^255 [small key (< 2^250), model experiment] R= 2 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta= 2^255 [small key (< 2^250), model experiment] R= 3 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+delta= 2^255 [small key (< 2^250), model experiment] R=64 identical=   0 support=1000 SGD={} SGR(nonzero beta)=0 PRc(one-key)=0/0 PR-related(two-key)=0/0
+wrote /home/sdancer/neo/experiments/results/i1_related.json total 172s
+EXIT 0

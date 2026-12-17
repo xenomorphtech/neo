@@ -1,0 +1,23 @@
+#14 8808198 wall=351s r4: AlignedGPT + midpoint auxiliary head on new E-register words (astra run 2), lambda 0.5->0.1 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0040 word_exact_rate=0.0000 num_steps=11168
+val_bpb:          8.000017
+rounds:           4
+valid_rate:       0.000000
+exact_rate:       0.000000
+word_true_rate:   0.000000
+bpb_w0:           8.000023
+bpb_w1:           8.000001
+bpb_w2:           8.000020
+bpb_w3:           8.000021
+byte_acc:         0.003959
+word_exact_rate:  0.000000
+wordexact_w0:     0.000000
+wordexact_w1:     0.000000
+wordexact_w2:     0.000000
+wordexact_w3:     0.000000
+training_seconds: 300.0
+total_seconds:    348.1
+peak_vram_mb:     421.0
+total_tokens_M:   183.0
+num_steps:        11168
+num_params_M:     4.5
+depth:            10

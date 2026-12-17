@@ -1,0 +1,41 @@
+{
+  "pass": true,
+  "checks": [
+    "A R=4: counter boundaries and 16384 adjacent pairs",
+    "A R=5: counter boundaries and 16384 adjacent pairs",
+    "A R=6: counter boundaries and 16384 adjacent pairs",
+    "A R=64: counter boundaries and 16384 adjacent pairs",
+    "B R=4: counter boundaries and 16384 adjacent pairs",
+    "B R=5: counter boundaries and 16384 adjacent pairs",
+    "B R=6: counter boundaries and 16384 adjacent pairs",
+    "B R=64: counter boundaries and 16384 adjacent pairs",
+    "C R=4: counter boundaries and 16384 adjacent pairs",
+    "C R=5: counter boundaries and 16384 adjacent pairs",
+    "C R=6: counter boundaries and 16384 adjacent pairs",
+    "C R=64: counter boundaries and 16384 adjacent pairs",
+    "C-expand R=4: counter boundaries and 16384 adjacent pairs",
+    "C-expand R=5: counter boundaries and 16384 adjacent pairs",
+    "C-expand R=6: counter boundaries and 16384 adjacent pairs",
+    "C-expand R=64: counter boundaries and 16384 adjacent pairs",
+    "D R=1: counter boundaries and 16384 adjacent pairs",
+    "D R=2: counter boundaries and 16384 adjacent pairs",
+    "D R=24: counter boundaries and 16384 adjacent pairs",
+    "null seed 0: same prefix, fixed secret, complete counter-P and index 0",
+    "null seed 1: same prefix, fixed secret, complete counter-P and index 0",
+    "null seed 2: same prefix, fixed secret, complete counter-P and index 0",
+    "null seed 3: same prefix, fixed secret, complete counter-P and index 0",
+    "null seed 4: same prefix, fixed secret, complete counter-P and index 0",
+    "null seed 5: same prefix, fixed secret, complete counter-P and index 0",
+    "null seed 6: same prefix, fixed secret, complete counter-P and index 0",
+    "null seed 7: same prefix, fixed secret, complete counter-P and index 0"
+  ],
+  "n4": 16384,
+  "outputs": 16385,
+  "counter_checks": [
+    0,
+    1,
+    255,
+    256,
+    16384
+  ]
+}

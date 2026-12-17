@@ -1,0 +1,10 @@
+34fa743 Coordinator note: the r=8 word-7 parity signal is the 5-active-round e-word statistic (identical counts verified on fresh 2^22 seeds)
+e97f0c3 Record exact and sampled character moments with verified reports
+2134404 Document exact zero proofs and complete curve orchestration
+2f7b102 Extend exact width-three curves and retain character phases
+b978952 Record independent numerical checks and explicit trivial-character maxima
+51cf6d8 Add exact marginal class reduction and zero-aware width fits
+8cd187a Correct two-round sign law and distinguish structural bit biases
+84842f3 Add sampled moments, exact width-three counts, and reporting pipeline
+5461d96 Implement reproducible character definitions and exhaustive state counter
+d4cae59 Record authoritative arithmetic model and measurement fixtures

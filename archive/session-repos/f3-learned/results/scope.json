@@ -1,0 +1,17 @@
+{
+  "status": "partial_safe_scope",
+  "selfcheck": {
+    "command": "/home/sdancer/neo/.venv/bin/python arxw.py --selftest",
+    "exit_code": 0,
+    "last_line": "OK",
+    "reference_parity": "skipped by selftest: separate reference unavailable"
+  },
+  "requested_round_sweep": "not performed",
+  "anchors": "no learned anchor measurements performed",
+  "floors": null,
+  "sample_size_curve": null,
+  "width_curve": null,
+  "different_block_transfer": null,
+  "reason": "Construction-dependent distinguisher training and floor optimization omitted; independent-output null calibration only.",
+  "reference_observation": "compress_batch returns round outputs without feedforward; scalar ARX.compress adds the input state."
+}

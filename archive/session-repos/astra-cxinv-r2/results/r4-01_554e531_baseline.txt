@@ -1,0 +1,2 @@
+#01 554e531 wall=5s baseline r4 (positive control): GPT d=384 L=6 byte tokens, TBS 2^14, DBS 64
+

@@ -1,0 +1,20 @@
+exact3 bit 2 r=2: add max_conn=0 walsh max_conn=0.25 add marg=1 walsh marg=0.25
+exact3 bit 2 r=3: add max_conn=0.5 walsh max_conn=0.03906 add marg=1 walsh marg=0.03906
+exact3 bit 2 r=4: add max_conn=0.5 walsh max_conn=0.006348 add marg=1 walsh marg=0.006348
+exact3 bit 2 r=5: add max_conn=0.5 walsh max_conn=0.001018 add marg=1 walsh marg=0.001018
+exact3 bit 2 r=6: add max_conn=0.2656 walsh max_conn=0.0004523 add marg=0.2656 walsh marg=0.0004523
+exact3 bit 2 r=8: add max_conn=0.1084 walsh max_conn=0.0001256 add marg=0.1084 walsh marg=0.0001256
+exact3 bit 2 r=10: add max_conn=0.002262 walsh max_conn=3.374e-05 add marg=0.002262 walsh marg=3.374e-05
+exact3 bit 2 r=12: add max_conn=0.0013 walsh max_conn=1.937e-05 add marg=0.0013 walsh marg=1.937e-05
+exact3 bit 2 r=16: add max_conn=0.00135 walsh max_conn=1.925e-05 add marg=0.00135 walsh marg=1.925e-05
+exact3 bit 1 r=2: add max_conn=0.2422 walsh max_conn=0.0625 add marg=1 walsh marg=0.0625
+exact3 bit 1 r=3: add max_conn=0.25 walsh max_conn=0.006348 add marg=1 walsh marg=0.006348
+exact3 bit 1 r=4: add max_conn=0.25 walsh max_conn=0.001129 add marg=1 walsh marg=0.001129
+exact3 bit 1 r=5: add max_conn=0.25 walsh max_conn=0.0002007 add marg=0.25 walsh marg=0.0002007
+exact3 bit 1 r=6: add max_conn=0.1465 walsh max_conn=7.039e-05 add marg=0.16 walsh marg=7.039e-05
+exact3 bit 1 r=8: add max_conn=0.032 walsh max_conn=2.193e-05 add marg=0.05474 walsh marg=2.378e-05
+exact3 bit 1 r=10: add max_conn=0.002417 walsh max_conn=2.122e-05 add marg=0.002417 walsh marg=2.122e-05
+exact3 bit 1 r=12: add max_conn=0.000964 walsh max_conn=1.919e-05 add marg=0.000964 walsh marg=1.919e-05
+exact3 bit 1 r=16: add max_conn=0.001001 walsh max_conn=1.973e-05 add marg=0.001001 walsh marg=1.973e-05
+wrote /home/sdancer/neo/experiments/results/g1_chords.json (0.2 MB) in 150s
+exit 0

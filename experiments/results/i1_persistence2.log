@@ -1,0 +1,34 @@
+[affine_1_2^100] R=64 n=2000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 996} SGRhits={'sampled_1000': 0, 'edges': 1000} PR(rec=20/20) PRc={'candidates': 80, 'recovered': 80, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'edges': (1220, 7992), 'sampled_1000': (0, 7992)} XR z=3.60 W=4.17 xd=0 | nodup n=1000 z=3.6 W=4.17 | XM z=4.74
+[affine_2_5] R=64 n=2000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 996} SGRhits={'sampled_1000': 1, 'edges': 1000} PR(rec=21/21) PRc={'candidates': 80, 'recovered': 80, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'edges': (0, 7992), 'sampled_1000': (0, 7992)} XR z=2.97 W=3.23 xd=0 | nodup n=1000 z=2.97 W=3.23 | XM z=4.52
+[affine_half_0] R=64 n=2000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 1000} PR(rec=20/20) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 7992)} XR z=3.16 W=3.48 xd=0 | nodup n=1000 z=3.16 W=3.48 | XM z=4.56
+[affine_7_random] R=64 n=2000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 7992)} XR z=3.35 W=3.60 xd=0 | nodup n=1000 z=3.35 W=3.6 | XM z=4.47
+[affine_1_random] R=64 n=2000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 996} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 80, 'recovered': 80, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'sampled_1000': (0, 7992), 'edges': (1415, 7992)} XR z=2.97 W=3.16 xd=0 | nodup n=1000 z=2.97 W=3.16 | XM z=4.43
+[xor_w32] R=64 n=2000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 1} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 1, 'recovered': 1, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'sampled_1000': (0, 7992), 'edges': (0, 7992)} XR z=3.10 W=3.23 xd=0 | nodup n=1000 z=3.1 W=3.23 | XM z=4.38
+[support_1] R=64 n=2000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 996} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 80, 'recovered': 80, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'sampled_1000': (0, 7992), 'edges': (761, 7992)} XR z=2.85 W=3.42 xd=0 | nodup n=1000 z=2.85 W=3.42 | XM z=4.25
+[support_16] R=64 n=2000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 936} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 80, 'recovered': 80, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'edges': (73, 7992), 'sampled_1000': (0, 7992)} XR z=2.85 W=3.67 xd=0 | nodup n=1000 z=2.85 W=3.67 | XM z=4.56
+[support_4096] R=64 n=2000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 7992), 'sampled_1000': (0, 7992)} XR z=2.78 W=3.23 xd=0 | nodup n=1000 z=2.78 W=3.23 | XM z=4.52
+[support_65536] R=64 n=2000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 7992)} XR z=3.16 W=3.60 xd=0 | nodup n=1000 z=3.16 W=3.6 | XM z=4.74
+[support_1048576] R=64 n=2000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 7992)} XR z=3.23 W=3.73 xd=0 | nodup n=1000 z=3.23 W=3.73 | XM z=4.34
+[support_4294967296] R=64 n=2000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 7992)} XR z=2.78 W=3.60 xd=0 | nodup n=1000 z=2.78 W=3.6 | XM z=4.47
+planted done 364.1 s
+flushed sections: ['null', 'planted', 'selftest']
+[reduced F4] R=1 n=1028 dupR=896 SGDcoll={'edges': 11630, 'sampled_1000': 11008} SGRhits={'edges': 896, 'sampled_1000': 177} PR(rec=0/0) PRc={'candidates': 16, 'recovered': 16, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'edges': (2, 3709), 'sampled_1000': (1, 7089)} XR z=28.94 W=29.00 xd=895 | nodup n=128 z=3.36 W=3.54 | XM z=29.13
+[reduced F3] R=1 n=1000 dupR=0 SGDcoll={'all': 0, 'edges': 0, 'sampled_1000': 0} SGRhits={'all': 0, 'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=3.58 W=3.67 xd=0 | nodup n=500 z=3.58 W=3.67 | XM z=4.30
+Traceback (most recent call last):
+  File "/home/sdancer/neo/experiments/i1_persistence.py", line 798, in <module>
+    main()
+    ~~~~^^
+  File "/home/sdancer/neo/experiments/i1_persistence.py", line 767, in main
+    r = full_public_stats(fam, pool, W, quick=args.quick, all_pairs=(R <= 4 and not args.quick))
+  File "/home/sdancer/neo/experiments/i1_persistence.py", line 571, in full_public_stats
+    res["xm"] = stat_xm(fam)
+                ~~~~~~~^^^^^
+  File "/home/sdancer/neo/experiments/i1_persistence.py", line 491, in stat_xm
+    idx = int(np.argmax(np.abs(Z)))
+              ~~~~~~~~~^^^^^^^^^^^
+  File "/home/sdancer/neo/.venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 1352, in argmax
+    return _wrapfunc(a, 'argmax', axis=axis, out=out, **kwds)
+  File "/home/sdancer/neo/.venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+ValueError: attempt to get argmax of an empty sequence
+EXIT 1

@@ -1,0 +1,4748 @@
+{
+ "meta": {
+  "date": "2026-12-17 11:47",
+  "quick": false,
+  "workers": 6
+ },
+ "selftest": {
+  "sha256_rounds_64_eq_hashlib": true,
+  "official_vector0_R64": true,
+  "R63_differs": true,
+  "group_ops": true,
+  "beta_table_size": 525,
+  "affine_sign_variants_holding": 1,
+  "planted_affine_pair_group_scan_table_hits": {
+   "a": 1,
+   "-a": 0
+  },
+  "planted_affine_pair_pr": {
+   "candidates": 1,
+   "recovered": 1,
+   "d_recovered": 3
+  },
+  "pr2_const_diff_on_constant_difference": {
+   "candidates": 2,
+   "recovered": 2,
+   "d_recovered": 3
+  },
+  "affine_sub_us": 32.5
+ },
+ "null": {
+  "seeds": [
+   {
+    "n_sigs": 1000,
+    "n_edges": 999,
+    "reuse": {
+     "n": 1000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 12.3,
+     "edges": 20.8
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "edges": {
+      "candidates": 7984,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 999,
+     "max_abs_z_bits": 2.942389726638794,
+     "argmax_bit": 222,
+     "max_abs_z_walsh": 4.461042404174805,
+     "n_walsh": 1408,
+     "argmax_walsh": 765,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 999,
+     "nodup_max_abs_z_bits": 2.942389726638794,
+     "nodup_argmax_bit": 222,
+     "nodup_max_abs_z_walsh": 4.461042404174805,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 765,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 1000,
+     "n_input_bits": 256,
+     "max_abs_z": 4.3006978034973145,
+     "argmax": [
+      199,
+      162
+     ]
+    }
+   },
+   {
+    "n_sigs": 1000,
+    "n_edges": 999,
+    "reuse": {
+     "n": 1000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 12.1,
+     "edges": 20.7
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "edges": {
+      "candidates": 7984,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 999,
+     "max_abs_z_bits": 2.8158352375030518,
+     "argmax_bit": 197,
+     "max_abs_z_walsh": 3.701716184616089,
+     "n_walsh": 1408,
+     "argmax_walsh": 1392,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 999,
+     "nodup_max_abs_z_bits": 2.8158352375030518,
+     "nodup_argmax_bit": 197,
+     "nodup_max_abs_z_walsh": 3.701716184616089,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 1392,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 1000,
+     "n_input_bits": 256,
+     "max_abs_z": 4.743416786193848,
+     "argmax": [
+      230,
+      150
+     ]
+    }
+   },
+   {
+    "n_sigs": 1000,
+    "n_edges": 999,
+    "reuse": {
+     "n": 1000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 12.2,
+     "edges": 20.7
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "edges": {
+      "candidates": 7984,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 999,
+     "max_abs_z_bits": 3.132221221923828,
+     "argmax_bit": 147,
+     "max_abs_z_walsh": 3.132221221923828,
+     "n_walsh": 1408,
+     "argmax_walsh": 147,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 999,
+     "nodup_max_abs_z_bits": 3.132221221923828,
+     "nodup_argmax_bit": 147,
+     "nodup_max_abs_z_walsh": 3.132221221923828,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 147,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 1000,
+     "n_input_bits": 256,
+     "max_abs_z": 4.427188873291016,
+     "argmax": [
+      248,
+      53
+     ]
+    }
+   },
+   {
+    "n_sigs": 1000,
+    "n_edges": 999,
+    "reuse": {
+     "n": 1000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 11.3,
+     "edges": 18.0
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "edges": {
+      "candidates": 7984,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 999,
+     "max_abs_z_bits": 2.8158352375030518,
+     "argmax_bit": 68,
+     "max_abs_z_walsh": 3.4486072063446045,
+     "n_walsh": 1408,
+     "argmax_walsh": 681,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 999,
+     "nodup_max_abs_z_bits": 2.8158352375030518,
+     "nodup_argmax_bit": 68,
+     "nodup_max_abs_z_walsh": 3.4486072063446045,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 681,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 1000,
+     "n_input_bits": 256,
+     "max_abs_z": 5.312626361846924,
+     "argmax": [
+      120,
+      18
+     ]
+    }
+   },
+   {
+    "n_sigs": 1000,
+    "n_edges": 999,
+    "reuse": {
+     "n": 1000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 9.5,
+     "edges": 18.3
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "edges": {
+      "candidates": 7984,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 999,
+     "max_abs_z_bits": 3.005666971206665,
+     "argmax_bit": 117,
+     "max_abs_z_walsh": 3.6384389400482178,
+     "n_walsh": 1408,
+     "argmax_walsh": 1054,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 999,
+     "nodup_max_abs_z_bits": 3.005666971206665,
+     "nodup_argmax_bit": 117,
+     "nodup_max_abs_z_walsh": 3.6384389400482178,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 1054,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 1000,
+     "n_input_bits": 256,
+     "max_abs_z": 4.174206733703613,
+     "argmax": [
+      242,
+      97
+     ]
+    }
+   },
+   {
+    "n_sigs": 1000,
+    "n_edges": 999,
+    "reuse": {
+     "n": 1000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 11.8,
+     "edges": 20.6
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "edges": {
+      "candidates": 7984,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 999,
+     "max_abs_z_bits": 3.5118844509124756,
+     "argmax_bit": 181,
+     "max_abs_z_walsh": 3.5751616954803467,
+     "n_walsh": 1408,
+     "argmax_walsh": 756,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 999,
+     "nodup_max_abs_z_bits": 3.5118844509124756,
+     "nodup_argmax_bit": 181,
+     "nodup_max_abs_z_walsh": 3.5751616954803467,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 756,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 1000,
+     "n_input_bits": 256,
+     "max_abs_z": 4.3006978034973145,
+     "argmax": [
+      166,
+      23
+     ]
+    }
+   },
+   {
+    "n_sigs": 1000,
+    "n_edges": 999,
+    "reuse": {
+     "n": 1000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 11.3,
+     "edges": 19.7
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "edges": {
+      "candidates": 7984,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 999,
+     "max_abs_z_bits": 2.6892809867858887,
+     "argmax_bit": 121,
+     "max_abs_z_walsh": 3.4486072063446045,
+     "n_walsh": 1408,
+     "argmax_walsh": 605,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 999,
+     "nodup_max_abs_z_bits": 2.6892809867858887,
+     "nodup_argmax_bit": 121,
+     "nodup_max_abs_z_walsh": 3.4486072063446045,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 605,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 1000,
+     "n_input_bits": 256,
+     "max_abs_z": 4.490434169769287,
+     "argmax": [
+      89,
+      233
+     ]
+    }
+   },
+   {
+    "n_sigs": 1000,
+    "n_edges": 999,
+    "reuse": {
+     "n": 1000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 999,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 9.3,
+     "edges": 16.3
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "edges": {
+      "candidates": 7984,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 999,
+     "max_abs_z_bits": 3.068943977355957,
+     "argmax_bit": 29,
+     "max_abs_z_walsh": 4.271210670471191,
+     "n_walsh": 1408,
+     "argmax_walsh": 1033,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 999,
+     "nodup_max_abs_z_bits": 3.068943977355957,
+     "nodup_argmax_bit": 29,
+     "nodup_max_abs_z_walsh": 4.271210670471191,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 1033,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 1000,
+     "n_input_bits": 256,
+     "max_abs_z": 4.427188873291016,
+     "argmax": [
+      160,
+      35
+     ]
+    }
+   }
+  ],
+  "seconds": 279.3
+ },
+ "planted": {
+  "families": {
+   "affine_1_2^100": {
+    "n_sigs": 2000,
+    "n_edges": 1000,
+    "reuse": {
+     "n": 2000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 485,
+       "infinity": 0,
+       "table_hits": 487
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 511,
+       "infinity": 0,
+       "table_hits": 513
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 12.6,
+     "edges": 16.6
+    },
+    "pr_from_group_hits": {
+     "candidates": 20,
+     "recovered": 20,
+     "d_recovered": 1050500606870752485198228980304163450114633471186921402618710004465750886595
+    },
+    "pr_from_collisions": {
+     "candidates": 80,
+     "recovered": 80,
+     "d_recovered": 1050500606870752485198228980304163450114633471186921402618710004465750886595
+    },
+    "pr2_const_diff": {
+     "edges": {
+      "candidates": 7992,
+      "recovered": 1220,
+      "d_recovered": 1050500606870752485198228980304163450114633471186921402618710004465750886595
+     },
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 1000,
+     "max_abs_z_bits": 3.604996681213379,
+     "argmax_bit": 92,
+     "max_abs_z_walsh": 4.174206733703613,
+     "n_walsh": 1408,
+     "argmax_walsh": 1228,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 1000,
+     "nodup_max_abs_z_bits": 3.604996681213379,
+     "nodup_argmax_bit": 92,
+     "nodup_max_abs_z_walsh": 4.174206733703613,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 1228,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 2000,
+     "n_input_bits": 512,
+     "max_abs_z": 4.740464210510254,
+     "argmax": [
+      89,
+      101
+     ]
+    },
+    "oracle": {
+     "k_diff_support": 515,
+     "k_diff_collisions": 485
+    }
+   },
+   "affine_2_5": {
+    "n_sigs": 2000,
+    "n_edges": 1000,
+    "reuse": {
+     "n": 2000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 1
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 503,
+       "infinity": 0,
+       "table_hits": 505
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 493,
+       "infinity": 0,
+       "table_hits": 495
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 12.2,
+     "edges": 16.3
+    },
+    "pr_from_group_hits": {
+     "candidates": 21,
+     "recovered": 21,
+     "d_recovered": 1050500606870752485198228980304163450114633471186921402618710004465750886595
+    },
+    "pr_from_collisions": {
+     "candidates": 80,
+     "recovered": 80,
+     "d_recovered": 1050500606870752485198228980304163450114633471186921402618710004465750886595
+    },
+    "pr2_const_diff": {
+     "edges": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 1000,
+     "max_abs_z_bits": 2.972541093826294,
+     "argmax_bit": 250,
+     "max_abs_z_walsh": 3.2255232334136963,
+     "n_walsh": 1408,
+     "argmax_walsh": 1373,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 1000,
+     "nodup_max_abs_z_bits": 2.972541093826294,
+     "nodup_argmax_bit": 250,
+     "nodup_max_abs_z_walsh": 3.2255232334136963,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 1373,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 2000,
+     "n_input_bits": 512,
+     "max_abs_z": 4.516857147216797,
+     "argmax": [
+      121,
+      467
+     ]
+    },
+    "oracle": {
+     "k_diff_support": 1000,
+     "k_diff_collisions": 0
+    }
+   },
+   "affine_half_0": {
+    "n_sigs": 2000,
+    "n_edges": 1000,
+    "reuse": {
+     "n": 2000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 465,
+       "table_hits": 465
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 535,
+       "table_hits": 535
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 12.6,
+     "edges": 16.8
+    },
+    "pr_from_group_hits": {
+     "candidates": 20,
+     "recovered": 20,
+     "d_recovered": 1050500606870752485198228980304163450114633471186921402618710004465750886595
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "edges": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 1000,
+     "max_abs_z_bits": 3.1622776985168457,
+     "argmax_bit": 120,
+     "max_abs_z_walsh": 3.4785053730010986,
+     "n_walsh": 1408,
+     "argmax_walsh": 1129,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 1000,
+     "nodup_max_abs_z_bits": 3.1622776985168457,
+     "nodup_argmax_bit": 120,
+     "nodup_max_abs_z_walsh": 3.4785053730010986,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 1129,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 2000,
+     "n_input_bits": 512,
+     "max_abs_z": 4.561578750610352,
+     "argmax": [
+      232,
+      99
+     ]
+    },
+    "oracle": {
+     "k_diff_support": 1000,
+     "k_diff_collisions": 0
+    }
+   },
+   "affine_7_random": {
+    "n_sigs": 2000,
+    "n_edges": 1000,
+    "reuse": {
+     "n": 2000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 12.2,
+     "edges": 16.1
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "edges": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 1000,
+     "max_abs_z_bits": 3.3520143032073975,
+     "argmax_bit": 49,
+     "max_abs_z_walsh": 3.604996681213379,
+     "n_walsh": 1408,
+     "argmax_walsh": 667,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 1000,
+     "nodup_max_abs_z_bits": 3.3520143032073975,
+     "nodup_argmax_bit": 49,
+     "nodup_max_abs_z_walsh": 3.604996681213379,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 667,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 2000,
+     "n_input_bits": 512,
+     "max_abs_z": 4.4721360206604,
+     "argmax": [
+      102,
+      70
+     ]
+    },
+    "oracle": {
+     "k_diff_support": 1000,
+     "k_diff_collisions": 0
+    }
+   },
+   "affine_1_random": {
+    "n_sigs": 2000,
+    "n_edges": 1000,
+    "reuse": {
+     "n": 2000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 515,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 481,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 11.9,
+     "edges": 16.1
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 80,
+     "recovered": 80,
+     "d_recovered": 1050500606870752485198228980304163450114633471186921402618710004465750886595
+    },
+    "pr2_const_diff": {
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "edges": {
+      "candidates": 7992,
+      "recovered": 1415,
+      "d_recovered": 1050500606870752485198228980304163450114633471186921402618710004465750886595
+     }
+    },
+    "xr": {
+     "pairs": 1000,
+     "max_abs_z_bits": 2.972541093826294,
+     "argmax_bit": 131,
+     "max_abs_z_walsh": 3.1622776985168457,
+     "n_walsh": 1408,
+     "argmax_walsh": 1042,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 1000,
+     "nodup_max_abs_z_bits": 2.972541093826294,
+     "nodup_argmax_bit": 131,
+     "nodup_max_abs_z_walsh": 3.1622776985168457,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 1042,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 2000,
+     "n_input_bits": 512,
+     "max_abs_z": 4.427414417266846,
+     "argmax": [
+      115,
+      63
+     ]
+    },
+    "oracle": {
+     "k_diff_support": 485,
+     "k_diff_collisions": 515
+    }
+   },
+   "xor_w32": {
+    "n_sigs": 2000,
+    "n_edges": 1000,
+    "reuse": {
+     "n": 2000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 1,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 11.9,
+     "edges": 16.2
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 1,
+     "recovered": 1,
+     "d_recovered": 1050500606870752485198228980304163450114633471186921402618710004465750886595
+    },
+    "pr2_const_diff": {
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "edges": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 1000,
+     "max_abs_z_bits": 3.099032163619995,
+     "argmax_bit": 190,
+     "max_abs_z_walsh": 3.2255232334136963,
+     "n_walsh": 1408,
+     "argmax_walsh": 488,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 1000,
+     "nodup_max_abs_z_bits": 3.099032163619995,
+     "nodup_argmax_bit": 190,
+     "nodup_max_abs_z_walsh": 3.2255232334136963,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 488,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 2000,
+     "n_input_bits": 512,
+     "max_abs_z": 4.382693290710449,
+     "argmax": [
+      80,
+      14
+     ]
+    },
+    "oracle": {
+     "k_diff_support": 1000,
+     "k_diff_collisions": 0
+    }
+   },
+   "support_1": {
+    "n_sigs": 2000,
+    "n_edges": 1000,
+    "reuse": {
+     "n": 2000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 498,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 498,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 12.4,
+     "edges": 16.3
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 80,
+     "recovered": 80,
+     "d_recovered": 1050500606870752485198228980304163450114633471186921402618710004465750886595
+    },
+    "pr2_const_diff": {
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "edges": {
+      "candidates": 7992,
+      "recovered": 761,
+      "d_recovered": 1050500606870752485198228980304163450114633471186921402618710004465750886595
+     }
+    },
+    "xr": {
+     "pairs": 1000,
+     "max_abs_z_bits": 2.8460500240325928,
+     "argmax_bit": 10,
+     "max_abs_z_walsh": 3.415259838104248,
+     "n_walsh": 1408,
+     "argmax_walsh": 917,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 1000,
+     "nodup_max_abs_z_bits": 2.8460500240325928,
+     "nodup_argmax_bit": 10,
+     "nodup_max_abs_z_walsh": 3.415259838104248,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 917,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 2000,
+     "n_input_bits": 512,
+     "max_abs_z": 4.248528957366943,
+     "argmax": [
+      10,
+      153
+     ]
+    },
+    "oracle": {
+     "k_diff_support": 502,
+     "k_diff_collisions": 498
+    }
+   },
+   "support_16": {
+    "n_sigs": 2000,
+    "n_edges": 1000,
+    "reuse": {
+     "n": 2000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 434,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 502,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 12.8,
+     "edges": 16.7
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 80,
+     "recovered": 80,
+     "d_recovered": 1050500606870752485198228980304163450114633471186921402618710004465750886595
+    },
+    "pr2_const_diff": {
+     "edges": {
+      "candidates": 7992,
+      "recovered": 73,
+      "d_recovered": 1050500606870752485198228980304163450114633471186921402618710004465750886595
+     },
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 1000,
+     "max_abs_z_bits": 2.8460500240325928,
+     "argmax_bit": 223,
+     "max_abs_z_walsh": 3.6682422161102295,
+     "n_walsh": 1408,
+     "argmax_walsh": 660,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 1000,
+     "nodup_max_abs_z_bits": 2.8460500240325928,
+     "nodup_argmax_bit": 223,
+     "nodup_max_abs_z_walsh": 3.6682422161102295,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 660,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 2000,
+     "n_input_bits": 512,
+     "max_abs_z": 4.561578750610352,
+     "argmax": [
+      17,
+      29
+     ]
+    },
+    "oracle": {
+     "k_diff_support": 566,
+     "k_diff_collisions": 434
+    }
+   },
+   "support_4096": {
+    "n_sigs": 2000,
+    "n_edges": 1000,
+    "reuse": {
+     "n": 2000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 12.1,
+     "edges": 16.0
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "edges": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 1000,
+     "max_abs_z_bits": 2.782804489135742,
+     "argmax_bit": 8,
+     "max_abs_z_walsh": 3.2255232334136963,
+     "n_walsh": 1408,
+     "argmax_walsh": 613,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 1000,
+     "nodup_max_abs_z_bits": 2.782804489135742,
+     "nodup_argmax_bit": 8,
+     "nodup_max_abs_z_walsh": 3.2255232334136963,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 613,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 2000,
+     "n_input_bits": 512,
+     "max_abs_z": 4.516857147216797,
+     "argmax": [
+      70,
+      101
+     ]
+    },
+    "oracle": {
+     "k_diff_support": 1000,
+     "k_diff_collisions": 0
+    }
+   },
+   "support_65536": {
+    "n_sigs": 2000,
+    "n_edges": 1000,
+    "reuse": {
+     "n": 2000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 12.0,
+     "edges": 16.2
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "edges": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 1000,
+     "max_abs_z_bits": 3.1622776985168457,
+     "argmax_bit": 23,
+     "max_abs_z_walsh": 3.604996681213379,
+     "n_walsh": 1408,
+     "argmax_walsh": 305,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 1000,
+     "nodup_max_abs_z_bits": 3.1622776985168457,
+     "nodup_argmax_bit": 23,
+     "nodup_max_abs_z_walsh": 3.604996681213379,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 305,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 2000,
+     "n_input_bits": 512,
+     "max_abs_z": 4.740464210510254,
+     "argmax": [
+      24,
+      451
+     ]
+    },
+    "oracle": {
+     "k_diff_support": 1000,
+     "k_diff_collisions": 0
+    }
+   },
+   "support_1048576": {
+    "n_sigs": 2000,
+    "n_edges": 1000,
+    "reuse": {
+     "n": 2000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 12.0,
+     "edges": 16.0
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "edges": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 1000,
+     "max_abs_z_bits": 3.2255232334136963,
+     "argmax_bit": 52,
+     "max_abs_z_walsh": 3.73148775100708,
+     "n_walsh": 1408,
+     "argmax_walsh": 394,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 1000,
+     "nodup_max_abs_z_bits": 3.2255232334136963,
+     "nodup_argmax_bit": 52,
+     "nodup_max_abs_z_walsh": 3.73148775100708,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 394,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 2000,
+     "n_input_bits": 512,
+     "max_abs_z": 4.3379716873168945,
+     "argmax": [
+      61,
+      419
+     ]
+    },
+    "oracle": {
+     "k_diff_support": 1000,
+     "k_diff_collisions": 0
+    }
+   },
+   "support_4294967296": {
+    "n_sigs": 2000,
+    "n_edges": 1000,
+    "reuse": {
+     "n": 2000,
+     "duplicate_R": 0
+    },
+    "group_scan": {
+     "sampled_1000": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     },
+     "edges": {
+      "1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/2": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-1/3": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      },
+      "-2^-16": {
+       "pairs": 1000,
+       "collisions": 0,
+       "infinity": 0,
+       "table_hits": 0
+      }
+     }
+    },
+    "group_seconds": {
+     "sampled_1000": 11.9,
+     "edges": 15.9
+    },
+    "pr_from_group_hits": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr_from_collisions": {
+     "candidates": 0,
+     "recovered": 0,
+     "d_recovered": null
+    },
+    "pr2_const_diff": {
+     "sampled_1000": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     },
+     "edges": {
+      "candidates": 7992,
+      "recovered": 0,
+      "d_recovered": null
+     }
+    },
+    "xr": {
+     "pairs": 1000,
+     "max_abs_z_bits": 2.782804489135742,
+     "argmax_bit": 145,
+     "max_abs_z_walsh": 3.604996681213379,
+     "n_walsh": 1408,
+     "argmax_walsh": 363,
+     "xdiff_collisions": 0,
+     "nodup_pairs": 1000,
+     "nodup_max_abs_z_bits": 2.782804489135742,
+     "nodup_argmax_bit": 145,
+     "nodup_max_abs_z_walsh": 3.604996681213379,
+     "nodup_n_walsh": 1408,
+     "nodup_argmax_walsh": 363,
+     "nodup_xdiff_collisions": 0
+    },
+    "xm": {
+     "n": 2000,
+     "n_input_bits": 512,
+     "max_abs_z": 4.4721360206604,
+     "argmax": [
+      152,
+      395
+     ]
+    },
+    "oracle": {
+     "k_diff_support": 1000,
+     "k_diff_collisions": 0
+    }
+   }
+  },
+  "seconds": 364.1
+ }
+}

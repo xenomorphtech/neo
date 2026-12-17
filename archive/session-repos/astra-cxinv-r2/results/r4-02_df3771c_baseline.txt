@@ -1,0 +1,23 @@
+#02 df3771c wall=407s baseline r4 (positive control): GPT d=384 L=6 byte tokens, TBS 2^14, DBS 64 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0040 word_exact_rate=0.0000 num_steps=2093
+val_bpb:          8.000669
+rounds:           4
+valid_rate:       0.000000
+exact_rate:       0.000000
+word_true_rate:   0.000000
+bpb_w0:           8.000682
+bpb_w1:           8.000551
+bpb_w2:           8.000742
+bpb_w3:           8.000703
+byte_acc:         0.003961
+word_exact_rate:  0.000000
+wordexact_w0:     0.000000
+wordexact_w1:     0.000000
+wordexact_w2:     0.000000
+wordexact_w3:     0.000000
+training_seconds: 300.1
+total_seconds:    401.9
+peak_vram_mb:     629.5
+total_tokens_M:   34.3
+num_steps:        2093
+num_params_M:     11.1
+depth:            6

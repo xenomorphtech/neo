@@ -1,0 +1,51 @@
+{
+  "P_hex": "c89df78c897c0198fb9f7e1c26018a9985ac398f4d0794f518e0b28a01a1f753c1b47765d4b91f4e020292b4b6e8335f5b0cb718a165be0ff0ed46fe9b2c0e561cec6d61d472bbf0f79e88e4270e210853749d53abd6561ddcd8127e4c00050f85be49a589c4c8416cd296acbc427aa1",
+  "aux_hex": "4ee6f2da36c8ec2b9a04f551518c870d189954326dc679333d968320688bedb5",
+  "byte_order": "big-endian output integers and counter; bit arrays MSB first",
+  "constructions": [
+    "A",
+    "B",
+    "C",
+    "C-expand",
+    "D",
+    "null"
+  ],
+  "fixed_secret_hex": "6728e7bc43fc593d2b0617eb118609fc84ddc0718a4adac4f314ce8b840cb69a",
+  "mapping": "nearest integer, ties to even; deduplicate inverse-mapped sponge grid",
+  "n": 262144,
+  "n4": 16384,
+  "null": "prefix=null-table-v1-seed-{seed}:; S1-S3: prefix || sec || index; S4: prefix || fixed_sec || P(counter) || index(0)",
+  "numpy": "2.5.5",
+  "python": "3.14.9",
+  "round_convention": "first R rounds for both permutations",
+  "s4_pairing": "adjacent",
+  "secret_generation": "shake_256(b'sample-secrets-v1').digest(32*N), split into 32-byte rows",
+  "sha_round_grid": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "sponge_round_grid": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    9,
+    12,
+    18,
+    24
+  ],
+  "workers": 8
+}

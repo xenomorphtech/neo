@@ -1,0 +1,20 @@
+#02 3809a35 wall=376s baseline: nanochat GPT d=384 L=6 byte tokens, TBS 2^14, DBS 64 bpb_A=8.0003 bpb_B=8.0003 bpb_C=8.0003 acc_A=0.0038 acc_C=0.0039 exactA_1=0.0039 num_steps=2058
+val_bpb:          8.000293
+acc_A:            0.003780
+acc_B:            0.003878
+acc_C:            0.003893
+bpb_A:            8.000307
+bpb_B:            8.000286
+bpb_C:            8.000286
+exactA_1:         0.003937
+exactA_2:         0.000000
+exactA_4:         0.000000
+exactA_8:         0.000000
+val_bpb_breakdown:8.000293
+training_seconds: 300.0
+total_seconds:    371.0
+peak_vram_mb:     894.4
+total_tokens_M:   33.7
+num_steps:        2058
+num_params_M:     11.1
+depth:            6

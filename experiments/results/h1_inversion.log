@@ -1,0 +1,101 @@
+[NULL] msg u=8 R= 1 emb     seed=1000 N=1048576 max=0.5029 z=  2.1 | w0(r1):0.503 w1(r0):0.501 w2(r0):0.502 | gen 1s train 121s
+[NULL] msg u=8 R= 1 emb     seed=1001 N=1048576 max=0.5023 z=  1.7 | w0(r1):0.500 w1(r0):0.502 w2(r0):0.501 | gen 1s train 121s
+[NULL] msg u=8 R= 1 emb     seed=1002 N=1048576 max=0.5030 z=  2.2 | w0(r1):0.503 w1(r0):0.503 w2(r0):0.502 | gen 1s train 121s
+[real] msg u=8 R= 1 emb     seed=0 N=1048576 max=1.0000 z=362.0 | w0(r1):1.000 w1(r0):0.502 w2(r0):0.501 | gen 1s train 121s
+[real] msg u=8 R= 2 emb     seed=0 N=1048576 max=1.0000 z=362.0 | w0(r2):1.000 w1(r1):1.000 w2(r0):0.496 | gen 1s train 121s
+[real] msg u=8 R= 3 emb     seed=0 N=1048576 max=1.0000 z=362.0 | w0(r3):1.000 w1(r2):1.000 w2(r1):1.000 | gen 1s train 121s
+[real] msg u=8 R= 4 emb     seed=0 N=1048576 max=1.0000 z=362.0 | w0(r4):1.000 w1(r3):1.000 w2(r2):1.000 | gen 1s train 121s
+[real] msg u=8 R= 5 emb     seed=0 N=1048576 max=0.9933 z=357.2 | w0(r5):0.993 w1(r4):0.989 w2(r3):0.982 | gen 1s train 121s
+[real] msg u=8 R= 6 emb     seed=0 N=1048576 max=0.7945 z=213.2 | w0(r6):0.795 w1(r5):0.517 w2(r4):0.510 | gen 1s train 121s
+[real] msg u=8 R= 7 emb     seed=0 N=1048576 max=0.5036 z=  2.6 | w0(r7):0.503 w1(r6):0.504 w2(r5):0.503 | gen 2s train 121s
+[real] msg u=8 R= 8 emb     seed=0 N=1048576 max=0.5033 z=  2.4 | w0(r8):0.503 w1(r7):0.503 w2(r6):0.501 | gen 1s train 121s
+[real] msg u=8 R= 9 emb     seed=0 N=1048576 max=0.5053 z=  3.9 | w0(r9):0.504 w1(r8):0.505 w2(r7):0.501 | gen 1s train 121s
+[real] msg u=8 R=10 emb     seed=0 N=1048576 max=0.5023 z=  1.6 | w0(r10):0.501 w1(r9):0.502 w2(r8):0.502 | gen 1s train 121s
+[real] msg u=8 R=12 emb     seed=0 N=1048576 max=0.5029 z=  2.1 | w0(r12):0.502 w1(r11):0.503 w2(r10):0.503 | gen 1s train 121s
+[real] msg u=8 R=16 emb     seed=0 N=1048576 max=0.5025 z=  1.8 | w0(r16):0.502 w1(r15):0.503 w2(r14):0.502 | gen 2s train 121s
+[real] msg u=8 R=24 emb     seed=0 N=1048576 max=0.5024 z=  1.7 | w0(r24):0.502 w1(r23):0.502 w2(r22):0.501 | gen 2s train 121s
+[real] msg u=8 R=64 emb     seed=0 N=1048576 max=0.5022 z=  1.6 | w0(r64):0.502 w1(r63):0.501 w2(r62):0.502 | gen 3s train 121s
+[NULL] msg u=8 R= 1 linear  seed=1000 N=1048576 max=0.5017 z=  1.2 | w0(r1):0.502 w1(r0):0.502 w2(r0):0.501 | gen 1s train 3s
+[NULL] msg u=8 R= 1 linear  seed=1001 N=1048576 max=0.5017 z=  1.2 | w0(r1):0.501 w1(r0):0.501 w2(r0):0.502 | gen 1s train 2s
+[real] msg u=8 R= 1 linear  seed=0 N=1048576 max=1.0000 z=362.0 | w0(r1):1.000 w1(r0):0.501 w2(r0):0.501 | gen 1s train 2s
+[real] msg u=8 R= 2 linear  seed=0 N=1048576 max=1.0000 z=362.0 | w0(r2):1.000 w1(r1):0.531 w2(r0):0.501 | gen 1s train 2s
+[real] msg u=8 R= 3 linear  seed=0 N=1048576 max=1.0000 z=362.0 | w0(r3):1.000 w1(r2):0.532 w2(r1):0.504 | gen 1s train 2s
+[real] msg u=8 R= 4 linear  seed=0 N=1048576 max=1.0000 z=362.0 | w0(r4):1.000 w1(r3):0.518 w2(r2):0.509 | gen 1s train 2s
+[real] msg u=8 R= 5 linear  seed=0 N=1048576 max=0.5297 z= 21.5 | w0(r5):0.515 w1(r4):0.530 w2(r3):0.508 | gen 1s train 2s
+[real] msg u=8 R= 6 linear  seed=0 N=1048576 max=0.5225 z= 16.3 | w0(r6):0.510 w1(r5):0.523 w2(r4):0.510 | gen 1s train 2s
+[real] msg u=8 R= 8 linear  seed=0 N=1048576 max=0.5179 z= 12.9 | w0(r8):0.502 w1(r7):0.518 w2(r6):0.512 | gen 1s train 2s
+[real] msg u=8 R=12 linear  seed=0 N=1048576 max=0.5019 z=  1.4 | w0(r12):0.500 w1(r11):0.501 w2(r10):0.502 | gen 1s train 2s
+[real] msg u=8 R=64 linear  seed=0 N=1048576 max=0.5023 z=  1.7 | w0(r64):0.502 w1(r63):0.502 w2(r62):0.501 | gen 3s train 2s
+[NULL] msg u=8 R= 1 emb     seed=1000 N=1048576 max=0.5028 z=  2.0 | w0(r1):0.502 w1(r0):0.502 w2(r0):0.502 w3(r0):0.502 w4(r0):0.503 w5(r0):0.503 w6(r0):0.501 w7(r0):0.501 | gen 1s train 121s
+[NULL] msg u=8 R= 1 emb     seed=1001 N=1048576 max=0.5037 z=  2.6 | w0(r1):0.502 w1(r0):0.503 w2(r0):0.501 w3(r0):0.502 w4(r0):0.502 w5(r0):0.502 w6(r0):0.504 w7(r0):0.501 | gen 1s train 121s
+[real] msg u=8 R= 1 emb     seed=0 N=1048576 max=1.0000 z=362.0 | w0(r1):1.000 w1(r0):0.502 w2(r0):0.501 w3(r0):0.502 w4(r0):0.502 w5(r0):0.502 w6(r0):0.501 w7(r0):0.503 | gen 1s train 121s
+[real] msg u=8 R= 2 emb     seed=0 N=1048576 max=1.0000 z=362.0 | w0(r2):1.000 w1(r1):1.000 w2(r0):0.501 w3(r0):0.503 w4(r0):0.502 w5(r0):0.503 w6(r0):0.503 w7(r0):0.502 | gen 1s train 121s
+[real] msg u=8 R= 3 emb     seed=0 N=1048576 max=1.0000 z=362.0 | w0(r3):1.000 w1(r2):1.000 w2(r1):0.991 w3(r0):0.503 w4(r0):0.502 w5(r0):0.502 w6(r0):0.503 w7(r0):0.502 | gen 1s train 121s
+[real] msg u=8 R= 4 emb     seed=0 N=1048576 max=0.9998 z=361.9 | w0(r4):1.000 w1(r3):1.000 w2(r2):0.983 w3(r1):0.501 w4(r0):0.501 w5(r0):0.501 w6(r0):0.502 w7(r0):0.502 | gen 1s train 121s
+[real] msg u=8 R= 5 emb     seed=0 N=1048576 max=0.9759 z=344.6 | w0(r5):0.976 w1(r4):0.960 w2(r3):0.875 w3(r2):0.500 w4(r1):0.502 w5(r0):0.502 w6(r0):0.503 w7(r0):0.501 | gen 1s train 121s
+[real] msg u=8 R= 6 emb     seed=0 N=1048576 max=0.5033 z=  2.4 | w0(r6):0.500 w1(r5):0.501 w2(r4):0.502 w3(r3):0.502 w4(r2):0.502 w5(r1):0.502 w6(r0):0.503 w7(r0):0.502 | gen 1s train 121s
+[real] msg u=8 R= 7 emb     seed=0 N=1048576 max=0.5030 z=  2.2 | w0(r7):0.502 w1(r6):0.502 w2(r5):0.501 w3(r4):0.500 w4(r3):0.502 w5(r2):0.502 w6(r1):0.503 w7(r0):0.502 | gen 1s train 121s
+[real] msg u=8 R= 8 emb     seed=0 N=1048576 max=0.5029 z=  2.1 | w0(r8):0.502 w1(r7):0.503 w2(r6):0.501 w3(r5):0.502 w4(r4):0.501 w5(r3):0.502 w6(r2):0.501 w7(r1):0.502 | gen 1s train 121s
+[real] msg u=8 R=10 emb     seed=0 N=1048576 max=0.5028 z=  2.0 | w0(r10):0.503 w1(r9):0.502 w2(r8):0.501 w3(r7):0.502 w4(r6):0.503 w5(r5):0.503 w6(r4):0.502 w7(r3):0.503 | gen 1s train 121s
+[real] msg u=8 R=12 emb     seed=0 N=1048576 max=0.5037 z=  2.7 | w0(r12):0.502 w1(r11):0.503 w2(r10):0.504 w3(r9):0.501 w4(r8):0.501 w5(r7):0.502 w6(r6):0.504 w7(r5):0.501 | gen 1s train 121s
+[real] msg u=8 R=16 emb     seed=0 N=1048576 max=0.5029 z=  2.1 | w0(r16):0.502 w1(r15):0.502 w2(r14):0.501 w3(r13):0.503 w4(r12):0.502 w5(r11):0.503 w6(r10):0.503 w7(r9):0.503 | gen 1s train 132s
+[real] msg u=8 R=24 emb     seed=0 N=1048576 max=0.5028 z=  2.0 | w0(r24):0.502 w1(r23):0.502 w2(r22):0.503 w3(r21):0.502 w4(r20):0.502 w5(r19):0.502 w6(r18):0.502 w7(r17):0.503 | gen 2s train 121s
+[real] msg u=8 R=64 emb     seed=0 N=1048576 max=0.5035 z=  2.5 | w0(r64):0.503 w1(r63):0.501 w2(r62):0.503 w3(r61):0.503 w4(r60):0.503 w5(r59):0.501 w6(r58):0.501 w7(r57):0.502 | gen 3s train 121s
+[NULL] key u=8 R= 1 emb     seed=1000 N=1048576 max=0.5027 z=  2.0 | w0(r1):0.501 w1(r1):0.502 w2(r1):0.501 w3(r1):0.502 w4(r1):0.503 w5(r1):0.501 w6(r1):0.502 w7(r1):0.502 | gen 0s train 130s
+[NULL] key u=8 R= 1 emb     seed=1001 N=1048576 max=0.5036 z=  2.6 | w0(r1):0.501 w1(r1):0.504 w2(r1):0.502 w3(r1):0.502 w4(r1):0.503 w5(r1):0.501 w6(r1):0.502 w7(r1):0.502 | gen 0s train 130s
+[real] key u=8 R= 1 emb     seed=0 N=1048576 max=0.5037 z=  2.7 | w0(r1):0.502 w1(r1):0.500 w2(r1):0.502 w3(r1):0.502 w4(r1):0.502 w5(r1):0.502 w6(r1):0.501 w7(r1):0.504 | gen 0s train 130s
+[real] key u=8 R= 2 emb     seed=0 N=1048576 max=0.5037 z=  2.7 | w0(r2):0.501 w1(r2):0.502 w2(r2):0.501 w3(r2):0.501 w4(r2):0.502 w5(r2):0.504 w6(r2):0.502 w7(r2):0.503 | gen 0s train 129s
+[real] key u=8 R= 3 emb     seed=0 N=1048576 max=0.5046 z=  3.4 | w0(r3):0.502 w1(r3):0.502 w2(r3):0.502 w3(r3):0.502 w4(r3):0.501 w5(r3):0.501 w6(r3):0.502 w7(r3):0.505 | gen 0s train 129s
+[real] key u=8 R= 4 emb     seed=0 N=1048576 max=0.5031 z=  2.2 | w0(r4):0.502 w1(r4):0.502 w2(r4):0.501 w3(r4):0.501 w4(r4):0.501 w5(r4):0.503 w6(r4):0.503 w7(r4):0.502 | gen 1s train 129s
+[real] key u=8 R= 5 emb     seed=0 N=1048576 max=0.5036 z=  2.6 | w0(r5):0.502 w1(r5):0.502 w2(r5):0.502 w3(r5):0.503 w4(r5):0.502 w5(r5):0.503 w6(r5):0.504 w7(r5):0.501 | gen 0s train 129s
+[real] key u=8 R= 6 emb     seed=0 N=1048576 max=0.5033 z=  2.4 | w0(r6):0.501 w1(r6):0.502 w2(r6):0.501 w3(r6):0.503 w4(r6):0.502 w5(r6):0.501 w6(r6):0.503 w7(r6):0.502 | gen 0s train 130s
+[real] key u=8 R= 8 emb     seed=0 N=1048576 max=0.5034 z=  2.5 | w0(r8):0.501 w1(r8):0.503 w2(r8):0.502 w3(r8):0.502 w4(r8):0.502 w5(r8):0.502 w6(r8):0.503 w7(r8):0.501 | gen 0s train 130s
+[real] key u=8 R=12 emb     seed=0 N=1048576 max=0.5024 z=  1.7 | w0(r12):0.502 w1(r12):0.502 w2(r12):0.501 w3(r12):0.501 w4(r12):0.502 w5(r12):0.501 w6(r12):0.501 w7(r12):0.502 | gen 1s train 130s
+[real] key u=8 R=64 emb     seed=0 N=1048576 max=0.5024 z=  1.8 | w0(r64):0.502 w1(r64):0.501 w2(r64):0.501 w3(r64):0.502 w4(r64):0.501 w5(r64):0.501 w6(r64):0.501 w7(r64):0.502 | gen 2s train 130s
+[NULL] msg u=32 R= 1 emb     seed=1000 N=1048576 max=0.5020 z=  1.5 | w0(r1):0.502 | gen 2s train 153s
+[NULL] msg u=32 R= 1 emb     seed=1001 N=1048576 max=0.5033 z=  2.4 | w0(r1):0.503 | gen 4s train 152s
+[real] msg u=32 R= 1 emb     seed=0 N=1048576 max=1.0000 z=362.0 | w0(r1):1.000 | gen 6s train 152s
+[real] msg u=32 R= 2 emb     seed=0 N=1048576 max=1.0000 z=362.0 | w0(r2):1.000 | gen 4s train 152s
+[real] msg u=32 R= 3 emb     seed=0 N=1048576 max=1.0000 z=362.0 | w0(r3):1.000 | gen 6s train 152s
+[real] msg u=32 R= 4 emb     seed=0 N=1048576 max=1.0000 z=362.0 | w0(r4):1.000 | gen 6s train 152s
+[real] msg u=32 R= 5 emb     seed=0 N=1048576 max=0.5025 z=  1.8 | w0(r5):0.502 | gen 5s train 152s
+[real] msg u=32 R= 6 emb     seed=0 N=1048576 max=0.5045 z=  3.2 | w0(r6):0.504 | gen 6s train 152s
+[real] msg u=32 R= 7 emb     seed=0 N=1048576 max=0.5023 z=  1.7 | w0(r7):0.502 | gen 5s train 152s
+[real] msg u=32 R= 8 emb     seed=0 N=1048576 max=0.5020 z=  1.4 | w0(r8):0.502 | gen 6s train 153s
+[real] msg u=32 R=10 emb     seed=0 N=1048576 max=0.5041 z=  3.0 | w0(r10):0.504 | gen 11s train 152s
+[real] msg u=32 R=12 emb     seed=0 N=1048576 max=0.5034 z=  2.5 | w0(r12):0.503 | gen 6s train 155s
+[real] msg u=32 R=16 emb     seed=0 N=1048576 max=0.5035 z=  2.5 | w0(r16):0.503 | gen 5s train 161s
+[real] msg u=32 R=64 emb     seed=0 N=1048576 max=0.5026 z=  1.9 | w0(r64):0.503 | gen 11s train 161s
+[NULL] msg u=32 R= 1 linear  seed=1000 N=1048576 max=0.5017 z=  1.3 | w0(r1):0.502 | gen 6s train 6s
+[real] msg u=32 R= 1 linear  seed=0 N=1048576 max=1.0000 z=362.0 | w0(r1):1.000 | gen 5s train 6s
+[real] msg u=32 R= 2 linear  seed=0 N=1048576 max=1.0000 z=362.0 | w0(r2):1.000 | gen 6s train 7s
+[real] msg u=32 R= 3 linear  seed=0 N=1048576 max=1.0000 z=362.0 | w0(r3):1.000 | gen 6s train 6s
+[real] msg u=32 R= 4 linear  seed=0 N=1048576 max=1.0000 z=362.0 | w0(r4):1.000 | gen 5s train 6s
+[real] msg u=32 R= 6 linear  seed=0 N=1048576 max=0.5036 z=  2.6 | w0(r6):0.504 | gen 6s train 6s
+[real] msg u=32 R= 8 linear  seed=0 N=1048576 max=0.5023 z=  1.7 | w0(r8):0.502 | gen 5s train 6s
+[real] msg u=32 R=64 linear  seed=0 N=1048576 max=0.5021 z=  1.5 | w0(r64):0.502 | gen 10s train 6s
+[NULL] msg u=32 R= 1 emb     seed=1000 N=1048576 max=0.5035 z=  2.5 | w0(r1):0.503 w1(r0):0.502 w2(r0):0.504 w3(r0):0.502 w4(r0):0.502 w5(r0):0.503 w6(r0):0.502 w7(r0):0.502 | gen 5s train 161s
+[real] msg u=32 R= 1 emb     seed=0 N=1048576 max=0.9998 z=361.9 | w0(r1):1.000 w1(r0):0.503 w2(r0):0.502 w3(r0):0.502 w4(r0):0.504 w5(r0):0.503 w6(r0):0.503 w7(r0):0.503 | gen 5s train 161s
+[real] msg u=32 R= 2 emb     seed=0 N=1048576 max=0.9998 z=361.9 | w0(r2):1.000 w1(r1):0.506 w2(r0):0.502 w3(r0):0.502 w4(r0):0.503 w5(r0):0.502 w6(r0):0.502 w7(r0):0.502 | gen 5s train 161s
+[real] msg u=32 R= 3 emb     seed=0 N=1048576 max=0.9996 z=361.8 | w0(r3):1.000 w1(r2):0.503 w2(r1):0.503 w3(r0):0.503 w4(r0):0.504 w5(r0):0.502 w6(r0):0.502 w7(r0):0.502 | gen 4s train 160s
+[real] msg u=32 R= 4 emb     seed=0 N=1048576 max=0.9992 z=361.5 | w0(r4):0.999 w1(r3):0.503 w2(r2):0.503 w3(r1):0.503 w4(r0):0.504 w5(r0):0.502 w6(r0):0.503 w7(r0):0.505 | gen 4s train 155s
+[real] msg u=32 R= 5 emb     seed=0 N=1048576 max=0.5039 z=  2.8 | w0(r5):0.503 w1(r4):0.502 w2(r3):0.502 w3(r2):0.503 w4(r1):0.504 w5(r0):0.502 w6(r0):0.503 w7(r0):0.504 | gen 5s train 155s
+[real] msg u=32 R= 6 emb     seed=0 N=1048576 max=0.5036 z=  2.6 | w0(r6):0.503 w1(r5):0.502 w2(r4):0.502 w3(r3):0.502 w4(r2):0.502 w5(r1):0.503 w6(r0):0.503 w7(r0):0.504 | gen 4s train 156s
+[real] msg u=32 R= 8 emb     seed=0 N=1048576 max=0.5039 z=  2.8 | w0(r8):0.503 w1(r7):0.503 w2(r6):0.503 w3(r5):0.502 w4(r4):0.503 w5(r3):0.503 w6(r2):0.504 w7(r1):0.503 | gen 5s train 154s
+[real] msg u=32 R=12 emb     seed=0 N=1048576 max=0.5033 z=  2.4 | w0(r12):0.502 w1(r11):0.502 w2(r10):0.503 w3(r9):0.503 w4(r8):0.503 w5(r7):0.503 w6(r6):0.502 w7(r5):0.503 | gen 5s train 152s
+[NULL] msg u=8 R= 3 emb     seed=1000 N=8388608 max=0.5025 z=  1.8 | w0(r3):0.502 w1(r2):0.502 w2(r1):0.502 | gen 26s train 387s
+Traceback (most recent call last):
+  File "/home/sdancer/neo/experiments/h1/h1_ann_inversion.py", line 470, in <module>
+    main()
+    ~~~~^^
+  File "/home/sdancer/neo/experiments/h1/h1_ann_inversion.py", line 420, in main
+    run_cell(args.task, args.u, R, args.N, model, seed, False, args.epochs, args.out,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             transfer=args.transfer, verbose=args.verbose, vary=args.vary, n_test=args.ntest)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sdancer/neo/experiments/h1/h1_ann_inversion.py", line 376, in run_cell
+    res = train_eval(X, L, u, model=model, epochs=epochs, seed=seed, n_test=n_test, X_extra=Xx, L_extra=Lx, verbose=verbose)
+  File "/home/sdancer/neo/experiments/h1/h1_ann_inversion.py", line 280, in train_eval
+    Lt = torch.from_numpy(L).to(device).float()
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.03 GiB. GPU 0 has a total capacity of 5.66 GiB of which 2.01 GiB is free. Including non-PyTorch memory, this process has 3.16 GiB memory in use. Of the allocated memory 1.03 GiB is allocated by PyTorch, and 2.02 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+SWEEP DONE

@@ -1,0 +1,2365 @@
+{
+  "p": 144115188075855859,
+  "s": 29,
+  "summaries": [
+    {
+      "solver": "plain",
+      "n": 4,
+      "ell": 19,
+      "size": 524288,
+      "s": 29,
+      "trials": 10,
+      "successes": 7,
+      "planted_z_correct": 7,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 3.1616120544960724,
+      "median_wall_seconds": 2.9159842404915253,
+      "total_wall_seconds": 31.616120544960722,
+      "success_rate": 0.7,
+      "wilson_95": [
+        0.39677814746114537,
+        0.8922087325936989
+      ]
+    },
+    {
+      "solver": "enumeration",
+      "n": 4,
+      "ell": 19,
+      "size": 524288,
+      "s": 29,
+      "trials": 10,
+      "successes": 10,
+      "planted_z_correct": 10,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 4.729750168303144,
+      "median_wall_seconds": 3.8790371705108555,
+      "total_wall_seconds": 47.29750168303144,
+      "success_rate": 1.0,
+      "wilson_95": [
+        0.7224672001371107,
+        0.9999999999999999
+      ],
+      "mean_calls": 1.5
+    },
+    {
+      "solver": "plain",
+      "n": 8,
+      "ell": 15,
+      "size": 32768,
+      "s": 29,
+      "trials": 10,
+      "successes": 10,
+      "planted_z_correct": 10,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 0.6486829261993989,
+      "median_wall_seconds": 0.677137501508696,
+      "total_wall_seconds": 6.486829261993989,
+      "success_rate": 1.0,
+      "wilson_95": [
+        0.7224672001371107,
+        0.9999999999999999
+      ]
+    },
+    {
+      "solver": "enumeration",
+      "n": 8,
+      "ell": 15,
+      "size": 32768,
+      "s": 29,
+      "trials": 10,
+      "successes": 10,
+      "planted_z_correct": 10,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 0.5730406257003778,
+      "median_wall_seconds": 0.5587998770060949,
+      "total_wall_seconds": 5.730406257003779,
+      "success_rate": 1.0,
+      "wilson_95": [
+        0.7224672001371107,
+        0.9999999999999999
+      ],
+      "mean_calls": 1
+    },
+    {
+      "solver": "plain",
+      "n": 16,
+      "ell": 12,
+      "size": 4096,
+      "s": 29,
+      "trials": 10,
+      "successes": 10,
+      "planted_z_correct": 10,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 0.0745521798991831,
+      "median_wall_seconds": 0.06653232499957085,
+      "total_wall_seconds": 0.745521798991831,
+      "success_rate": 1.0,
+      "wilson_95": [
+        0.7224672001371107,
+        0.9999999999999999
+      ]
+    },
+    {
+      "solver": "enumeration",
+      "n": 16,
+      "ell": 12,
+      "size": 4096,
+      "s": 29,
+      "trials": 10,
+      "successes": 10,
+      "planted_z_correct": 10,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 0.13104812920209952,
+      "median_wall_seconds": 0.10107728101138491,
+      "total_wall_seconds": 1.3104812920209952,
+      "success_rate": 1.0,
+      "wilson_95": [
+        0.7224672001371107,
+        0.9999999999999999
+      ],
+      "mean_calls": 1
+    }
+  ],
+  "trials": [
+    {
+      "solver": "plain",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60000,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 70378850,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1047078,
+              1047772
+            ],
+            "candidates": [
+              1047078,
+              1047772
+            ]
+          }
+        ],
+        "peak_list_size": 1047772,
+        "peak_candidates": 1047772,
+        "peak_level_size": 2097152
+      },
+      "wall_seconds": 3.9738543989951722
+    },
+    {
+      "solver": "plain",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60001,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -50419519,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1048125,
+              1048533
+            ],
+            "candidates": [
+              1048125,
+              1048533
+            ]
+          }
+        ],
+        "peak_list_size": 1048533,
+        "peak_candidates": 1048533,
+        "peak_level_size": 2097152
+      },
+      "wall_seconds": 2.730322344985325
+    },
+    {
+      "solver": "plain",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60002,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": -496002230,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1049567,
+              1048183
+            ],
+            "candidates": [
+              1049567,
+              1048183
+            ]
+          }
+        ],
+        "peak_list_size": 1049567,
+        "peak_candidates": 1049567,
+        "peak_level_size": 2097750
+      },
+      "wall_seconds": 3.760078549006721
+    },
+    {
+      "solver": "plain",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60003,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 439072842,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1050285,
+              1049156
+            ],
+            "candidates": [
+              1050285,
+              1049156
+            ]
+          }
+        ],
+        "peak_list_size": 1050285,
+        "peak_candidates": 1050285,
+        "peak_level_size": 2099441
+      },
+      "wall_seconds": 1.5818231670127716
+    },
+    {
+      "solver": "plain",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60004,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 24023920,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1047500,
+              1046501
+            ],
+            "candidates": [
+              1047500,
+              1046501
+            ]
+          }
+        ],
+        "peak_list_size": 1047500,
+        "peak_candidates": 1047500,
+        "peak_level_size": 2097152
+      },
+      "wall_seconds": 4.880532518989639
+    },
+    {
+      "solver": "plain",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60005,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -247210419,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1047227,
+              1051459
+            ],
+            "candidates": [
+              1047227,
+              1051459
+            ]
+          }
+        ],
+        "peak_list_size": 1051459,
+        "peak_candidates": 1051459,
+        "peak_level_size": 2098686
+      },
+      "wall_seconds": 4.556837815995095
+    },
+    {
+      "solver": "plain",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60006,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -211855842,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1049858,
+              1047483
+            ],
+            "candidates": [
+              1049858,
+              1047483
+            ]
+          }
+        ],
+        "peak_list_size": 1049858,
+        "peak_candidates": 1049858,
+        "peak_level_size": 2097341
+      },
+      "wall_seconds": 1.6488329400017392
+    },
+    {
+      "solver": "plain",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60007,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -374174635,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1048594,
+              1048058
+            ],
+            "candidates": [
+              1048594,
+              1048058
+            ]
+          }
+        ],
+        "peak_list_size": 1048594,
+        "peak_candidates": 1048594,
+        "peak_level_size": 2097152
+      },
+      "wall_seconds": 3.1016461359977257
+    },
+    {
+      "solver": "plain",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60008,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 389383892,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1050246,
+              1049284
+            ],
+            "candidates": [
+              1050246,
+              1049284
+            ]
+          }
+        ],
+        "peak_list_size": 1050246,
+        "peak_candidates": 1050246,
+        "peak_level_size": 2099530
+      },
+      "wall_seconds": 2.703935919998912
+    },
+    {
+      "solver": "plain",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60009,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": -83081329,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1048415,
+              1048704
+            ],
+            "candidates": [
+              1048415,
+              1048704
+            ]
+          }
+        ],
+        "peak_list_size": 1048704,
+        "peak_candidates": 1048704,
+        "peak_level_size": 2097152
+      },
+      "wall_seconds": 2.678256753977621
+    },
+    {
+      "solver": "enumeration",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60000,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 70378850,
+      "residual": 2,
+      "solver_stats": {
+        "calls": 4,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 13.894316135992995
+    },
+    {
+      "solver": "enumeration",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60001,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -50419519,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 1.7907548650109675
+    },
+    {
+      "solver": "enumeration",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60002,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -496002230,
+      "residual": 1,
+      "solver_stats": {
+        "calls": 2,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 6.908925941999769
+    },
+    {
+      "solver": "enumeration",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60003,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 439072842,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 4.111284223006805
+    },
+    {
+      "solver": "enumeration",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60004,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 24023920,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 3.683629129023757
+    },
+    {
+      "solver": "enumeration",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60005,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -247210419,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 2.97223052001209
+    },
+    {
+      "solver": "enumeration",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60006,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -211855842,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 4.074445211997954
+    },
+    {
+      "solver": "enumeration",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60007,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -374174635,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 3.0405643149861135
+    },
+    {
+      "solver": "enumeration",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60008,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 389383892,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 1.5474199000163935
+    },
+    {
+      "solver": "enumeration",
+      "n": 4,
+      "ell": 19,
+      "s": 29,
+      "seed": 60009,
+      "max_calls": 1073741823,
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -83081329,
+      "residual": 1,
+      "solver_stats": {
+        "calls": 2,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 5.273931440984597
+    },
+    {
+      "solver": "plain",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60000,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 85206039,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65631,
+              65621,
+              65350,
+              66077
+            ],
+            "candidates": [
+              65631,
+              65621,
+              65350,
+              66077
+            ]
+          },
+          {
+            "retained": [
+              262144,
+              262144
+            ],
+            "candidates": [
+              263336,
+              263917
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 263917,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.7388441009970848
+    },
+    {
+      "solver": "plain",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60001,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 51294362,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65511,
+              65346,
+              65571,
+              65353
+            ],
+            "candidates": [
+              65511,
+              65346,
+              65571,
+              65353
+            ]
+          },
+          {
+            "retained": [
+              261765,
+              260437
+            ],
+            "candidates": [
+              261765,
+              260437
+            ]
+          }
+        ],
+        "peak_list_size": 261765,
+        "peak_candidates": 261765,
+        "peak_level_size": 522202
+      },
+      "wall_seconds": 0.7283752529765479
+    },
+    {
+      "solver": "plain",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60002,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -121084037,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65421,
+              65557,
+              65947,
+              65437
+            ],
+            "candidates": [
+              65421,
+              65557,
+              65947,
+              65437
+            ]
+          },
+          {
+            "retained": [
+              261853,
+              262144
+            ],
+            "candidates": [
+              261853,
+              263217
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 263217,
+        "peak_level_size": 523997
+      },
+      "wall_seconds": 0.8188992459909059
+    },
+    {
+      "solver": "plain",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60003,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -527342464,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65675,
+              65339,
+              65898,
+              65823
+            ],
+            "candidates": [
+              65675,
+              65339,
+              65898,
+              65823
+            ]
+          },
+          {
+            "retained": [
+              260956,
+              262144
+            ],
+            "candidates": [
+              260956,
+              264567
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 264567,
+        "peak_level_size": 523100
+      },
+      "wall_seconds": 0.6503734319994692
+    },
+    {
+      "solver": "plain",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60004,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 11224722,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65841,
+              65822,
+              65757,
+              65434
+            ],
+            "candidates": [
+              65841,
+              65822,
+              65757,
+              65434
+            ]
+          },
+          {
+            "retained": [
+              262144,
+              262144
+            ],
+            "candidates": [
+              262804,
+              262813
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 262813,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.7755045160010923
+    },
+    {
+      "solver": "plain",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60005,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -12990040,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65516,
+              65767,
+              65411,
+              65196
+            ],
+            "candidates": [
+              65516,
+              65767,
+              65411,
+              65196
+            ]
+          },
+          {
+            "retained": [
+              262144,
+              260098
+            ],
+            "candidates": [
+              263046,
+              260098
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 263046,
+        "peak_level_size": 522242
+      },
+      "wall_seconds": 0.3347342850174755
+    },
+    {
+      "solver": "plain",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60006,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 377022120,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65779,
+              65010,
+              65381,
+              65307
+            ],
+            "candidates": [
+              65779,
+              65010,
+              65381,
+              65307
+            ]
+          },
+          {
+            "retained": [
+              260265,
+              260241
+            ],
+            "candidates": [
+              260265,
+              260241
+            ]
+          }
+        ],
+        "peak_list_size": 260265,
+        "peak_candidates": 260265,
+        "peak_level_size": 520506
+      },
+      "wall_seconds": 0.7039015710179228
+    },
+    {
+      "solver": "plain",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60007,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -246747058,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65685,
+              64718,
+              65562,
+              65784
+            ],
+            "candidates": [
+              65685,
+              64718,
+              65562,
+              65784
+            ]
+          },
+          {
+            "retained": [
+              259110,
+              261911
+            ],
+            "candidates": [
+              259110,
+              261911
+            ]
+          }
+        ],
+        "peak_list_size": 261911,
+        "peak_candidates": 261911,
+        "peak_level_size": 521021
+      },
+      "wall_seconds": 0.5924452290055342
+    },
+    {
+      "solver": "plain",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60008,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 29613183,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65459,
+              65800,
+              65717,
+              65124
+            ],
+            "candidates": [
+              65459,
+              65800,
+              65717,
+              65124
+            ]
+          },
+          {
+            "retained": [
+              262144,
+              261901
+            ],
+            "candidates": [
+              262165,
+              261901
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 262165,
+        "peak_level_size": 524045
+      },
+      "wall_seconds": 0.5382286949898116
+    },
+    {
+      "solver": "plain",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60009,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 257373266,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65152,
+              65279,
+              66156,
+              65052
+            ],
+            "candidates": [
+              65152,
+              65279,
+              66156,
+              65052
+            ]
+          },
+          {
+            "retained": [
+              260573,
+              262144
+            ],
+            "candidates": [
+              260573,
+              263127
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 263127,
+        "peak_level_size": 522717
+      },
+      "wall_seconds": 0.6055229339981452
+    },
+    {
+      "solver": "enumeration",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60000,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 85206039,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.4039662099967245
+    },
+    {
+      "solver": "enumeration",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60001,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 51294362,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.827757055987604
+    },
+    {
+      "solver": "enumeration",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60002,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -121084037,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.8275452730013058
+    },
+    {
+      "solver": "enumeration",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60003,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -527342464,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.5033572929969523
+    },
+    {
+      "solver": "enumeration",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60004,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 11224722,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.6602264110115357
+    },
+    {
+      "solver": "enumeration",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60005,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -12990040,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.5309203850047197
+    },
+    {
+      "solver": "enumeration",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60006,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 377022120,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.7976376230071764
+    },
+    {
+      "solver": "enumeration",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60007,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -246747058,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.3154134110081941
+    },
+    {
+      "solver": "enumeration",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60008,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 29613183,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.5866793690074701
+    },
+    {
+      "solver": "enumeration",
+      "n": 8,
+      "ell": 15,
+      "s": 29,
+      "seed": 60009,
+      "max_calls": 1073741823,
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 257373266,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.27690322598209605
+    },
+    {
+      "solver": "plain",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60000,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 47956587,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8322,
+              8051,
+              8181,
+              8158,
+              8292,
+              8265,
+              8118,
+              8166
+            ],
+            "candidates": [
+              8322,
+              8051,
+              8181,
+              8158,
+              8292,
+              8265,
+              8118,
+              8166
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768,
+              32768,
+              32316
+            ],
+            "candidates": [
+              32880,
+              32794,
+              33318,
+              32316
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              523874,
+              517376
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 523874,
+        "peak_level_size": 130620
+      },
+      "wall_seconds": 0.09974263500771485
+    },
+    {
+      "solver": "plain",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60001,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -130889152,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8144,
+              8283,
+              8192,
+              8016,
+              8271,
+              8128,
+              8148,
+              8119
+            ],
+            "candidates": [
+              8144,
+              8283,
+              8192,
+              8016,
+              8271,
+              8128,
+              8148,
+              8119
+            ]
+          },
+          {
+            "retained": [
+              32665,
+              32045,
+              32768,
+              32353
+            ],
+            "candidates": [
+              32665,
+              32045,
+              32940,
+              32353
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              509669,
+              518000
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 518000,
+        "peak_level_size": 129831
+      },
+      "wall_seconds": 0.08634931899723597
+    },
+    {
+      "solver": "plain",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60002,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -359839378,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8215,
+              8197,
+              7992,
+              8018,
+              8124,
+              8291,
+              8199,
+              8137
+            ],
+            "candidates": [
+              8215,
+              8197,
+              7992,
+              8018,
+              8124,
+              8291,
+              8199,
+              8137
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              31406,
+              32768,
+              32768
+            ],
+            "candidates": [
+              33221,
+              31406,
+              32892,
+              32895
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              502243,
+              525135
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 525135,
+        "peak_level_size": 129710
+      },
+      "wall_seconds": 0.09182367700850591
+    },
+    {
+      "solver": "plain",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60003,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -421967922,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8059,
+              8163,
+              8324,
+              8189,
+              8144,
+              8293,
+              8184,
+              8202
+            ],
+            "candidates": [
+              8059,
+              8163,
+              8324,
+              8189,
+              8144,
+              8293,
+              8184,
+              8202
+            ]
+          },
+          {
+            "retained": [
+              31879,
+              32768,
+              32725,
+              32481
+            ],
+            "candidates": [
+              31879,
+              33093,
+              32725,
+              32481
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              511322,
+              518552
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 518552,
+        "peak_level_size": 129853
+      },
+      "wall_seconds": 0.08389525199891068
+    },
+    {
+      "solver": "plain",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60004,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -160326869,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8270,
+              8080,
+              8168,
+              8185,
+              8163,
+              8162,
+              8326,
+              8057
+            ],
+            "candidates": [
+              8270,
+              8080,
+              8168,
+              8185,
+              8163,
+              8162,
+              8326,
+              8057
+            ]
+          },
+          {
+            "retained": [
+              32407,
+              32414,
+              32054,
+              32668
+            ],
+            "candidates": [
+              32407,
+              32414,
+              32054,
+              32668
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              513358,
+              511285
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 513358,
+        "peak_level_size": 129543
+      },
+      "wall_seconds": 0.14444637799169868
+    },
+    {
+      "solver": "plain",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60005,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 252778275,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8115,
+              8187,
+              8209,
+              8283,
+              8147,
+              8298,
+              8262,
+              8129
+            ],
+            "candidates": [
+              8115,
+              8187,
+              8209,
+              8283,
+              8147,
+              8298,
+              8262,
+              8129
+            ]
+          },
+          {
+            "retained": [
+              32311,
+              32768,
+              32768,
+              32768
+            ],
+            "candidates": [
+              32311,
+              33449,
+              33152,
+              32768
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              517352,
+              524785
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 524785,
+        "peak_level_size": 130615
+      },
+      "wall_seconds": 0.04869662900455296
+    },
+    {
+      "solver": "plain",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60006,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 432294666,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8106,
+              8097,
+              8274,
+              8353,
+              8357,
+              8180,
+              8067,
+              8273
+            ],
+            "candidates": [
+              8106,
+              8097,
+              8274,
+              8353,
+              8357,
+              8180,
+              8067,
+              8273
+            ]
+          },
+          {
+            "retained": [
+              32106,
+              32768,
+              32768,
+              32690
+            ],
+            "candidates": [
+              32106,
+              33593,
+              33237,
+              32690
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              514074,
+              523706
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 523706,
+        "peak_level_size": 130332
+      },
+      "wall_seconds": 0.04685277899261564
+    },
+    {
+      "solver": "plain",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60007,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -523246594,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8184,
+              8198,
+              8124,
+              8350,
+              8359,
+              8119,
+              8108,
+              8050
+            ],
+            "candidates": [
+              8184,
+              8198,
+              8124,
+              8350,
+              8359,
+              8119,
+              8108,
+              8050
+            ]
+          },
+          {
+            "retained": [
+              32763,
+              32768,
+              32768,
+              31747
+            ],
+            "candidates": [
+              32763,
+              32963,
+              33090,
+              31747
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              524924,
+              508640
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 524924,
+        "peak_level_size": 130046
+      },
+      "wall_seconds": 0.04916939800023101
+    },
+    {
+      "solver": "plain",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60008,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -48687866,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8224,
+              8309,
+              8160,
+              8285,
+              8169,
+              8161,
+              8302,
+              8252
+            ],
+            "candidates": [
+              8224,
+              8309,
+              8160,
+              8285,
+              8169,
+              8161,
+              8302,
+              8252
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768,
+              32654,
+              32768
+            ],
+            "candidates": [
+              33608,
+              33051,
+              32654,
+              33318
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              525304,
+              521738
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 525304,
+        "peak_level_size": 130958
+      },
+      "wall_seconds": 0.04912019899347797
+    },
+    {
+      "solver": "plain",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60009,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -368033451,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8180,
+              8002,
+              8104,
+              8159,
+              8238,
+              8269,
+              8244,
+              8173
+            ],
+            "candidates": [
+              8180,
+              8002,
+              8104,
+              8159,
+              8238,
+              8269,
+              8244,
+              8173
+            ]
+          },
+          {
+            "retained": [
+              32219,
+              32037,
+              32768,
+              32768
+            ],
+            "candidates": [
+              32219,
+              32037,
+              33425,
+              33049
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              504466,
+              523764
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 523764,
+        "peak_level_size": 129792
+      },
+      "wall_seconds": 0.04542553299688734
+    },
+    {
+      "solver": "enumeration",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60000,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 47956587,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.23991466601728462
+    },
+    {
+      "solver": "enumeration",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60001,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -130889152,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.10685929001192562
+    },
+    {
+      "solver": "enumeration",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60002,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -359839378,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.10241336200851947
+    },
+    {
+      "solver": "enumeration",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60003,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -421967922,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.09562905400525779
+    },
+    {
+      "solver": "enumeration",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60004,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -160326869,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.09440847899531946
+    },
+    {
+      "solver": "enumeration",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60005,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 252778275,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.09974120001425035
+    },
+    {
+      "solver": "enumeration",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60006,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": 432294666,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.09735262300819159
+    },
+    {
+      "solver": "enumeration",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60007,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -523246594,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.22628994699334726
+    },
+    {
+      "solver": "enumeration",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60008,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -48687866,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.15319011398241855
+    },
+    {
+      "solver": "enumeration",
+      "n": 16,
+      "ell": 12,
+      "s": 29,
+      "seed": 60009,
+      "max_calls": 1073741823,
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": true,
+      "planted_witness_correct": false,
+      "planted_error": -368033451,
+      "residual": 0,
+      "solver_stats": {
+        "calls": 1,
+        "total_errors": 1073741823,
+        "exhausted": false
+      },
+      "wall_seconds": 0.09468255698448047
+    }
+  ]
+}

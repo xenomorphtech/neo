@@ -1,0 +1,8 @@
+d602b6b Session close-out (coordinator commit of any uncommitted deliverables)
+3715064 Record exhaustive counts, width certificates and reproducible checks
+ac9138f Prove the carry-path criterion and distinguish mass and variation rates
+7938b9d Classify rotation ranks and show how selectors reduce the joint support
+96b1b05 Derive the eight-word inverse, schedule geometry and first complete bit dependence
+d792d82 Cross-check both compressions and schedule dependencies against streamed subcubes
+3617096 Prove dependencies by witnesses and compute modular projection and carry supports
+0d2b5f1 Stream exhaustive small-width input and state tables in bounded batches

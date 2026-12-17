@@ -1,0 +1,8 @@
+6ce1fa6 Coordinator note: reading the floor tables (q99.9 of 8 seeds ~ max; identity floors; genuine 6-8 active rounds)
+cd185e9 Report seed quantiles and family-wise maxima with transfer reclassification
+108147c Measure specified adjacent-counter S4 pairs for every construction and round
+342f83b Verify A/C compression and separate word anchors from integer offsets
+bd4521d Coordinator: pure-reference fixture for construction A at R=4,5,6 (word offsets)
+641a08b Record full-size formula diagnostics, null calibration and transfer tables
+2796e1e Add seeded experiment runner and explicit checks for inconsistent requirements
+718a992 Implement reference derivations, permutation, native batches and pair statistics

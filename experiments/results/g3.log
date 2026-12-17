@@ -1,0 +1,91 @@
+=== structure 00:11:56
+FAILED structure
+=== bridges 00:13:31
+Traceback (most recent call last):
+  File "/home/sdancer/neo/experiments/g3_mellin.py", line 430, in <module>
+    main()
+    ~~~~^^
+  File "/home/sdancer/neo/experiments/g3_mellin.py", line 423, in main
+    data[a.stage] = stages[a.stage]()
+                    ~~~~~~~~~~~~~~~^^
+  File "/home/sdancer/neo/experiments/g3_mellin.py", line 198, in stage_bridges
+    F = np.exp(2j * np.pi * (x[None, :] * np.arange(q)[:, None]) % q / q)      # (q, q) [k][x]
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+TypeError: ufunc 'remainder' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+FAILED bridges
+=== kernels 00:13:32
+kernels u=8 rotr1: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=20.8, Mell<-Mell mean_n99=1.0, F<-M=196.5, M<-F=99.8
+kernels u=8 rotr2: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=36.2, Mell<-Mell mean_n99=1.0, F<-M=196.5, M<-F=99.8
+kernels u=8 rotr3: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=41.6, Mell<-Mell mean_n99=1.0, F<-M=196.5, M<-F=99.8
+kernels u=8 rotr5: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=42.0, Mell<-Mell mean_n99=1.0, F<-M=196.5, M<-F=99.8
+kernels u=8 rotr6: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=41.9, Mell<-Mell mean_n99=1.0, F<-M=196.5, M<-F=99.8
+kernels u=8 Sigma0: diagonal in {'W<-W': 1.0}; Fourier<-Fourier mean_n99=160.2, Mell<-Mell mean_n99=7.2, F<-M=214.0, M<-F=107.0
+kernels u=8 Sigma1: diagonal in {'W<-W': 1.0}; Fourier<-Fourier mean_n99=154.3, Mell<-Mell mean_n99=7.5, F<-M=215.2, M<-F=108.1
+kernels u=8 sigma0: diagonal in {'W<-W': 1.0}; Fourier<-Fourier mean_n99=153.5, Mell<-Mell mean_n99=7.8, F<-M=213.1, M<-F=106.9
+kernels u=8 sigma1: diagonal in {}; Fourier<-Fourier mean_n99=57.1, Mell<-Mell mean_n99=109.3, F<-M=212.3, M<-F=111.0
+kernels u=8 add_K0: diagonal in {'F<-F': 1.0}; Fourier<-Fourier mean_n99=1.0, Mell<-Mell mean_n99=110.0, F<-M=196.5, M<-F=99.8
+kernels u=8 add_1: diagonal in {'F<-F': 1.0}; Fourier<-Fourier mean_n99=1.0, Mell<-Mell mean_n99=109.4, F<-M=196.5, M<-F=99.8
+=== structure 00:23:07
+structure: {"fold_rotation_identity": {"4": {"values_checked": 16, "mismatches": 0}, "5": {"values_checked": 32, "mismatches": 0}, "8": {"values_checked": 256, "mismatches": 0}, "12": {"values_checked": 4096, "mismatches": 0}, "16": {"values_checked": 65536, "mismatches": 0}, "32": {"values_checked": 20004, "mismatches": 0}}, "group": {"4": {"M": 15, "primes": [3, 5], "phi": 8, "cyclic_factors": [2, 4], "exponent": 4, "order_of_2": 4, "generators": [2, 2], "unit_fraction": 0.5333333333333334}, "8": {"M": 255, "primes": [3, 5, 17], "phi": 128, "cyclic_factors": [2, 4, 16], "exponent": 16, "order_of_2": 8, "generators": [2, 2, 3], "unit_fraction": 0.5019607843137256}, "16": {"M": 65535, "primes": [3, 5, 17, 257], "phi": 32768, "cyclic_factors": [2, 4, 16, 256], "exponent": 256, "order_of_2": 16, "generators": [2, 2, 3, 3], "unit_fraction": 0.5000076295109485}, "32": {"M": 4294967295, "primes": [3, 5, 17, 257, 65537], "phi": 2147483648, "cyclic_factors": [2, 4, 16, 256, 65536], "exponent": 65536, "order_of_2": 32, "generators": [2, 2, 3, 3, 3], "unit_fraction": 0.5000000001164154}}, "gauss": {"4": {"M": 15, "n_chars": 8, "n_nontrivial": 7, "primitive_chars": 3, "min_abs_nontriv_unit_k": 1.732050807568877, "max_abs_nontriv_unit_k": 3.8729833462074184, "sqrtM": 3.872983346207417, "fraction_within_tol_of_sqrtM": 0.42857142857142855, "trivial_psi_row_nonzero_k": 4.0, "nontriv_psi_k0_max": 4.898587196589413e-16, "imprimitive_min": 1.732050807568877}, "8": {"M": 255, "n_chars": 128, "n_nontrivia
+wrote /home/sdancer/neo/experiments/results/g3_mellin.json in 0s
+=== bridges 00:23:08
+Traceback (most recent call last):
+  File "/home/sdancer/neo/experiments/g3_mellin.py", line 430, in <module>
+    main()
+    ~~~~^^
+  File "/home/sdancer/neo/experiments/g3_mellin.py", line 423, in main
+    data[a.stage] = stages[a.stage]()
+                    ~~~~~~~~~~~~~~~^^
+  File "/home/sdancer/neo/experiments/g3_mellin.py", line 198, in stage_bridges
+    F = np.exp(2j * np.pi * (x[None, :] * np.arange(q)[:, None]) % q / q)      # (q, q) [k][x]
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+TypeError: ufunc 'remainder' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+FAILED bridges
+=== kernels 00:23:08
+kernels u=8 rotr1: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=20.8, Mell<-Mell mean_n99=1.0, F<-M=196.5, M<-F=99.8
+kernels u=8 rotr2: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=36.2, Mell<-Mell mean_n99=1.0, F<-M=196.5, M<-F=99.8
+kernels u=8 rotr3: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=41.6, Mell<-Mell mean_n99=1.0, F<-M=196.5, M<-F=99.8
+kernels u=8 rotr5: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=42.0, Mell<-Mell mean_n99=1.0, F<-M=196.5, M<-F=99.8
+kernels u=8 rotr6: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=41.9, Mell<-Mell mean_n99=1.0, F<-M=196.5, M<-F=99.8
+kernels u=8 Sigma0: diagonal in {'W<-W': 1.0}; Fourier<-Fourier mean_n99=160.2, Mell<-Mell mean_n99=7.2, F<-M=214.0, M<-F=107.0
+kernels u=8 Sigma1: diagonal in {'W<-W': 1.0}; Fourier<-Fourier mean_n99=154.3, Mell<-Mell mean_n99=7.5, F<-M=215.2, M<-F=108.1
+kernels u=8 sigma0: diagonal in {'W<-W': 1.0}; Fourier<-Fourier mean_n99=153.5, Mell<-Mell mean_n99=7.8, F<-M=213.1, M<-F=106.9
+kernels u=8 sigma1: diagonal in {}; Fourier<-Fourier mean_n99=57.1, Mell<-Mell mean_n99=109.3, F<-M=212.3, M<-F=111.0
+kernels u=8 add_K0: diagonal in {'F<-F': 1.0}; Fourier<-Fourier mean_n99=1.0, Mell<-Mell mean_n99=110.0, F<-M=196.5, M<-F=99.8
+kernels u=8 add_1: diagonal in {'F<-F': 1.0}; Fourier<-Fourier mean_n99=1.0, Mell<-Mell mean_n99=109.4, F<-M=196.5, M<-F=99.8
+kernels u=16 rotr1: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=18.0, Mell<-Mell mean_n99=1.0, F<-M=47.5, M<-F=20.6
+kernels u=16 rotr3: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=35.4, Mell<-Mell mean_n99=1.0, F<-M=47.5, M<-F=20.6
+kernels u=16 rotr5: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=38.8, Mell<-Mell mean_n99=1.0, F<-M=47.5, M<-F=20.6
+kernels u=16 rotr6: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=42.1, Mell<-Mell mean_n99=1.0, F<-M=47.5, M<-F=20.6
+kernels u=16 rotr11: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=42.1, Mell<-Mell mean_n99=1.0, F<-M=47.5, M<-F=20.6
+kernels u=16 rotr12: diagonal in {'W<-W': 1.0, 'M<-M': 1.0}; Fourier<-Fourier mean_n99=35.9, Mell<-Mell mean_n99=1.0, F<-M=47.5, M<-F=20.6
+kernels u=16 Sigma0: diagonal in {'W<-W': 1.0}; Fourier<-Fourier mean_n99=16.2, Mell<-Mell mean_n99=3.1, F<-M=90.1, M<-F=36.5
+kernels u=16 Sigma1: diagonal in {'W<-W': 1.0}; Fourier<-Fourier mean_n99=18.3, Mell<-Mell mean_n99=3.1, F<-M=87.2, M<-F=37.5
+kernels u=16 sigma0: diagonal in {'W<-W': 1.0}; Fourier<-Fourier mean_n99=17.4, Mell<-Mell mean_n99=31.4, F<-M=89.0, M<-F=37.9
+kernels u=16 sigma1: diagonal in {'W<-W': 1.0}; Fourier<-Fourier mean_n99=11.0, Mell<-Mell mean_n99=39.2, F<-M=88.3, M<-F=39.4
+kernels u=16 add_K0: diagonal in {'F<-F': 1.0}; Fourier<-Fourier mean_n99=1.0, Mell<-Mell mean_n99=29.4, F<-M=47.5, M<-F=20.6
+kernels u=16 add_1: diagonal in {'F<-F': 1.0}; Fourier<-Fourier mean_n99=1.0, Mell<-Mell mean_n99=17.6, F<-M=47.5, M<-F=20.6
+wrote /home/sdancer/neo/experiments/results/g3_mellin.json in 20s
+ALLDONE
+=== structure 00:25:37
+structure: {"fold_rotation_identity": {"4": {"values_checked": 16, "mismatches": 0}, "5": {"values_checked": 32, "mismatches": 0}, "8": {"values_checked": 256, "mismatches": 0}, "12": {"values_checked": 4096, "mismatches": 0}, "16": {"values_checked": 65536, "mismatches": 0}, "32": {"values_checked": 20004, "mismatches": 0}}, "group": {"4": {"M": 15, "primes": [3, 5], "phi": 8, "cyclic_factors": [2, 4], "exponent": 4, "order_of_2": 4, "generators": [2, 2], "unit_fraction": 0.5333333333333334}, "8": {"M": 255, "primes": [3, 5, 17], "phi": 128, "cyclic_factors": [2, 4, 16], "exponent": 16, "order_of_2": 8, "generators": [2, 2, 3], "unit_fraction": 0.5019607843137256}, "16": {"M": 65535, "primes": [3, 5, 17, 257], "phi": 32768, "cyclic_factors": [2, 4, 16, 256], "exponent": 256, "order_of_2": 16, "generators": [2, 2, 3, 3], "unit_fraction": 0.5000076295109485}, "32": {"M": 4294967295, "primes": [3, 5, 17, 257, 65537], "phi": 2147483648, "cyclic_factors": [2, 4, 16, 256, 65536], "exponent": 65536, "order_of_2": 32, "generators": [2, 2, 3, 3, 3], "unit_fraction": 0.5000000001164154}}, "gauss": {"4": {"M": 15, "n_chars": 8, "n_nontrivial": 7, "primitive_chars": 3, "min_abs_nontriv_unit_k": 1.732050807568877, "max_abs_nontriv_unit_k": 3.8729833462074184, "sqrtM": 3.872983346207417, "fraction_within_tol_of_sqrtM": 0.42857142857142855, "trivial_psi_row_nonzero_k": 4.0, "nontriv_psi_k0_max": 4.898587196589413e-16, "imprimitive_min": 1.732050807568877}, "8": {"M": 255, "n_chars": 128, "n_nontrivia
+wrote /home/sdancer/neo/experiments/results/g3_mellin.json in 1s
+=== bridges 00:25:38
+Traceback (most recent call last):
+  File "/home/sdancer/neo/experiments/g3_mellin.py", line 431, in <module>
+    main()
+    ~~~~^^
+  File "/home/sdancer/neo/experiments/g3_mellin.py", line 424, in main
+    data[a.stage] = stages[a.stage]()
+                    ~~~~~~~~~~~~~~~^^
+  File "/home/sdancer/neo/experiments/g3_mellin.py", line 224, in stage_bridges
+    FM = np.exp(2j * np.pi * (xM[None, :] * np.arange(M)[:, None]) % M / M)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+TypeError: ufunc 'remainder' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+FAILED bridges
+ALLDONE2
+=== bridges 00:30:50
+bridges: {"note": "coefficient magnitude |<b, c>|; flat = mutually unbiased; sqrt(1/size) is the MUB value", "fourier2u_mellinM_max": 0.5, "fourier2u_mellinM_min_nonzero": 3.2982390322281616e-06, "gauss_ZM_max": 0.5019607843137255, "gauss_ZM_min_nonzero": 0.003921568627450978, "mub_value_ZM": 0.06262242910851495, "fourier_walsh_max": 1.0, "fourier_walsh_min_nonzero": 7.646332798427954e-08, "walsh_mellin_max": 0.5, "walsh_mellin_min_nonzero": 0.004666114628146399}
+mixed (nontrivial): {"median": 0.03291558312412799, "p10": 0.0070197119919765075, "p90": 0.06836844338440912, "max": 0.3545260924557956, "min": 0.0, "mub": 0.06262242910851495}
+wrote /home/sdancer/neo/experiments/results/g3_mellin.json in 0s
+BRIDGESDONE

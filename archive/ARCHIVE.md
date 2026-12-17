@@ -77,3 +77,89 @@ fixed layout with a C helper; first run filter-killed mid-way, relaunched). Repr
 Coordinator: `Neo/KLaw.lean` (D7.4 law of k), `experiments/k_tv.py`, `experiments/d2_check_repeats.py`.
 
 Phase-3 sessions (gpt-6.2; briefs sanitised, no web search): `e1-theory/` (astra — BIP-327 `NonceGen` layout, schedule weights, Lemmas 1–17, `checks.py` exhaustive at width 3–4), `e1-search/` (sol — offset-path search with zero input state offset for layouts A/B/C; first brief filter-killed, relaunched), `e6-reduced/` (sol — per-family reduced-round floors via `reduced_nonce.py`), `e3-degree/` (sol — division-property degree bounds). Coordinator: `Neo/Continuity.lean` (E2.2), `experiments/e4/configurations.md` (E4), `archive/bip-0327.mediawiki` (spec copy).
+
+## E1 MuSig2 rung (2026-12-16, `musig/REPORT.md`)
+
+| directory | what | reproduction |
+|---|---|---|
+| `session-repos/e1-musig-theory/` | astra: first brief, flagged before any work (prompt kept for the record) | — |
+| `session-repos/e1-musig-theory-relaunch/` | astra, pure-algebra review of the Δ-collapse claims: formal-coefficient independence lemma, fibre counts, the two-query prediction bound; **corrections**: sign of the single-party formula, scalar candidates of a word-wise offset up to 2⁸ (per-word wraps); refused the construction and cost tables (done in-session) | `python checks.py` |
+| `session-repos/e1-musig-solver/` | sol: k-list modular-sum solver (Wagner tree, bounded memory), exhaustive k=2,4 references, planted-instance oracle; 20/20 at λ=64,k=16, 0.07 s | `python ksum.py`, `python benchmark.py` |
+| `session-repos/e1-musig-floor/` | sol: secret-IV path search with the block offset fixed to a single bit at (4,24), (5,16), (10,16), R = 4…40; exact deterministic regime, heuristic path W per R, 2²²-state cross-checks | `python floor.py` |
+
+Coordinator artifacts: `musig/` (bip327.py with all 76 official vectors, delta_pair.py, floors.py,
+det_collapse.py, attack.py, REPORT.md), `Neo/MuSigDelta.lean`, `Neo/MuSigReduction.lean`.
+
+## Phase 4 (2026-12-16, `direction2.md`; `REPORT.md` §§22–32)
+
+Sessions run under the `codex` skill with **web search enabled** (`codex --search exec …`), pure-math
+briefs, one git repo per session under `~/.hermes/cache/scratch/phase4/repos/`; `.git/` stripped on
+copy, large result tables gzipped, build dirs excluded. Three sol briefs shaped as distinguisher
+campaigns were refused at the model level and relaunched reframed; `CORRECTIONS.md` records every false
+anchor in the briefs (all caught by the sessions) and every withdrawn result. Interpreter for all
+reproductions: `/home/sdancer/neo/.venv/bin/python` (ML: `~/.hermes/cache/scratch/mlvenv/bin/python`).
+
+| Repo | Lens | Deliverables | Reproduction |
+|---|---|---|---|
+| `f1-law/` | F1 theory (gpt-6.3-astra): sign-bit law of rotation-XOR projections; exact 1-, 2-, 3-active-round laws | `DERIVATION.md`, `exact_law.py`, `law3.py` (carry-path transfer + affine mixtures + mode certificate; `law3.law3(A)` full law, `offset_mass` point query), `results/law2_width32.json`, `results/law3_small_width.json` (3-round law at w32: support 2^69·²⁷, mode 2⁻³⁵·¹); `coordinator_check.py` (+ `coordinator_check.log`: u=3 atom-for-atom vs brute force, u=4 sampled) | `python -B exact_law.py; python -B law3.py; python coordinator_check.py` |
+| `f1-smallwidth/` | F1 tables (gpt-6.1-sol, 4th launch): exhaustive u=3,4 (native C kernel, `native/kernel.cpp`), sampled u=5–8, fits, projection check, base-block TV, reference | `run.py`, `tables.py`, `analyze.py`, `results/tables_u{3..8}.json`, `width_fits.json`, `projection.json`, `base_dependence.json`, `FITS.md`, `PROJECTION.md`, `RESULTS.md`, `REPORT.md` | `python run.py …` (see CONTINUATION.md; long jobs under nohup) |
+| `f2-theory/` | F2 (astra): fibre counts for bounded-offset systems, reuse criterion, vacuity of universal cancellation, lattice obstruction, Lean-ready statements | `THEORY.md`, `STATEMENT.md` (typechecks: `awk '/^```lean/{k=1;next} /^```/{k=0} k' STATEMENT.md \| lean --stdin`), `counting.py` (p=7,11,13 exhaustive) | `python counting.py` |
+| `f2-solver/` | F2 solvers (sol): planted k-sum/ROS trees, lattice embeddings, bounded-target variant at p≈2^57 | `ros.py`, `bounded.py`, `bench.py`, `results/*.json`, `RESULTS.md` | `OMP_NUM_THREADS=1 python bench.py all --workers 3` |
+| `f3-spectrum/` | F3.2 (sol): additive-character moments, exact u=3,4, sampled w32; zero criterion; `COORDINATOR_NOTE.md` (the r=8 word-7 signal is the 5-round e-word alias) | `spectrum.py`, `run.py`, `results/moments_u{3,4}_exact.json`, `results/moments_w32.json.gz`, `REPORT.md`, `RESULTS.md` | `python run.py selftest; … exact; … sampled; … report` |
+| `f3-learned/` | F3.1 (sol harness + coordinator sweep v2, 410 tasks in tmux): classifier on output pairs vs independent pairs by active rounds — floor 7 at u=32 (all injections), 6–7 at u=8, same as the GF(2) baseline; v1 sweep **withdrawn** (`sweep_v1_bugged.py`, `results/sweep_v1_BUGGED_do_not_use.jsonl`) | `gen.py`, `features.py`, `train.py`, `sweep.py` (v2), `dedup.py`, `summarize_sweep.py`, `results/sweep_v2.jsonl`, `results/sweep_summary.json` | `mlvenv/bin/python sweep.py --jobs 8 …; mlvenv/bin/python summarize_sweep.py` |
+| `f3-invariants/` | F3.4 (sol): GF(2) kernel dimensions of degree-≤3 (anti-)invariants — 0 beyond constants for all 64 constants, rounds 2–4, widths 3–6 | `kernel.py`, `run.py`, `results/kernels.json`, `RESULTS.md`, `REPORT.md` | `python run.py` |
+| `f3-rx/` | F3.3 (sol): rotation-equivariance defect; non-zero from round 1 (additions), biases at sampling scale by round 6 | `rx.py`, `run.py`, `results/*.json`, `RESULTS.md`, `REPORT.md` | `python run.py` |
+| `f3-funcgraph/` | F3.5 (sol): functional-graph census vs the random-mapping law (permutation premise false; exact u=3 census, sampled u=4–5; one +6.27σ cell at R=8 in-degree-0, unreplicated) | `funcgraph.py`, `run.py`, `results/*.json`, `RESULTS.md` (finite-size law derivations), `REPORT.md` | `python run.py` (modes in the repo) |
+| `f4-scaling/` | F4 theory (astra): width-invariant statements (bijection, schedule geometry, R=8), `K=2^(2+d₁+d₀)` law, rank defects, shrinkage definitions, extrapolation criterion | `DERIVATION.md`, `checks.py` (exhaustive u=3,4 via embedded C), `results/checks.json` (60 settings) | `python -B checks.py &` (JOBS=8) |
+| `f4-exhaustive/` | F4 (sol + coordinator finish): exhaustive four-block layout at u=3 (all R; reproduces the 2-,3-,4-round laws at R=6,7,8; R=64 = random-composition occupancy law, see `COORDINATOR_NOTE.md`), u=4 at R=5,6,64 (R=64: all 2^32 secrets, confirms the occupancy law at a second width), u=5 sampled | `layout.py`, `engine.cpp`, `exhaustive.py`, `finish.py`, `results/u{3,4,5}_*.json`, `RESULTS.md`, `REPORT.md` | `python -u exhaustive.py validate; … suite --workers 4; python finish.py` |
+| `f5-interface/` | F5 (astra): inertness theorem of the XOR interface (Lean formulation checked under Mathlib: `_coordination-phase4/f5_first_word_statement.lean`, standard axioms), exact family laws (counter, repeated, normalisation-difference) | `DERIVATION.md`, `interface.py`, `results/u{4,5,6,32}.json` | `python -B interface.py` |
+| `f6-mitm/` | F6 (astra): fixed-point obstruction, explicit π-inverse, schedule dependence table, conditional cost exponents, MITM no-gain proof, literature position | `DERIVATION.md`, `POSITION.md`, `invert.py`, `results/cost_curve.json` | `python -B invert.py` |
+| `f7-controls/` | F7 (sol, resumed once): four round-parameterised constructions with full-round self-tests, S1–S4 on 8 nulls, transfer table; `COORDINATOR_NOTE.md` (how to read the floors); `coordinator_check.py` (construction A word offsets R=4,5,6) | `constructions.py`, `keccakf.py`, `engine.c`, `stats.py`, `run.py`, `reporting.py`, `results/summary.json`, `RESULTS.md`, `REPORT.md` | `python coordinator_check.py; python run.py self-test; nohup python run.py measure … &; python run.py summarize` |
+| `f8-litmap/` | F8 (astra, web search): literature map, 12 techniques, all entries verified with DOIs; "no published analogue" list | `LITERATURE_MAP.md`, `refs.bib` | — |
+| `_coordination-phase4/` | briefs as issued (`briefs/*.PROMPT.md`), `CORRECTIONS.md`, `SESSIONS.md` (ids, refusals, statuses), `status.sh`, `mkrepos.sh`, `shared/` (arxw.py, WIDTH.md, fixtures.json …), coordinator checks (`f1_law_coordinator_check.py`, `f1_two_active_probe.py`, `f7_construction_a_check.py`, `coordinator_u3_floor.json`), gzipped session logs | — |
+
+Coordinator artifacts in the project: `experiments/arxw.py` (width-parameterised reference,
+`--selftest`), `REPORT.md` §§22–32, this index. Session ids: see `SESSIONS.md`.
+
+## Autoresearch × learned inversion of 8-round SHA-256 (2026-12-17; report `/home/sdancer/autoresearch/REPORT.md`)
+
+Question: can a deep network invert 8-round SHA-256 on the public parts of a BIP-340 signature
+(`SHA256(tag)‖SHA256(tag)‖R‖P‖m`) and does anything extend past round 8?  Framework:
+karpathy/autoresearch (5-minute experiments, keep/discard on `val_bpb`), retargeted to two tasks:
+record level (`r8inv`, branch `autoresearch/dec17`) and the per-block compression core with known
+chaining value (`cxinv`, branches `cxinv/r{1,2,4,8,9,10}`, proof metrics `valid_rate`/`exact_rate`
+computed on the GPU by a torch implementation of the round function).
+
+| Repo | Lens | Deliverables | Reproduction |
+|---|---|---|---|
+| `astra-cxinv-r1/` | framework review, gpt-6.3-astra, session `01a2819a-a67a-7593-8b14-de70e17cd789` (clean exit, 72,286 tokens) | `PROPOSALS.md`: C1–C5 verdicts (R ≤ 8 walk-invertible with a recursion-free R = 4 form; at R = 8+k the first k message words are the uniform free prefix; "every word varies" refuted on degenerate Ch rows; record-level marginals uniform by a bit-25 parity argument), proposals P1–P7 (bit-aligned columns with rotated-wire channels, supervised arithmetic primitives, width/depth + AdamW recipe, uniform-prefix training past round 8), 8-run and 45-minute plans; `PROMPT.md`, `session.log.gz` | read-only |
+| `astra-cxinv-r2/` | round 2 with the new evidence, same model | `PROPOSALS.md` `## Round 2`: borrow-window law `A_i(L)`, the minimal shared subtractor cell spec (implemented as `SubCell`: exact 32-bit subtraction standalone in ≈600 updates), the E→W non-transfer analysis + one-bit signed-logit transfer test, long-run forecast, keep/discard rule near the floor; `session.log.gz` | read-only |
+| `_coordination-autoresearch-cxinv/` | coordinator artifacts: briefs, the sanitizer/mirror builder with vocabulary gate, `walk_check.py` (fixpoint of the register identities: exact inversion ≤ 8, k free words past 8, every core assignment a valid preimage), the GPU queue runner, all variant splices + CPU tests, per-round `results.tsv`/summaries, `autoresearch-all-branches.bundle` | see its `README.md` |
+
+Result at archive time: record level at the uniform floor (8.000293) as predicted; no byte-level
+transformer variant learns one bit of the 1-, 4- or 8-round inversion in 5 minutes (bit-factorised
+readouts show the null exactly: ln 256); the aligned bit-column model with direct supervision learns
+part of a 32-bit subtraction (per-bit BCE 0.693 → 0.520 at depth 10, ≈0.35 at depth 16) and astra's
+shared subtractor cell learns the subtraction *exactly* standalone — but none of it transfers to the
+message words in 5 minutes (astra r2: the W readout needs E combined with H, which the shared trunk
+does not discover from the masked gradient).  No verified preimage observed; a 30-minute depth-16
+long run and the cell-in-trunk run were queued as the last tests (`cxinv/r4-long`, `exp/r4-aligned-cell`).
+
+## Phase 6 — direction 4: persistence → discovery, the attacker's group observable (2026-12-17, `direction4.md`; `REPORT.md` §38)
+
+Coordinator-run (no delegated sessions). Question: which retained structure of the nonce map is
+*discoverable through the attacker's actual observable* (`R = k·G`, `s`; never `rand`/`k`) on the
+labeled input pairs the attacker can build (chosen aux, chosen messages, pad-extension, related
+keys), at N = 1000 signatures? Lens: group-visible relations among nonces (`k_i = k_j`,
+`k_j − k_i = c`, `k_j = αk_i + β`) — each gives key recovery through `s = k + e·d`, verified on `P`.
+
+| Artifact | Content | Reproduction |
+|---|---|---|
+| `Neo/GroupRecover.lean` | `transcript_alone_never_pins`, `reuse_recover`, `affine_recover`, `const_diff_recover`, `const_diff_unique`, `group_visible_iff` (over any field; standard axioms only) | `lake build Neo.GroupRecover` |
+| `Neo/LastWord.lean` | `rounds_succ`, `sha256Round_add_w`, `last_word_offset` (the a–e law at the last round on the real `BitVec 32` round of `D4Reduced.lean`), `nonceR_last_word_offset` | `lake build Neo.LastWord` |
+| `experiments/i1_persistence.py` | full battery on real BIP-340 signing at R rounds (vector 0 reproduced at R = 64): ROM null (8 seeds), planted classes, reduced ladder F2/F3/F4, real R = 64 (F1–F5 at N = 1000, F1/F2/F4 at 2¹⁴); `results/i1_persistence.json`, `.log` | `OPENBLAS_NUM_THREADS=1 ../.venv/bin/python -W ignore i1_persistence.py --workers 6` (≈ 40 min; 4 GiB cgroup: pin BLAS threads) |
+| `experiments/i1_collisions.py` | deterministic recovery from S-GD collision pairs (PR-c) on the same families; all-pairs S-GD (α = ±1) on the N = 1000 real families; `results/i1_collisions.json` | `… i1_collisions.py --workers 3` |
+| `experiments/i1_lastword.py` | structural floor of the lens: last-read-word flips with 55-byte messages (A: word `min(R−1,13)`; B: word 13), `results/i1_lastword.json` | `… i1_lastword.py --bases 4` (≈ 40 s) |
+| `experiments/i1_related.py` | E-key (D4 setting: `d` and `d+δ`, same aux/message) through the group lens; big-endian word labels; small-key model rows; `results/i1_related.json` | `… i1_related.py` (≈ 15 min) |
+| `experiments/i1_report.py` | renders every §38 table from the three JSONs | `… i1_report.py` |
+| `experiments/i1_axioms.lean` | `#print axioms` for both Lean files | `lake env lean experiments/i1_axioms.lean` |

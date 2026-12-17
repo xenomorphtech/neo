@@ -1,0 +1,86 @@
+{
+ "index_byte": {
+  "block": 3,
+  "offset": 42,
+  "word": 10,
+  "bit": 8
+ },
+ "cells": [
+  {
+   "rounds": 5,
+   "sessions": 300,
+   "hits": 300,
+   "p_empirical": 1.0,
+   "model_top1_p": 1.0,
+   "model_top1_offset": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "collapse_ok": 5,
+   "collapse_checked": 5
+  },
+  {
+   "rounds": 10,
+   "sessions": 300,
+   "hits": 300,
+   "p_empirical": 1.0,
+   "model_top1_p": 1.0,
+   "model_top1_offset": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "collapse_ok": 5,
+   "collapse_checked": 5
+  },
+  {
+   "rounds": 11,
+   "sessions": 300,
+   "hits": 300,
+   "p_empirical": 1.0,
+   "model_top1_p": 1.0,
+   "model_top1_offset": [
+    "00000100",
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000100",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "collapse_ok": 5,
+   "collapse_checked": 5
+  },
+  {
+   "rounds": 12,
+   "sessions": 300,
+   "hits": 1,
+   "p_empirical": 0.0033333333333333335,
+   "model_top1_p": 0.001232147216796875,
+   "model_top1_offset": [
+    "17fb8144",
+    "00000100",
+    "00000000",
+    "00000000",
+    "1fff8004",
+    "00000100",
+    "00000000",
+    "00000000"
+   ],
+   "collapse_ok": 1,
+   "collapse_checked": 1
+  }
+ ]
+}

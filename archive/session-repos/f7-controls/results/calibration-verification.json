@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "checks": [
+    "linear eight-seed q999",
+    "strict ties at family maximum do not fire",
+    "isolated core and supplementary removals counted separately",
+    "transfer uses shared A/B/C rounds",
+    "diagnostic-only hits cannot classify core constructions",
+    "null round-grid coverage"
+  ]
+}

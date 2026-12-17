@@ -1,0 +1,3 @@
+commit	val_bpb	memory_gb	status	description
+a615aaa	0.000000	0.0	crash	baseline: nanochat GPT d=384 L=6 bytes, TBS 2^14, DBS 64
+3809a35	8.000293	0.9	keep	baseline: nanochat GPT d=384 L=6 byte tokens, TBS 2^14, DBS 64 bpb_A=8.0003 bpb_B=8.0003 bpb_C=8.0003 acc_A=0.0038 acc_C=0.0039 exactA_1=0.0039 num_steps=2058

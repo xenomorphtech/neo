@@ -1,0 +1,23 @@
+#06 78a524c wall=373s r4: UNEMBEDDING_LR 0.02, EMBEDDING_LR 0.3 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0040 word_exact_rate=0.0000 num_steps=2075
+val_bpb:          8.000005
+rounds:           4
+valid_rate:       0.000000
+exact_rate:       0.000000
+word_true_rate:   0.000000
+bpb_w0:           8.000003
+bpb_w1:           8.000003
+bpb_w2:           8.000009
+bpb_w3:           8.000002
+byte_acc:         0.004016
+word_exact_rate:  0.000000
+wordexact_w0:     0.000000
+wordexact_w1:     0.000000
+wordexact_w2:     0.000000
+wordexact_w3:     0.000000
+training_seconds: 300.1
+total_seconds:    368.0
+peak_vram_mb:     629.1
+total_tokens_M:   34.0
+num_steps:        2075
+num_params_M:     11.1
+depth:            6

@@ -1,0 +1,4 @@
+commit	val_bpb	memory_gb	status	description
+5675c12	8.002019	0.6	keep	baseline r1 (ultimate control): GPT d=384 L=6 byte tokens, TBS 2^14, DBS 64 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0041 word_exact_rate=0.0000 num_steps=2278
+436377f	8.000004	0.5	keep	r1: BitOutGPT v2 (query/value positions per bit, no leak; per-bit CE), DBS 32 TBS 2^13 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0039 word_exact_rate=0.0000 num_steps=2317
+3a07510	8.000086	0.4	discard	r1: AlignedGPT (astra #2) bit-aligned columns + rotated wires, full attention, bit-product readout, AdamW recipe; 10xd192 B128 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0040 word_exact_rate=0.0000 num_steps=11384

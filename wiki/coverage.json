@@ -1,0 +1,3818 @@
+{
+  "issues": [],
+  "revision": "6a2ef3ae1409fc0f",
+  "topics": {
+    "@after-mergers": {
+      "both": 5,
+      "byKind": {
+        "lean": 5,
+        "note": 5,
+        "script": 5
+      },
+      "documents": 5,
+      "files": 15,
+      "leanLinked": 5,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/FOUR_AGREEMENT.md",
+          "theory/HEAVY_SITES.md",
+          "theory/PROBE_CONVOLUTION.md",
+          "theory/RENEWAL.md",
+          "theory/SECOND_COMPRESSION.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/FOUR_AGREEMENT.md",
+        "theory/HEAVY_SITES.md",
+        "theory/PROBE_CONVOLUTION.md",
+        "theory/RENEWAL.md",
+        "theory/SECOND_COMPRESSION.md"
+      ],
+      "notes": 5,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 5,
+      "symbolLinked": 0,
+      "theorems": 21,
+      "unreferenced": []
+    },
+    "@all": {
+      "both": 123,
+      "byKind": {
+        "data": 586,
+        "figure": 4,
+        "guide": 9,
+        "lean": 208,
+        "note": 149,
+        "plan": 66,
+        "record": 124,
+        "reference": 4,
+        "report": 114,
+        "script": 361
+      },
+      "documents": 338,
+      "files": 1625,
+      "leanLinked": 144,
+      "missing": {
+        "lean": [
+          "geometric_disentanglement/foundations.md",
+          "geometric_disentanglement/theorems.md",
+          "theory/GENERIC_HATS.md",
+          "theory/GRAM_QUERIES.md",
+          "theory/TWO_SCALE.md"
+        ],
+        "script": [
+          "FINITE_SPECTRUM.md",
+          "geometric_disentanglement/foundations.md",
+          "geometric_disentanglement/theorems.md",
+          "geometry/01-existence.md",
+          "geometry/02-retention.md",
+          "geometry/03-identifiability.md",
+          "geometry/04-discoverability.md",
+          "geometry/05-accuracy.md",
+          "geometry/06-coordinates.md",
+          "geometry/07-distortion.md",
+          "geometry/08-interactions.md",
+          "geometry/09-approximation.md",
+          "geometry/10-scales.md",
+          "geometry/11-composition.md",
+          "geometry/12-queries.md",
+          "geometry/13-sharing.md",
+          "geometry/15-capacity.md",
+          "geometry/18-one-bit.md",
+          "geometry/20-mean.md",
+          "geometry/22-discovery.md",
+          "geometry/24-probes.md",
+          "geometry/28-learning.md",
+          "research/finite-spectrum/SUPPORT.md"
+        ],
+        "symbol": [
+          "JOINT_LOSS.md",
+          "LOSS_BOUNDS.md",
+          "LOSS_HIERARCHY.md",
+          "LOSS_MARGIN.md",
+          "geometric_disentanglement/foundations.md",
+          "geometric_disentanglement/theorems.md",
+          "geometry/01-existence.md",
+          "geometry/02-retention.md",
+          "geometry/03-identifiability.md",
+          "geometry/04-discoverability.md",
+          "theory/ACTIVE_LISTS.md",
+          "theory/ACTIVE_TRANSFER.md",
+          "theory/ADAPTIVE_STRIP.md",
+          "theory/ALL_COUNTS.md",
+          "theory/APPROX_MASS.md",
+          "theory/ATOM_MIXING.md",
+          "theory/AXIS_TRANSFER.md",
+          "theory/BAND_INERTIA.md",
+          "theory/BASIS.md",
+          "theory/BLOCK_ENERGY.md",
+          "theory/CASCADE.md",
+          "theory/COARSE_TAIL.md",
+          "theory/COARSE_TRANSFER.md",
+          "theory/COLLISION_RUNS.md",
+          "theory/COMMON_TEST.md",
+          "theory/CONDITIONAL_LISTS.md",
+          "theory/CONE_CHAIN.md",
+          "theory/DEGREE_SURPLUS.md",
+          "theory/EXTREMAL_BASIS.md",
+          "theory/FACTORIZATION.md",
+          "theory/FIBER_CHARGE.md",
+          "theory/FILTER_WINDOW.md",
+          "theory/FINAL_SCORE.md",
+          "theory/FIRST_RESTRICTION.md",
+          "theory/FIRST_TOUCHES.md",
+          "theory/FIVE_ENTRY.md",
+          "theory/FIXED_AGREEMENT.md",
+          "theory/FLAT_SPECTRUM.md",
+          "theory/FOUR_AGREEMENT.md",
+          "theory/FOUR_ENTRY.md",
+          "theory/FRAME_RIGIDITY.md",
+          "theory/FREE_APPROX.md",
+          "theory/GENERIC_HATS.md",
+          "theory/GRAM_QUERIES.md",
+          "theory/GRAM_STABILITY.md",
+          "theory/GRAPH_COMPOSITION.md",
+          "theory/HAMMING_COMPARISON.md",
+          "theory/HAT_PAIRS.md",
+          "theory/HAT_PERSISTENCE.md",
+          "theory/HAT_REFINEMENT.md",
+          "theory/HEAVY_SITES.md",
+          "theory/JOINT_PROBE.md",
+          "theory/LABEL_SPECTRUM.md",
+          "theory/LIST_SPECTRUM.md",
+          "theory/MASKED_PROBE.md",
+          "theory/NESTED_DEGREE.md",
+          "theory/POSITIVE_BARRIER.md",
+          "theory/PREFIX_MIXING.md",
+          "theory/PROBE_BALANCE.md",
+          "theory/PROBE_CONE.md",
+          "theory/PROBE_CONVOLUTION.md",
+          "theory/PROBE_DRIFT.md",
+          "theory/PROBE_LOCAL.md",
+          "theory/PROBE_OCCUPANCY.md",
+          "theory/PROBE_REACH.md",
+          "theory/PROBE_SLICE.md",
+          "theory/RANKED_ROWS.md",
+          "theory/RECIPROCAL_RUNS.md",
+          "theory/RENEWAL.md",
+          "theory/RETAINED_CAPS.md",
+          "theory/ROW_CONCENTRATION.md",
+          "theory/SAMPLED_FILTER.md",
+          "theory/SCALE_GAP.md",
+          "theory/SCATTERED_ENERGY.md",
+          "theory/SECOND_COMPRESSION.md",
+          "theory/SHIFTED_GRID.md",
+          "theory/SIGNED_BARRIER.md",
+          "theory/SIGN_RIGIDITY.md",
+          "theory/SMOOTH.md",
+          "theory/SPARSE_LOCALIZATION.md",
+          "theory/SPARSE_RESIDUAL.md",
+          "theory/SPECTRAL_RESTRICTION.md",
+          "theory/SPECTRAL_SCALES.md",
+          "theory/SQUARED_RESTRICTION.md",
+          "theory/STRIP_ENERGY.md",
+          "theory/STRIP_MOMENTS.md",
+          "theory/SUFFIX_LIFT.md",
+          "theory/SURVIVING_INPUTS.md",
+          "theory/TAIL_ALTERNATION.md",
+          "theory/TAIL_ENDPOINT.md",
+          "theory/TAIL_LOSS.md",
+          "theory/TAIL_SUPREMUM.md",
+          "theory/TAIL_WINDOW.md",
+          "theory/TENSOR_BANDS.md",
+          "theory/TENSOR_COUPLING.md",
+          "theory/TENSOR_KERNEL.md",
+          "theory/THREE_ENTRY.md",
+          "theory/THREE_SCALE.md",
+          "theory/TRACE_FILTER.md",
+          "theory/TRACE_SPACING.md",
+          "theory/TRANSFER_FRONTIER.md",
+          "theory/TWO_QUERIES.md",
+          "theory/TWO_SCALE.md",
+          "theory/VARIABLE_CAPS.md",
+          "theory/WALSH.md",
+          "theory/WALSH_PREFIX.md",
+          "theory/WEIGHTED_BANDS.md",
+          "theory/WEIGHT_SWEEP.md",
+          "theory/WIDE_PRODUCT.md",
+          "theory/WIDE_RANK.md",
+          "theory/WIDTH_PRODUCT.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "FINITE_SPECTRUM.md",
+        "JOINT_LOSS.md",
+        "LOSS_BOUNDS.md",
+        "LOSS_HIERARCHY.md",
+        "LOSS_MARGIN.md",
+        "geometric_disentanglement/foundations.md",
+        "geometric_disentanglement/theorems.md",
+        "geometry/01-existence.md",
+        "geometry/02-retention.md",
+        "geometry/03-identifiability.md",
+        "geometry/04-discoverability.md",
+        "geometry/05-accuracy.md",
+        "geometry/06-coordinates.md",
+        "geometry/07-distortion.md",
+        "geometry/08-interactions.md",
+        "geometry/09-approximation.md",
+        "geometry/10-scales.md",
+        "geometry/11-composition.md",
+        "geometry/12-queries.md",
+        "geometry/12-sampling.md",
+        "geometry/13-sharing.md",
+        "geometry/14-allocation.md",
+        "geometry/15-capacity.md",
+        "geometry/16-exact-cost.md",
+        "geometry/17-three-bits.md",
+        "geometry/18-one-bit.md",
+        "geometry/19-translations.md",
+        "geometry/20-mean.md",
+        "geometry/21-defects.md",
+        "geometry/22-discovery.md",
+        "geometry/23-output-law.md",
+        "geometry/24-probes.md",
+        "geometry/25-trials.md",
+        "geometry/26-comparison.md",
+        "geometry/27-quadratics.md",
+        "geometry/28-learning.md",
+        "geometry/29-fixed-sets.md",
+        "geometry/30-fixed-accuracy.md",
+        "geometry/31-stopping.md",
+        "geometry/32-errors.md",
+        "geometry/33-noisy-learning.md",
+        "geometry/34-nearest.md",
+        "geometry/35-boundary.md",
+        "geometry/36-counts.md",
+        "geometry/37-mixed.md",
+        "geometry/38-erased-records.md",
+        "research/finite-spectrum/AMBIGUITY.md",
+        "research/finite-spectrum/SUPPORT.md",
+        "theory/ACTIVE_LISTS.md",
+        "theory/ACTIVE_TRANSFER.md",
+        "theory/ADAPTIVE_STRIP.md",
+        "theory/ALL_COUNTS.md",
+        "theory/APPROX_MASS.md",
+        "theory/ATOM_MIXING.md",
+        "theory/AXIS_TRANSFER.md",
+        "theory/BAND_INERTIA.md",
+        "theory/BASIS.md",
+        "theory/BLOCK_ENERGY.md",
+        "theory/CASCADE.md",
+        "theory/COARSE_TAIL.md",
+        "theory/COARSE_TRANSFER.md",
+        "theory/COLLISION_RUNS.md",
+        "theory/COMMON_TEST.md",
+        "theory/CONDITIONAL_LISTS.md",
+        "theory/CONE_CHAIN.md",
+        "theory/DEGREE_SURPLUS.md",
+        "theory/EXTREMAL_BASIS.md",
+        "theory/FACTORIZATION.md",
+        "theory/FIBER_CHARGE.md",
+        "theory/FILTER_WINDOW.md",
+        "theory/FINAL_SCORE.md",
+        "theory/FIRST_RESTRICTION.md",
+        "theory/FIRST_TOUCHES.md",
+        "theory/FIVE_ENTRY.md",
+        "theory/FIXED_AGREEMENT.md",
+        "theory/FLAT_SPECTRUM.md",
+        "theory/FOUR_AGREEMENT.md",
+        "theory/FOUR_ENTRY.md",
+        "theory/FRAME_RIGIDITY.md",
+        "theory/FREE_APPROX.md",
+        "theory/GENERIC_HATS.md",
+        "theory/GRAM_QUERIES.md",
+        "theory/GRAM_STABILITY.md",
+        "theory/GRAPH_COMPOSITION.md",
+        "theory/HAMMING_COMPARISON.md",
+        "theory/HAT_PAIRS.md",
+        "theory/HAT_PERSISTENCE.md",
+        "theory/HAT_REFINEMENT.md",
+        "theory/HEAVY_SITES.md",
+        "theory/JOINT_PROBE.md",
+        "theory/LABEL_SPECTRUM.md",
+        "theory/LIST_SPECTRUM.md",
+        "theory/MASKED_PROBE.md",
+        "theory/NESTED_DEGREE.md",
+        "theory/POSITIVE_BARRIER.md",
+        "theory/PREFIX_MIXING.md",
+        "theory/PROBE_BALANCE.md",
+        "theory/PROBE_CONE.md",
+        "theory/PROBE_CONVOLUTION.md",
+        "theory/PROBE_DRIFT.md",
+        "theory/PROBE_LOCAL.md",
+        "theory/PROBE_OCCUPANCY.md",
+        "theory/PROBE_REACH.md",
+        "theory/PROBE_SLICE.md",
+        "theory/RANKED_ROWS.md",
+        "theory/RECIPROCAL_RUNS.md",
+        "theory/RENEWAL.md",
+        "theory/RETAINED_CAPS.md",
+        "theory/ROW_CONCENTRATION.md",
+        "theory/SAMPLED_FILTER.md",
+        "theory/SCALE_GAP.md",
+        "theory/SCATTERED_ENERGY.md",
+        "theory/SECOND_COMPRESSION.md",
+        "theory/SHIFTED_GRID.md",
+        "theory/SIGNED_BARRIER.md",
+        "theory/SIGN_RIGIDITY.md",
+        "theory/SMOOTH.md",
+        "theory/SPARSE_LOCALIZATION.md",
+        "theory/SPARSE_RESIDUAL.md",
+        "theory/SPECTRAL_RESTRICTION.md",
+        "theory/SPECTRAL_SCALES.md",
+        "theory/SQUARED_RESTRICTION.md",
+        "theory/STRIP_ENERGY.md",
+        "theory/STRIP_MOMENTS.md",
+        "theory/SUFFIX_LIFT.md",
+        "theory/SURVIVING_INPUTS.md",
+        "theory/TAIL_ALTERNATION.md",
+        "theory/TAIL_ENDPOINT.md",
+        "theory/TAIL_LOSS.md",
+        "theory/TAIL_SUPREMUM.md",
+        "theory/TAIL_WINDOW.md",
+        "theory/TENSOR_BANDS.md",
+        "theory/TENSOR_COUPLING.md",
+        "theory/TENSOR_KERNEL.md",
+        "theory/THREE_ENTRY.md",
+        "theory/THREE_SCALE.md",
+        "theory/TRACE_FILTER.md",
+        "theory/TRACE_SPACING.md",
+        "theory/TRANSFER_FRONTIER.md",
+        "theory/TWO_QUERIES.md",
+        "theory/TWO_SCALE.md",
+        "theory/VARIABLE_CAPS.md",
+        "theory/WALSH.md",
+        "theory/WALSH_PREFIX.md",
+        "theory/WEIGHTED_BANDS.md",
+        "theory/WEIGHT_SWEEP.md",
+        "theory/WIDE_PRODUCT.md",
+        "theory/WIDE_RANK.md",
+        "theory/WIDTH_PRODUCT.md"
+      ],
+      "notes": 149,
+      "questionStates": {
+        "?census-certificates": "open",
+        "?erasure-risk": "answered",
+        "?fixed-cost-basis": "open",
+        "?higher-learning": "proposed",
+        "?label-distributions": "proposed",
+        "?learn-rule": "answered",
+        "?many-ambiguous-outputs": "open",
+        "?noisy-deletions": "open",
+        "?nonuniform-recovery": "proposed",
+        "?one-nested-sequence": "open",
+        "?smooth-design": "open"
+      },
+      "questions": {
+        "answered": 2,
+        "open": 6,
+        "proposed": 3
+      },
+      "scriptLinked": 126,
+      "symbolLinked": 38,
+      "theorems": 1503,
+      "unreferenced": [
+        "Main.lean",
+        "Neo.lean",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/fix_dims.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/fix_readme.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/make_long.sh",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/make_program.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/make_rounds.sh",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_aligned.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_auxE.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_bitout.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_bitout2.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_cell.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/test_aligned.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/test_bitout.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/test_bitout2.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/test_cell.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/tools/make_astra_mirror.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/tools/probe_k.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/tools/probe_pad.py",
+        "archive/session-repos/_coordination-d34/axioms_cross.lean",
+        "archive/session-repos/_coordination-d34/f1f2.py",
+        "archive/session-repos/_coordination-d34/lm_rule.py",
+        "archive/session-repos/_coordination-d34/sanity.py",
+        "archive/session-repos/_coordination-phase4/chord_check.py",
+        "archive/session-repos/_coordination-phase4/f1_law_coordinator_check.py",
+        "archive/session-repos/_coordination-phase4/f1_two_active_probe.py",
+        "archive/session-repos/_coordination-phase4/f5_first_word_statement.lean",
+        "archive/session-repos/_coordination-phase4/mkrepos.sh",
+        "archive/session-repos/_coordination-phase4/shared/ksum.py",
+        "archive/session-repos/_coordination-phase4/shared/sha256_rounds.py",
+        "archive/session-repos/_coordination-phase4/status.sh",
+        "archive/session-repos/d34-family-law/lmrule.py",
+        "archive/session-repos/d34-rig/lmrule.py",
+        "archive/session-repos/d8-collision/toy_helper.c",
+        "archive/session-repos/e1-musig-solver/benchmark.py",
+        "archive/session-repos/e6-reduced/sha256_rounds.py",
+        "archive/session-repos/f1-law/coordinator_check.py",
+        "archive/session-repos/f1-smallwidth/native/kernel.cpp",
+        "archive/session-repos/f1-smallwidth/verify_results.py",
+        "archive/session-repos/f3-learned/dedup.py",
+        "archive/session-repos/f3-learned/summarize_sweep.py",
+        "archive/session-repos/f3-learned/sweep.py",
+        "archive/session-repos/f3-learned/sweep_v1_bugged.py",
+        "archive/session-repos/f4-exhaustive/engine.cpp",
+        "archive/session-repos/f4-exhaustive/run_heavy.py",
+        "archive/session-repos/f7-controls/calibration.py",
+        "archive/session-repos/f7-controls/engine.c",
+        "archive/session-repos/f7-controls/reporting.py",
+        "archive/session-repos/f7-controls/verify_calibration.py",
+        "archive/session-repos/f7-controls/verify_engine.py",
+        "archive/session-repos/f7-controls/verify_s4.py",
+        "archive/session-repos/lensC-detection/test_detect.py",
+        "archive/session-repos/lensD-lean/Main.lean",
+        "archive/session-repos/lensD-lean/MaskedOracle.lean",
+        "enumerate_compositions.py",
+        "experiments/check_gen_sigs.py",
+        "experiments/check_translation.py",
+        "experiments/d4_check.py",
+        "experiments/d5_floor_summary.py",
+        "experiments/g2_recover.py",
+        "experiments/g2_run.py",
+        "experiments/g2_run_sampled32.py",
+        "experiments/g_append_report.py",
+        "experiments/g_assemble.py",
+        "experiments/g_renumber.py",
+        "experiments/g_report.py",
+        "experiments/h1/run_B.sh",
+        "experiments/h1/run_followup.sh",
+        "experiments/h1/run_sweep.sh",
+        "experiments/h1/summarize_h1.py",
+        "experiments/null_t3b.py",
+        "experiments/pr_repeat_law.py",
+        "experiments/results/build/gexact.cc",
+        "research/finite-spectrum/test_census.py"
+      ]
+    },
+    "@applied": {
+      "both": 0,
+      "byKind": {
+        "lean": 23
+      },
+      "documents": 0,
+      "files": 23,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 167,
+      "unreferenced": [
+        "Main.lean",
+        "Neo.lean"
+      ]
+    },
+    "@approximation": {
+      "both": 6,
+      "byKind": {
+        "lean": 6,
+        "note": 6,
+        "script": 6
+      },
+      "documents": 6,
+      "files": 18,
+      "leanLinked": 6,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/APPROX_MASS.md",
+          "theory/FRAME_RIGIDITY.md",
+          "theory/FREE_APPROX.md",
+          "theory/HAMMING_COMPARISON.md",
+          "theory/SIGN_RIGIDITY.md",
+          "theory/WIDTH_PRODUCT.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/APPROX_MASS.md",
+        "theory/FRAME_RIGIDITY.md",
+        "theory/FREE_APPROX.md",
+        "theory/HAMMING_COMPARISON.md",
+        "theory/SIGN_RIGIDITY.md",
+        "theory/WIDTH_PRODUCT.md"
+      ],
+      "notes": 6,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 6,
+      "symbolLinked": 0,
+      "theorems": 24,
+      "unreferenced": []
+    },
+    "@archive": {
+      "both": 0,
+      "byKind": {
+        "data": 541,
+        "guide": 3,
+        "lean": 5,
+        "plan": 59,
+        "record": 98,
+        "reference": 4,
+        "report": 104,
+        "script": 171
+      },
+      "documents": 166,
+      "files": 985,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 43,
+      "unreferenced": [
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/fix_dims.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/fix_readme.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/make_long.sh",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/make_program.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/make_rounds.sh",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_aligned.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_auxE.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_bitout.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_bitout2.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_cell.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/test_aligned.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/test_bitout.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/test_bitout2.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/test_cell.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/tools/make_astra_mirror.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/tools/probe_k.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/tools/probe_pad.py",
+        "archive/session-repos/_coordination-d34/axioms_cross.lean",
+        "archive/session-repos/_coordination-d34/f1f2.py",
+        "archive/session-repos/_coordination-d34/lm_rule.py",
+        "archive/session-repos/_coordination-d34/sanity.py",
+        "archive/session-repos/_coordination-phase4/chord_check.py",
+        "archive/session-repos/_coordination-phase4/f1_law_coordinator_check.py",
+        "archive/session-repos/_coordination-phase4/f1_two_active_probe.py",
+        "archive/session-repos/_coordination-phase4/f5_first_word_statement.lean",
+        "archive/session-repos/_coordination-phase4/mkrepos.sh",
+        "archive/session-repos/_coordination-phase4/shared/ksum.py",
+        "archive/session-repos/_coordination-phase4/shared/sha256_rounds.py",
+        "archive/session-repos/_coordination-phase4/status.sh",
+        "archive/session-repos/d34-family-law/lmrule.py",
+        "archive/session-repos/d34-rig/lmrule.py",
+        "archive/session-repos/d8-collision/toy_helper.c",
+        "archive/session-repos/e1-musig-solver/benchmark.py",
+        "archive/session-repos/e6-reduced/sha256_rounds.py",
+        "archive/session-repos/f1-law/coordinator_check.py",
+        "archive/session-repos/f1-smallwidth/native/kernel.cpp",
+        "archive/session-repos/f1-smallwidth/verify_results.py",
+        "archive/session-repos/f3-learned/dedup.py",
+        "archive/session-repos/f3-learned/summarize_sweep.py",
+        "archive/session-repos/f3-learned/sweep.py",
+        "archive/session-repos/f3-learned/sweep_v1_bugged.py",
+        "archive/session-repos/f4-exhaustive/engine.cpp",
+        "archive/session-repos/f4-exhaustive/run_heavy.py",
+        "archive/session-repos/f7-controls/calibration.py",
+        "archive/session-repos/f7-controls/engine.c",
+        "archive/session-repos/f7-controls/reporting.py",
+        "archive/session-repos/f7-controls/verify_calibration.py",
+        "archive/session-repos/f7-controls/verify_engine.py",
+        "archive/session-repos/f7-controls/verify_s4.py",
+        "archive/session-repos/lensC-detection/test_detect.py",
+        "archive/session-repos/lensD-lean/Main.lean",
+        "archive/session-repos/lensD-lean/MaskedOracle.lean"
+      ]
+    },
+    "@bands": {
+      "both": 0,
+      "byKind": {
+        "lean": 2,
+        "note": 1
+      },
+      "documents": 1,
+      "files": 3,
+      "leanLinked": 1,
+      "missing": {
+        "lean": [],
+        "script": [
+          "FINITE_SPECTRUM.md"
+        ],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "FINITE_SPECTRUM.md"
+      ],
+      "notes": 1,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 1,
+      "theorems": 51,
+      "unreferenced": []
+    },
+    "@blocks": {
+      "both": 3,
+      "byKind": {
+        "lean": 3,
+        "note": 3,
+        "script": 3
+      },
+      "documents": 3,
+      "files": 9,
+      "leanLinked": 3,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/BLOCK_ENERGY.md",
+          "theory/SCATTERED_ENERGY.md",
+          "theory/STRIP_ENERGY.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/BLOCK_ENERGY.md",
+        "theory/SCATTERED_ENERGY.md",
+        "theory/STRIP_ENERGY.md"
+      ],
+      "notes": 3,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 3,
+      "symbolLinked": 0,
+      "theorems": 12,
+      "unreferenced": []
+    },
+    "@census": {
+      "both": 0,
+      "byKind": {
+        "data": 1,
+        "script": 3
+      },
+      "documents": 0,
+      "files": 4,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {
+        "?census-certificates": "open"
+      },
+      "questions": {
+        "open": 1
+      },
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "research/finite-spectrum/test_census.py"
+      ]
+    },
+    "@collision-bounds": {
+      "both": 6,
+      "byKind": {
+        "lean": 6,
+        "note": 6,
+        "script": 5
+      },
+      "documents": 6,
+      "files": 17,
+      "leanLinked": 6,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/ADAPTIVE_STRIP.md",
+          "theory/COLLISION_RUNS.md",
+          "theory/CONE_CHAIN.md",
+          "theory/FIRST_RESTRICTION.md",
+          "theory/STRIP_MOMENTS.md",
+          "theory/TAIL_WINDOW.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/ADAPTIVE_STRIP.md",
+        "theory/COLLISION_RUNS.md",
+        "theory/CONE_CHAIN.md",
+        "theory/FIRST_RESTRICTION.md",
+        "theory/STRIP_MOMENTS.md",
+        "theory/TAIL_WINDOW.md"
+      ],
+      "notes": 6,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 6,
+      "symbolLinked": 0,
+      "theorems": 24,
+      "unreferenced": []
+    },
+    "@collisions": {
+      "both": 21,
+      "byKind": {
+        "lean": 20,
+        "note": 21,
+        "script": 19
+      },
+      "documents": 21,
+      "files": 60,
+      "leanLinked": 21,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/ADAPTIVE_STRIP.md",
+          "theory/ALL_COUNTS.md",
+          "theory/BLOCK_ENERGY.md",
+          "theory/COLLISION_RUNS.md",
+          "theory/CONE_CHAIN.md",
+          "theory/FIRST_RESTRICTION.md",
+          "theory/FIRST_TOUCHES.md",
+          "theory/FIXED_AGREEMENT.md",
+          "theory/RANKED_ROWS.md",
+          "theory/RECIPROCAL_RUNS.md",
+          "theory/RETAINED_CAPS.md",
+          "theory/SCATTERED_ENERGY.md",
+          "theory/SPECTRAL_RESTRICTION.md",
+          "theory/SQUARED_RESTRICTION.md",
+          "theory/STRIP_ENERGY.md",
+          "theory/STRIP_MOMENTS.md",
+          "theory/TAIL_ENDPOINT.md",
+          "theory/TAIL_LOSS.md",
+          "theory/TAIL_SUPREMUM.md",
+          "theory/TAIL_WINDOW.md",
+          "theory/VARIABLE_CAPS.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/ADAPTIVE_STRIP.md",
+        "theory/ALL_COUNTS.md",
+        "theory/BLOCK_ENERGY.md",
+        "theory/COLLISION_RUNS.md",
+        "theory/CONE_CHAIN.md",
+        "theory/FIRST_RESTRICTION.md",
+        "theory/FIRST_TOUCHES.md",
+        "theory/FIXED_AGREEMENT.md",
+        "theory/RANKED_ROWS.md",
+        "theory/RECIPROCAL_RUNS.md",
+        "theory/RETAINED_CAPS.md",
+        "theory/SCATTERED_ENERGY.md",
+        "theory/SPECTRAL_RESTRICTION.md",
+        "theory/SQUARED_RESTRICTION.md",
+        "theory/STRIP_ENERGY.md",
+        "theory/STRIP_MOMENTS.md",
+        "theory/TAIL_ENDPOINT.md",
+        "theory/TAIL_LOSS.md",
+        "theory/TAIL_SUPREMUM.md",
+        "theory/TAIL_WINDOW.md",
+        "theory/VARIABLE_CAPS.md"
+      ],
+      "notes": 21,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 21,
+      "symbolLinked": 0,
+      "theorems": 78,
+      "unreferenced": []
+    },
+    "@composition": {
+      "both": 4,
+      "byKind": {
+        "lean": 4,
+        "note": 4,
+        "script": 4
+      },
+      "documents": 4,
+      "files": 12,
+      "leanLinked": 4,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/FIBER_CHARGE.md",
+          "theory/GRAPH_COMPOSITION.md",
+          "theory/PROBE_BALANCE.md",
+          "theory/PROBE_DRIFT.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/FIBER_CHARGE.md",
+        "theory/GRAPH_COMPOSITION.md",
+        "theory/PROBE_BALANCE.md",
+        "theory/PROBE_DRIFT.md"
+      ],
+      "notes": 4,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 4,
+      "symbolLinked": 0,
+      "theorems": 13,
+      "unreferenced": []
+    },
+    "@coordinates": {
+      "both": 1,
+      "byKind": {
+        "lean": 13,
+        "note": 8
+      },
+      "documents": 8,
+      "files": 21,
+      "leanLinked": 8,
+      "missing": {
+        "lean": [],
+        "script": [
+          "geometry/06-coordinates.md",
+          "geometry/07-distortion.md",
+          "geometry/08-interactions.md",
+          "geometry/09-approximation.md",
+          "geometry/10-scales.md",
+          "geometry/11-composition.md",
+          "geometry/12-queries.md"
+        ],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "geometry/06-coordinates.md",
+        "geometry/07-distortion.md",
+        "geometry/08-interactions.md",
+        "geometry/09-approximation.md",
+        "geometry/10-scales.md",
+        "geometry/11-composition.md",
+        "geometry/12-queries.md",
+        "geometry/12-sampling.md"
+      ],
+      "notes": 8,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 1,
+      "symbolLinked": 8,
+      "theorems": 168,
+      "unreferenced": []
+    },
+    "@degree": {
+      "both": 10,
+      "byKind": {
+        "data": 1,
+        "lean": 8,
+        "note": 10,
+        "script": 12
+      },
+      "documents": 10,
+      "files": 31,
+      "leanLinked": 10,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/AXIS_TRANSFER.md",
+          "theory/BASIS.md",
+          "theory/DEGREE_SURPLUS.md",
+          "theory/EXTREMAL_BASIS.md",
+          "theory/FINAL_SCORE.md",
+          "theory/NESTED_DEGREE.md",
+          "theory/SHIFTED_GRID.md",
+          "theory/SPARSE_RESIDUAL.md",
+          "theory/TENSOR_BANDS.md",
+          "theory/WEIGHTED_BANDS.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/AXIS_TRANSFER.md",
+        "theory/BASIS.md",
+        "theory/DEGREE_SURPLUS.md",
+        "theory/EXTREMAL_BASIS.md",
+        "theory/FINAL_SCORE.md",
+        "theory/NESTED_DEGREE.md",
+        "theory/SHIFTED_GRID.md",
+        "theory/SPARSE_RESIDUAL.md",
+        "theory/TENSOR_BANDS.md",
+        "theory/WEIGHTED_BANDS.md"
+      ],
+      "notes": 10,
+      "questionStates": {
+        "?fixed-cost-basis": "open",
+        "?one-nested-sequence": "open"
+      },
+      "questions": {
+        "open": 2
+      },
+      "scriptLinked": 10,
+      "symbolLinked": 0,
+      "theorems": 32,
+      "unreferenced": []
+    },
+    "@detection": {
+      "both": 2,
+      "byKind": {
+        "lean": 8,
+        "note": 3
+      },
+      "documents": 3,
+      "files": 11,
+      "leanLinked": 3,
+      "missing": {
+        "lean": [],
+        "script": [
+          "geometry/24-probes.md"
+        ],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "geometry/24-probes.md",
+        "geometry/25-trials.md",
+        "geometry/26-comparison.md"
+      ],
+      "notes": 3,
+      "questionStates": {
+        "?label-distributions": "proposed"
+      },
+      "questions": {
+        "proposed": 1
+      },
+      "scriptLinked": 2,
+      "symbolLinked": 3,
+      "theorems": 70,
+      "unreferenced": []
+    },
+    "@erasure": {
+      "both": 7,
+      "byKind": {
+        "lean": 19,
+        "note": 7
+      },
+      "documents": 7,
+      "files": 26,
+      "leanLinked": 7,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "geometry/32-errors.md",
+        "geometry/33-noisy-learning.md",
+        "geometry/34-nearest.md",
+        "geometry/35-boundary.md",
+        "geometry/36-counts.md",
+        "geometry/37-mixed.md",
+        "geometry/38-erased-records.md"
+      ],
+      "notes": 7,
+      "questionStates": {
+        "?erasure-risk": "answered",
+        "?nonuniform-recovery": "proposed"
+      },
+      "questions": {
+        "answered": 1,
+        "proposed": 1
+      },
+      "scriptLinked": 7,
+      "symbolLinked": 7,
+      "theorems": 168,
+      "unreferenced": []
+    },
+    "@features": {
+      "both": 0,
+      "byKind": {
+        "guide": 1,
+        "note": 2,
+        "record": 1,
+        "script": 1
+      },
+      "documents": 3,
+      "files": 5,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [
+          "geometric_disentanglement/foundations.md",
+          "geometric_disentanglement/theorems.md"
+        ],
+        "script": [
+          "geometric_disentanglement/foundations.md",
+          "geometric_disentanglement/theorems.md"
+        ],
+        "symbol": [
+          "geometric_disentanglement/foundations.md",
+          "geometric_disentanglement/theorems.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "geometric_disentanglement/foundations.md",
+        "geometric_disentanglement/theorems.md"
+      ],
+      "notes": 2,
+      "questionStates": {
+        "?many-ambiguous-outputs": "open"
+      },
+      "questions": {
+        "open": 1
+      },
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@fourier": {
+      "both": 1,
+      "byKind": {
+        "data": 1,
+        "guide": 1,
+        "lean": 5,
+        "note": 3,
+        "script": 3
+      },
+      "documents": 4,
+      "files": 13,
+      "leanLinked": 3,
+      "missing": {
+        "lean": [],
+        "script": [
+          "FINITE_SPECTRUM.md",
+          "research/finite-spectrum/SUPPORT.md"
+        ],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "FINITE_SPECTRUM.md",
+        "research/finite-spectrum/AMBIGUITY.md",
+        "research/finite-spectrum/SUPPORT.md"
+      ],
+      "notes": 3,
+      "questionStates": {
+        "?census-certificates": "open"
+      },
+      "questions": {
+        "open": 1
+      },
+      "scriptLinked": 1,
+      "symbolLinked": 3,
+      "theorems": 121,
+      "unreferenced": [
+        "research/finite-spectrum/test_census.py"
+      ]
+    },
+    "@geometry": {
+      "both": 20,
+      "byKind": {
+        "figure": 2,
+        "guide": 2,
+        "lean": 74,
+        "note": 39,
+        "script": 5
+      },
+      "documents": 41,
+      "files": 122,
+      "leanLinked": 39,
+      "missing": {
+        "lean": [],
+        "script": [
+          "geometry/01-existence.md",
+          "geometry/02-retention.md",
+          "geometry/03-identifiability.md",
+          "geometry/04-discoverability.md",
+          "geometry/05-accuracy.md",
+          "geometry/06-coordinates.md",
+          "geometry/07-distortion.md",
+          "geometry/08-interactions.md",
+          "geometry/09-approximation.md",
+          "geometry/10-scales.md",
+          "geometry/11-composition.md",
+          "geometry/12-queries.md",
+          "geometry/13-sharing.md",
+          "geometry/15-capacity.md",
+          "geometry/18-one-bit.md",
+          "geometry/20-mean.md",
+          "geometry/22-discovery.md",
+          "geometry/24-probes.md",
+          "geometry/28-learning.md"
+        ],
+        "symbol": [
+          "geometry/01-existence.md",
+          "geometry/02-retention.md",
+          "geometry/03-identifiability.md",
+          "geometry/04-discoverability.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "geometry/01-existence.md",
+        "geometry/02-retention.md",
+        "geometry/03-identifiability.md",
+        "geometry/04-discoverability.md",
+        "geometry/05-accuracy.md",
+        "geometry/06-coordinates.md",
+        "geometry/07-distortion.md",
+        "geometry/08-interactions.md",
+        "geometry/09-approximation.md",
+        "geometry/10-scales.md",
+        "geometry/11-composition.md",
+        "geometry/12-queries.md",
+        "geometry/12-sampling.md",
+        "geometry/13-sharing.md",
+        "geometry/14-allocation.md",
+        "geometry/15-capacity.md",
+        "geometry/16-exact-cost.md",
+        "geometry/17-three-bits.md",
+        "geometry/18-one-bit.md",
+        "geometry/19-translations.md",
+        "geometry/20-mean.md",
+        "geometry/21-defects.md",
+        "geometry/22-discovery.md",
+        "geometry/23-output-law.md",
+        "geometry/24-probes.md",
+        "geometry/25-trials.md",
+        "geometry/26-comparison.md",
+        "geometry/27-quadratics.md",
+        "geometry/28-learning.md",
+        "geometry/29-fixed-sets.md",
+        "geometry/30-fixed-accuracy.md",
+        "geometry/31-stopping.md",
+        "geometry/32-errors.md",
+        "geometry/33-noisy-learning.md",
+        "geometry/34-nearest.md",
+        "geometry/35-boundary.md",
+        "geometry/36-counts.md",
+        "geometry/37-mixed.md",
+        "geometry/38-erased-records.md"
+      ],
+      "notes": 39,
+      "questionStates": {
+        "?erasure-risk": "answered",
+        "?higher-learning": "proposed",
+        "?label-distributions": "proposed",
+        "?learn-rule": "answered",
+        "?nonuniform-recovery": "proposed"
+      },
+      "questions": {
+        "answered": 2,
+        "proposed": 3
+      },
+      "scriptLinked": 20,
+      "symbolLinked": 35,
+      "theorems": 740,
+      "unreferenced": []
+    },
+    "@histograms": {
+      "both": 0,
+      "byKind": {
+        "note": 1,
+        "record": 1,
+        "script": 1
+      },
+      "documents": 1,
+      "files": 3,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [
+          "geometric_disentanglement/theorems.md"
+        ],
+        "script": [
+          "geometric_disentanglement/theorems.md"
+        ],
+        "symbol": [
+          "geometric_disentanglement/theorems.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "geometric_disentanglement/theorems.md"
+      ],
+      "notes": 1,
+      "questionStates": {
+        "?many-ambiguous-outputs": "open"
+      },
+      "questions": {
+        "open": 1
+      },
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@inbox": {
+      "both": 0,
+      "byKind": {},
+      "documents": 0,
+      "files": 0,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@information": {
+      "both": 0,
+      "byKind": {
+        "lean": 5,
+        "note": 5
+      },
+      "documents": 5,
+      "files": 10,
+      "leanLinked": 5,
+      "missing": {
+        "lean": [],
+        "script": [
+          "geometry/01-existence.md",
+          "geometry/02-retention.md",
+          "geometry/03-identifiability.md",
+          "geometry/04-discoverability.md",
+          "geometry/05-accuracy.md"
+        ],
+        "symbol": [
+          "geometry/01-existence.md",
+          "geometry/02-retention.md",
+          "geometry/03-identifiability.md",
+          "geometry/04-discoverability.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "geometry/01-existence.md",
+        "geometry/02-retention.md",
+        "geometry/03-identifiability.md",
+        "geometry/04-discoverability.md",
+        "geometry/05-accuracy.md"
+      ],
+      "notes": 5,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 1,
+      "theorems": 32,
+      "unreferenced": []
+    },
+    "@invariants": {
+      "both": 0,
+      "byKind": {
+        "note": 1
+      },
+      "documents": 1,
+      "files": 1,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [
+          "geometric_disentanglement/foundations.md"
+        ],
+        "script": [
+          "geometric_disentanglement/foundations.md"
+        ],
+        "symbol": [
+          "geometric_disentanglement/foundations.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "geometric_disentanglement/foundations.md"
+      ],
+      "notes": 1,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@joint-energy": {
+      "both": 4,
+      "byKind": {
+        "lean": 4,
+        "note": 4,
+        "script": 3
+      },
+      "documents": 4,
+      "files": 11,
+      "leanLinked": 4,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/JOINT_PROBE.md",
+          "theory/LABEL_SPECTRUM.md",
+          "theory/MASKED_PROBE.md",
+          "theory/PROBE_OCCUPANCY.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/JOINT_PROBE.md",
+        "theory/LABEL_SPECTRUM.md",
+        "theory/MASKED_PROBE.md",
+        "theory/PROBE_OCCUPANCY.md"
+      ],
+      "notes": 4,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 4,
+      "symbolLinked": 0,
+      "theorems": 15,
+      "unreferenced": []
+    },
+    "@learning": {
+      "both": 4,
+      "byKind": {
+        "lean": 10,
+        "note": 5
+      },
+      "documents": 5,
+      "files": 15,
+      "leanLinked": 5,
+      "missing": {
+        "lean": [],
+        "script": [
+          "geometry/28-learning.md"
+        ],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "geometry/27-quadratics.md",
+        "geometry/28-learning.md",
+        "geometry/29-fixed-sets.md",
+        "geometry/30-fixed-accuracy.md",
+        "geometry/31-stopping.md"
+      ],
+      "notes": 5,
+      "questionStates": {
+        "?higher-learning": "proposed",
+        "?learn-rule": "answered"
+      },
+      "questions": {
+        "answered": 1,
+        "proposed": 1
+      },
+      "scriptLinked": 4,
+      "symbolLinked": 5,
+      "theorems": 112,
+      "unreferenced": []
+    },
+    "@lists": {
+      "both": 11,
+      "byKind": {
+        "lean": 10,
+        "note": 12,
+        "script": 11
+      },
+      "documents": 12,
+      "files": 33,
+      "leanLinked": 11,
+      "missing": {
+        "lean": [
+          "theory/GRAM_QUERIES.md"
+        ],
+        "script": [],
+        "symbol": [
+          "theory/ACTIVE_LISTS.md",
+          "theory/ACTIVE_TRANSFER.md",
+          "theory/COARSE_TAIL.md",
+          "theory/COARSE_TRANSFER.md",
+          "theory/CONDITIONAL_LISTS.md",
+          "theory/FLAT_SPECTRUM.md",
+          "theory/GRAM_QUERIES.md",
+          "theory/LIST_SPECTRUM.md",
+          "theory/SURVIVING_INPUTS.md",
+          "theory/TRANSFER_FRONTIER.md",
+          "theory/TWO_QUERIES.md",
+          "theory/WALSH_PREFIX.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/ACTIVE_LISTS.md",
+        "theory/ACTIVE_TRANSFER.md",
+        "theory/COARSE_TAIL.md",
+        "theory/COARSE_TRANSFER.md",
+        "theory/CONDITIONAL_LISTS.md",
+        "theory/FLAT_SPECTRUM.md",
+        "theory/GRAM_QUERIES.md",
+        "theory/LIST_SPECTRUM.md",
+        "theory/SURVIVING_INPUTS.md",
+        "theory/TRANSFER_FRONTIER.md",
+        "theory/TWO_QUERIES.md",
+        "theory/WALSH_PREFIX.md"
+      ],
+      "notes": 12,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 12,
+      "symbolLinked": 0,
+      "theorems": 48,
+      "unreferenced": []
+    },
+    "@localization": {
+      "both": 6,
+      "byKind": {
+        "lean": 6,
+        "note": 6,
+        "script": 6
+      },
+      "documents": 6,
+      "files": 18,
+      "leanLinked": 6,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/FIVE_ENTRY.md",
+          "theory/FOUR_ENTRY.md",
+          "theory/SAMPLED_FILTER.md",
+          "theory/SCALE_GAP.md",
+          "theory/SPARSE_LOCALIZATION.md",
+          "theory/THREE_ENTRY.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/FIVE_ENTRY.md",
+        "theory/FOUR_ENTRY.md",
+        "theory/SAMPLED_FILTER.md",
+        "theory/SCALE_GAP.md",
+        "theory/SPARSE_LOCALIZATION.md",
+        "theory/THREE_ENTRY.md"
+      ],
+      "notes": 6,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 6,
+      "symbolLinked": 0,
+      "theorems": 28,
+      "unreferenced": []
+    },
+    "@losses": {
+      "both": 4,
+      "byKind": {
+        "data": 1,
+        "figure": 2,
+        "lean": 6,
+        "note": 4,
+        "script": 10
+      },
+      "documents": 4,
+      "files": 23,
+      "leanLinked": 4,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "JOINT_LOSS.md",
+          "LOSS_BOUNDS.md",
+          "LOSS_HIERARCHY.md",
+          "LOSS_MARGIN.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "JOINT_LOSS.md",
+        "LOSS_BOUNDS.md",
+        "LOSS_HIERARCHY.md",
+        "LOSS_MARGIN.md"
+      ],
+      "notes": 4,
+      "questionStates": {
+        "?noisy-deletions": "open"
+      },
+      "questions": {
+        "open": 1
+      },
+      "scriptLinked": 4,
+      "symbolLinked": 0,
+      "theorems": 52,
+      "unreferenced": []
+    },
+    "@methods": {
+      "both": 0,
+      "byKind": {
+        "data": 1,
+        "script": 60
+      },
+      "documents": 0,
+      "files": 61,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "enumerate_compositions.py",
+        "experiments/check_gen_sigs.py",
+        "experiments/check_translation.py",
+        "experiments/d4_check.py",
+        "experiments/d5_floor_summary.py",
+        "experiments/g2_recover.py",
+        "experiments/g2_run.py",
+        "experiments/g2_run_sampled32.py",
+        "experiments/g_append_report.py",
+        "experiments/g_assemble.py",
+        "experiments/g_renumber.py",
+        "experiments/g_report.py",
+        "experiments/h1/run_B.sh",
+        "experiments/h1/run_followup.sh",
+        "experiments/h1/run_sweep.sh",
+        "experiments/h1/summarize_h1.py",
+        "experiments/null_t3b.py",
+        "experiments/pr_repeat_law.py"
+      ]
+    },
+    "@musig": {
+      "both": 0,
+      "byKind": {
+        "data": 5,
+        "lean": 2,
+        "record": 4,
+        "report": 1,
+        "script": 11
+      },
+      "documents": 1,
+      "files": 23,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 17,
+      "unreferenced": []
+    },
+    "@one-bit": {
+      "both": 3,
+      "byKind": {
+        "figure": 1,
+        "lean": 7,
+        "note": 6
+      },
+      "documents": 6,
+      "files": 14,
+      "leanLinked": 6,
+      "missing": {
+        "lean": [],
+        "script": [
+          "geometry/18-one-bit.md",
+          "geometry/20-mean.md",
+          "geometry/22-discovery.md"
+        ],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "geometry/18-one-bit.md",
+        "geometry/19-translations.md",
+        "geometry/20-mean.md",
+        "geometry/21-defects.md",
+        "geometry/22-discovery.md",
+        "geometry/23-output-law.md"
+      ],
+      "notes": 6,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 3,
+      "symbolLinked": 6,
+      "theorems": 85,
+      "unreferenced": []
+    },
+    "@overlap": {
+      "both": 4,
+      "byKind": {
+        "lean": 4,
+        "note": 4,
+        "script": 4
+      },
+      "documents": 4,
+      "files": 12,
+      "leanLinked": 4,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/FIXED_AGREEMENT.md",
+          "theory/RECIPROCAL_RUNS.md",
+          "theory/SPECTRAL_RESTRICTION.md",
+          "theory/SQUARED_RESTRICTION.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/FIXED_AGREEMENT.md",
+        "theory/RECIPROCAL_RUNS.md",
+        "theory/SPECTRAL_RESTRICTION.md",
+        "theory/SQUARED_RESTRICTION.md"
+      ],
+      "notes": 4,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 4,
+      "symbolLinked": 0,
+      "theorems": 16,
+      "unreferenced": []
+    },
+    "@plans": {
+      "both": 0,
+      "byKind": {
+        "plan": 7
+      },
+      "documents": 7,
+      "files": 7,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@prefixes": {
+      "both": 5,
+      "byKind": {
+        "lean": 5,
+        "note": 6,
+        "script": 6
+      },
+      "documents": 6,
+      "files": 17,
+      "leanLinked": 5,
+      "missing": {
+        "lean": [
+          "theory/GENERIC_HATS.md"
+        ],
+        "script": [],
+        "symbol": [
+          "theory/ATOM_MIXING.md",
+          "theory/GENERIC_HATS.md",
+          "theory/HAT_PAIRS.md",
+          "theory/HAT_PERSISTENCE.md",
+          "theory/HAT_REFINEMENT.md",
+          "theory/PREFIX_MIXING.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/ATOM_MIXING.md",
+        "theory/GENERIC_HATS.md",
+        "theory/HAT_PAIRS.md",
+        "theory/HAT_PERSISTENCE.md",
+        "theory/HAT_REFINEMENT.md",
+        "theory/PREFIX_MIXING.md"
+      ],
+      "notes": 6,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 6,
+      "symbolLinked": 0,
+      "theorems": 18,
+      "unreferenced": []
+    },
+    "@probe-space": {
+      "both": 4,
+      "byKind": {
+        "lean": 4,
+        "note": 4,
+        "script": 4
+      },
+      "documents": 4,
+      "files": 12,
+      "leanLinked": 4,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/PROBE_CONE.md",
+          "theory/PROBE_LOCAL.md",
+          "theory/PROBE_REACH.md",
+          "theory/PROBE_SLICE.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/PROBE_CONE.md",
+        "theory/PROBE_LOCAL.md",
+        "theory/PROBE_REACH.md",
+        "theory/PROBE_SLICE.md"
+      ],
+      "notes": 4,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 4,
+      "symbolLinked": 0,
+      "theorems": 16,
+      "unreferenced": []
+    },
+    "@probes": {
+      "both": 17,
+      "byKind": {
+        "lean": 17,
+        "note": 17,
+        "script": 16
+      },
+      "documents": 17,
+      "files": 50,
+      "leanLinked": 17,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/FIBER_CHARGE.md",
+          "theory/FOUR_AGREEMENT.md",
+          "theory/GRAPH_COMPOSITION.md",
+          "theory/HEAVY_SITES.md",
+          "theory/JOINT_PROBE.md",
+          "theory/LABEL_SPECTRUM.md",
+          "theory/MASKED_PROBE.md",
+          "theory/PROBE_BALANCE.md",
+          "theory/PROBE_CONE.md",
+          "theory/PROBE_CONVOLUTION.md",
+          "theory/PROBE_DRIFT.md",
+          "theory/PROBE_LOCAL.md",
+          "theory/PROBE_OCCUPANCY.md",
+          "theory/PROBE_REACH.md",
+          "theory/PROBE_SLICE.md",
+          "theory/RENEWAL.md",
+          "theory/SECOND_COMPRESSION.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/FIBER_CHARGE.md",
+        "theory/FOUR_AGREEMENT.md",
+        "theory/GRAPH_COMPOSITION.md",
+        "theory/HEAVY_SITES.md",
+        "theory/JOINT_PROBE.md",
+        "theory/LABEL_SPECTRUM.md",
+        "theory/MASKED_PROBE.md",
+        "theory/PROBE_BALANCE.md",
+        "theory/PROBE_CONE.md",
+        "theory/PROBE_CONVOLUTION.md",
+        "theory/PROBE_DRIFT.md",
+        "theory/PROBE_LOCAL.md",
+        "theory/PROBE_OCCUPANCY.md",
+        "theory/PROBE_REACH.md",
+        "theory/PROBE_SLICE.md",
+        "theory/RENEWAL.md",
+        "theory/SECOND_COMPRESSION.md"
+      ],
+      "notes": 17,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 17,
+      "symbolLinked": 0,
+      "theorems": 65,
+      "unreferenced": []
+    },
+    "@reports": {
+      "both": 0,
+      "byKind": {
+        "report": 8
+      },
+      "documents": 8,
+      "files": 8,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@runs": {
+      "both": 0,
+      "byKind": {
+        "data": 36,
+        "record": 21,
+        "script": 1
+      },
+      "documents": 0,
+      "files": 58,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "experiments/results/build/gexact.cc"
+      ]
+    },
+    "@scaling": {
+      "both": 5,
+      "byKind": {
+        "lean": 5,
+        "note": 5,
+        "script": 5
+      },
+      "documents": 5,
+      "files": 15,
+      "leanLinked": 5,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/GRAM_STABILITY.md",
+          "theory/ROW_CONCENTRATION.md",
+          "theory/SUFFIX_LIFT.md",
+          "theory/TENSOR_COUPLING.md",
+          "theory/TENSOR_KERNEL.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/GRAM_STABILITY.md",
+        "theory/ROW_CONCENTRATION.md",
+        "theory/SUFFIX_LIFT.md",
+        "theory/TENSOR_COUPLING.md",
+        "theory/TENSOR_KERNEL.md"
+      ],
+      "notes": 5,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 5,
+      "symbolLinked": 0,
+      "theorems": 13,
+      "unreferenced": []
+    },
+    "@session-_coordination-autoresearch-cxinv": {
+      "both": 0,
+      "byKind": {
+        "data": 8,
+        "guide": 1,
+        "plan": 2,
+        "record": 27,
+        "report": 1,
+        "script": 21
+      },
+      "documents": 4,
+      "files": 60,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/fix_dims.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/fix_readme.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/make_long.sh",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/make_program.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/make_rounds.sh",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_aligned.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_auxE.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_bitout.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_bitout2.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/splice_cell.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/test_aligned.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/test_bitout.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/test_bitout2.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/splices/test_cell.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/tools/make_astra_mirror.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/tools/probe_k.py",
+        "archive/session-repos/_coordination-autoresearch-cxinv/tools/probe_pad.py"
+      ]
+    },
+    "@session-_coordination-d34": {
+      "both": 0,
+      "byKind": {
+        "lean": 1,
+        "report": 1,
+        "script": 3
+      },
+      "documents": 1,
+      "files": 5,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "archive/session-repos/_coordination-d34/axioms_cross.lean",
+        "archive/session-repos/_coordination-d34/f1f2.py",
+        "archive/session-repos/_coordination-d34/lm_rule.py",
+        "archive/session-repos/_coordination-d34/sanity.py"
+      ]
+    },
+    "@session-_coordination-phase4": {
+      "both": 0,
+      "byKind": {
+        "data": 24,
+        "lean": 1,
+        "plan": 15,
+        "report": 3,
+        "script": 10
+      },
+      "documents": 18,
+      "files": 53,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 2,
+      "unreferenced": [
+        "archive/session-repos/_coordination-phase4/chord_check.py",
+        "archive/session-repos/_coordination-phase4/f1_law_coordinator_check.py",
+        "archive/session-repos/_coordination-phase4/f1_two_active_probe.py",
+        "archive/session-repos/_coordination-phase4/f5_first_word_statement.lean",
+        "archive/session-repos/_coordination-phase4/mkrepos.sh",
+        "archive/session-repos/_coordination-phase4/shared/ksum.py",
+        "archive/session-repos/_coordination-phase4/shared/sha256_rounds.py",
+        "archive/session-repos/_coordination-phase4/status.sh"
+      ]
+    },
+    "@session-arx-astra": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 1,
+        "script": 2
+      },
+      "documents": 2,
+      "files": 4,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-arx-sol": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 2,
+        "script": 3
+      },
+      "documents": 3,
+      "files": 6,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-astra-cxinv-r1": {
+      "both": 0,
+      "byKind": {
+        "data": 2,
+        "plan": 1,
+        "record": 14,
+        "report": 4,
+        "script": 2
+      },
+      "documents": 5,
+      "files": 23,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-astra-cxinv-r2": {
+      "both": 0,
+      "byKind": {
+        "data": 2,
+        "plan": 1,
+        "record": 20,
+        "report": 4,
+        "script": 2
+      },
+      "documents": 5,
+      "files": 29,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-d1-combinatorics": {
+      "both": 0,
+      "byKind": {
+        "data": 4,
+        "plan": 1,
+        "report": 1,
+        "script": 2
+      },
+      "documents": 2,
+      "files": 8,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-d2-empirics": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 2,
+        "script": 2
+      },
+      "documents": 3,
+      "files": 5,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-d3-structure": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 2,
+        "script": 2
+      },
+      "documents": 3,
+      "files": 5,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-d34-family-law": {
+      "both": 0,
+      "byKind": {
+        "data": 1,
+        "plan": 1,
+        "record": 1,
+        "report": 3,
+        "script": 3
+      },
+      "documents": 4,
+      "files": 9,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "archive/session-repos/d34-family-law/lmrule.py"
+      ]
+    },
+    "@session-d34-rig": {
+      "both": 0,
+      "byKind": {
+        "data": 1,
+        "plan": 1,
+        "report": 3,
+        "script": 5
+      },
+      "documents": 4,
+      "files": 10,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "archive/session-repos/d34-rig/lmrule.py"
+      ]
+    },
+    "@session-d34-steer-search": {
+      "both": 0,
+      "byKind": {
+        "data": 14,
+        "plan": 1,
+        "record": 3,
+        "report": 1,
+        "script": 6
+      },
+      "documents": 2,
+      "files": 25,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-d34-steer-theory": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "record": 1,
+        "report": 4,
+        "script": 3
+      },
+      "documents": 5,
+      "files": 9,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-d5b-modular": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 2,
+        "script": 3
+      },
+      "documents": 3,
+      "files": 6,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-d5c-paths": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 2,
+        "script": 3
+      },
+      "documents": 3,
+      "files": 6,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-d7-theory": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 1,
+        "script": 1
+      },
+      "documents": 2,
+      "files": 3,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-d8-collision": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 2,
+        "script": 4
+      },
+      "documents": 3,
+      "files": 7,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "archive/session-repos/d8-collision/toy_helper.c"
+      ]
+    },
+    "@session-e1-musig-floor": {
+      "both": 0,
+      "byKind": {
+        "data": 1,
+        "plan": 1,
+        "report": 2,
+        "script": 5
+      },
+      "documents": 3,
+      "files": 9,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-e1-musig-solver": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 2,
+        "script": 3
+      },
+      "documents": 3,
+      "files": 6,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "archive/session-repos/e1-musig-solver/benchmark.py"
+      ]
+    },
+    "@session-e1-musig-theory": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 1
+      },
+      "documents": 2,
+      "files": 2,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-e1-musig-theory-relaunch": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 2,
+        "script": 1
+      },
+      "documents": 3,
+      "files": 4,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-e1-search": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 2,
+        "script": 4
+      },
+      "documents": 3,
+      "files": 7,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-e1-theory": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "reference": 1,
+        "report": 1,
+        "script": 3
+      },
+      "documents": 2,
+      "files": 6,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-e3-degree": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 2,
+        "script": 3
+      },
+      "documents": 3,
+      "files": 6,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-e6-reduced": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 2,
+        "script": 3
+      },
+      "documents": 3,
+      "files": 6,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "archive/session-repos/e6-reduced/sha256_rounds.py"
+      ]
+    },
+    "@session-f1-law": {
+      "both": 0,
+      "byKind": {
+        "data": 7,
+        "plan": 1,
+        "record": 2,
+        "report": 2,
+        "script": 5
+      },
+      "documents": 3,
+      "files": 17,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "archive/session-repos/f1-law/coordinator_check.py"
+      ]
+    },
+    "@session-f1-smallwidth": {
+      "both": 0,
+      "byKind": {
+        "data": 15,
+        "plan": 1,
+        "record": 1,
+        "report": 8,
+        "script": 8
+      },
+      "documents": 9,
+      "files": 33,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "archive/session-repos/f1-smallwidth/native/kernel.cpp",
+        "archive/session-repos/f1-smallwidth/verify_results.py"
+      ]
+    },
+    "@session-f2-solver": {
+      "both": 0,
+      "byKind": {
+        "data": 9,
+        "plan": 1,
+        "record": 1,
+        "report": 1,
+        "script": 4
+      },
+      "documents": 2,
+      "files": 16,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-f2-theory": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "record": 1,
+        "report": 2,
+        "script": 1
+      },
+      "documents": 3,
+      "files": 5,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-f3-funcgraph": {
+      "both": 0,
+      "byKind": {
+        "data": 1,
+        "plan": 1,
+        "record": 13,
+        "report": 3,
+        "script": 3
+      },
+      "documents": 4,
+      "files": 21,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-f3-invariants": {
+      "both": 0,
+      "byKind": {
+        "data": 160,
+        "plan": 1,
+        "record": 4,
+        "report": 3,
+        "script": 3
+      },
+      "documents": 4,
+      "files": 171,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-f3-learned": {
+      "both": 0,
+      "byKind": {
+        "data": 7,
+        "plan": 1,
+        "record": 2,
+        "report": 3,
+        "script": 8
+      },
+      "documents": 4,
+      "files": 21,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "archive/session-repos/f3-learned/dedup.py",
+        "archive/session-repos/f3-learned/summarize_sweep.py",
+        "archive/session-repos/f3-learned/sweep.py",
+        "archive/session-repos/f3-learned/sweep_v1_bugged.py"
+      ]
+    },
+    "@session-f3-rx": {
+      "both": 0,
+      "byKind": {
+        "data": 39,
+        "plan": 1,
+        "record": 1,
+        "report": 3,
+        "script": 3
+      },
+      "documents": 4,
+      "files": 47,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-f3-spectrum": {
+      "both": 0,
+      "byKind": {
+        "data": 5,
+        "plan": 1,
+        "record": 1,
+        "report": 4,
+        "script": 3
+      },
+      "documents": 5,
+      "files": 14,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-f4-exhaustive": {
+      "both": 0,
+      "byKind": {
+        "data": 73,
+        "plan": 1,
+        "record": 1,
+        "report": 5,
+        "script": 6
+      },
+      "documents": 6,
+      "files": 86,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "archive/session-repos/f4-exhaustive/engine.cpp",
+        "archive/session-repos/f4-exhaustive/run_heavy.py"
+      ]
+    },
+    "@session-f4-scaling": {
+      "both": 0,
+      "byKind": {
+        "data": 1,
+        "plan": 1,
+        "record": 1,
+        "report": 2,
+        "script": 3
+      },
+      "documents": 3,
+      "files": 8,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-f5-interface": {
+      "both": 0,
+      "byKind": {
+        "data": 4,
+        "plan": 1,
+        "record": 1,
+        "report": 2,
+        "script": 2
+      },
+      "documents": 3,
+      "files": 10,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-f6-mitm": {
+      "both": 0,
+      "byKind": {
+        "data": 1,
+        "plan": 1,
+        "record": 1,
+        "report": 3,
+        "script": 3
+      },
+      "documents": 4,
+      "files": 9,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-f7-controls": {
+      "both": 0,
+      "byKind": {
+        "data": 160,
+        "plan": 1,
+        "record": 1,
+        "report": 3,
+        "script": 13
+      },
+      "documents": 4,
+      "files": 178,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "archive/session-repos/f7-controls/calibration.py",
+        "archive/session-repos/f7-controls/engine.c",
+        "archive/session-repos/f7-controls/reporting.py",
+        "archive/session-repos/f7-controls/verify_calibration.py",
+        "archive/session-repos/f7-controls/verify_engine.py",
+        "archive/session-repos/f7-controls/verify_s4.py"
+      ]
+    },
+    "@session-f8-litmap": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "record": 1,
+        "reference": 1,
+        "report": 1
+      },
+      "documents": 2,
+      "files": 4,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-lensa-rom": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 1,
+        "script": 1
+      },
+      "documents": 2,
+      "files": 3,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-lensb-structure": {
+      "both": 0,
+      "byKind": {
+        "plan": 1,
+        "report": 2,
+        "script": 1
+      },
+      "documents": 3,
+      "files": 4,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@session-lensc-detection": {
+      "both": 0,
+      "byKind": {
+        "data": 1,
+        "plan": 1,
+        "report": 2,
+        "script": 5
+      },
+      "documents": 3,
+      "files": 9,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": [
+        "archive/session-repos/lensC-detection/test_detect.py"
+      ]
+    },
+    "@session-lensd-lean": {
+      "both": 0,
+      "byKind": {
+        "data": 1,
+        "guide": 1,
+        "lean": 3,
+        "plan": 1,
+        "report": 1
+      },
+      "documents": 3,
+      "files": 7,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 41,
+      "unreferenced": [
+        "archive/session-repos/lensD-lean/Main.lean",
+        "archive/session-repos/lensD-lean/MaskedOracle.lean"
+      ]
+    },
+    "@smooth": {
+      "both": 7,
+      "byKind": {
+        "lean": 6,
+        "note": 8,
+        "script": 7
+      },
+      "documents": 8,
+      "files": 21,
+      "leanLinked": 7,
+      "missing": {
+        "lean": [
+          "theory/TWO_SCALE.md"
+        ],
+        "script": [],
+        "symbol": [
+          "theory/CASCADE.md",
+          "theory/FACTORIZATION.md",
+          "theory/POSITIVE_BARRIER.md",
+          "theory/SIGNED_BARRIER.md",
+          "theory/SMOOTH.md",
+          "theory/THREE_SCALE.md",
+          "theory/TWO_SCALE.md",
+          "theory/WALSH.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/CASCADE.md",
+        "theory/FACTORIZATION.md",
+        "theory/POSITIVE_BARRIER.md",
+        "theory/SIGNED_BARRIER.md",
+        "theory/SMOOTH.md",
+        "theory/THREE_SCALE.md",
+        "theory/TWO_SCALE.md",
+        "theory/WALSH.md"
+      ],
+      "notes": 8,
+      "questionStates": {
+        "?smooth-design": "open"
+      },
+      "questions": {
+        "open": 1
+      },
+      "scriptLinked": 8,
+      "symbolLinked": 0,
+      "theorems": 16,
+      "unreferenced": []
+    },
+    "@spectral": {
+      "both": 26,
+      "byKind": {
+        "lean": 26,
+        "note": 27,
+        "script": 27
+      },
+      "documents": 27,
+      "files": 80,
+      "leanLinked": 26,
+      "missing": {
+        "lean": [
+          "theory/GENERIC_HATS.md"
+        ],
+        "script": [],
+        "symbol": [
+          "theory/ATOM_MIXING.md",
+          "theory/BAND_INERTIA.md",
+          "theory/COMMON_TEST.md",
+          "theory/FILTER_WINDOW.md",
+          "theory/FIVE_ENTRY.md",
+          "theory/FOUR_ENTRY.md",
+          "theory/GENERIC_HATS.md",
+          "theory/GRAM_STABILITY.md",
+          "theory/HAT_PAIRS.md",
+          "theory/HAT_PERSISTENCE.md",
+          "theory/HAT_REFINEMENT.md",
+          "theory/PREFIX_MIXING.md",
+          "theory/ROW_CONCENTRATION.md",
+          "theory/SAMPLED_FILTER.md",
+          "theory/SCALE_GAP.md",
+          "theory/SPARSE_LOCALIZATION.md",
+          "theory/SPECTRAL_SCALES.md",
+          "theory/SUFFIX_LIFT.md",
+          "theory/TAIL_ALTERNATION.md",
+          "theory/TENSOR_COUPLING.md",
+          "theory/TENSOR_KERNEL.md",
+          "theory/THREE_ENTRY.md",
+          "theory/TRACE_FILTER.md",
+          "theory/TRACE_SPACING.md",
+          "theory/WEIGHT_SWEEP.md",
+          "theory/WIDE_PRODUCT.md",
+          "theory/WIDE_RANK.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/ATOM_MIXING.md",
+        "theory/BAND_INERTIA.md",
+        "theory/COMMON_TEST.md",
+        "theory/FILTER_WINDOW.md",
+        "theory/FIVE_ENTRY.md",
+        "theory/FOUR_ENTRY.md",
+        "theory/GENERIC_HATS.md",
+        "theory/GRAM_STABILITY.md",
+        "theory/HAT_PAIRS.md",
+        "theory/HAT_PERSISTENCE.md",
+        "theory/HAT_REFINEMENT.md",
+        "theory/PREFIX_MIXING.md",
+        "theory/ROW_CONCENTRATION.md",
+        "theory/SAMPLED_FILTER.md",
+        "theory/SCALE_GAP.md",
+        "theory/SPARSE_LOCALIZATION.md",
+        "theory/SPECTRAL_SCALES.md",
+        "theory/SUFFIX_LIFT.md",
+        "theory/TAIL_ALTERNATION.md",
+        "theory/TENSOR_COUPLING.md",
+        "theory/TENSOR_KERNEL.md",
+        "theory/THREE_ENTRY.md",
+        "theory/TRACE_FILTER.md",
+        "theory/TRACE_SPACING.md",
+        "theory/WEIGHT_SWEEP.md",
+        "theory/WIDE_PRODUCT.md",
+        "theory/WIDE_RANK.md"
+      ],
+      "notes": 27,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 27,
+      "symbolLinked": 0,
+      "theorems": 100,
+      "unreferenced": []
+    },
+    "@storage": {
+      "both": 3,
+      "byKind": {
+        "lean": 9,
+        "note": 5
+      },
+      "documents": 5,
+      "files": 14,
+      "leanLinked": 5,
+      "missing": {
+        "lean": [],
+        "script": [
+          "geometry/13-sharing.md",
+          "geometry/15-capacity.md"
+        ],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "geometry/13-sharing.md",
+        "geometry/14-allocation.md",
+        "geometry/15-capacity.md",
+        "geometry/16-exact-cost.md",
+        "geometry/17-three-bits.md"
+      ],
+      "notes": 5,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 3,
+      "symbolLinked": 5,
+      "theorems": 105,
+      "unreferenced": []
+    },
+    "@studies": {
+      "both": 0,
+      "byKind": {
+        "data": 42,
+        "lean": 25,
+        "plan": 7,
+        "record": 25,
+        "report": 10,
+        "script": 72
+      },
+      "documents": 17,
+      "files": 181,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 184,
+      "unreferenced": [
+        "Main.lean",
+        "Neo.lean",
+        "enumerate_compositions.py",
+        "experiments/check_gen_sigs.py",
+        "experiments/check_translation.py",
+        "experiments/d4_check.py",
+        "experiments/d5_floor_summary.py",
+        "experiments/g2_recover.py",
+        "experiments/g2_run.py",
+        "experiments/g2_run_sampled32.py",
+        "experiments/g_append_report.py",
+        "experiments/g_assemble.py",
+        "experiments/g_renumber.py",
+        "experiments/g_report.py",
+        "experiments/h1/run_B.sh",
+        "experiments/h1/run_followup.sh",
+        "experiments/h1/run_sweep.sh",
+        "experiments/h1/summarize_h1.py",
+        "experiments/null_t3b.py",
+        "experiments/pr_repeat_law.py",
+        "experiments/results/build/gexact.cc"
+      ]
+    },
+    "@successive": {
+      "both": 4,
+      "byKind": {
+        "lean": 4,
+        "note": 4,
+        "script": 4
+      },
+      "documents": 4,
+      "files": 12,
+      "leanLinked": 4,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/FIRST_TOUCHES.md",
+          "theory/RANKED_ROWS.md",
+          "theory/RETAINED_CAPS.md",
+          "theory/VARIABLE_CAPS.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/FIRST_TOUCHES.md",
+        "theory/RANKED_ROWS.md",
+        "theory/RETAINED_CAPS.md",
+        "theory/VARIABLE_CAPS.md"
+      ],
+      "notes": 4,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 4,
+      "symbolLinked": 0,
+      "theorems": 13,
+      "unreferenced": []
+    },
+    "@support": {
+      "both": 1,
+      "byKind": {
+        "lean": 3,
+        "note": 2
+      },
+      "documents": 2,
+      "files": 5,
+      "leanLinked": 2,
+      "missing": {
+        "lean": [],
+        "script": [
+          "research/finite-spectrum/SUPPORT.md"
+        ],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "research/finite-spectrum/AMBIGUITY.md",
+        "research/finite-spectrum/SUPPORT.md"
+      ],
+      "notes": 2,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 1,
+      "symbolLinked": 2,
+      "theorems": 70,
+      "unreferenced": []
+    },
+    "@tail-rates": {
+      "both": 4,
+      "byKind": {
+        "lean": 3,
+        "note": 4,
+        "script": 3
+      },
+      "documents": 4,
+      "files": 10,
+      "leanLinked": 4,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/ALL_COUNTS.md",
+          "theory/TAIL_ENDPOINT.md",
+          "theory/TAIL_LOSS.md",
+          "theory/TAIL_SUPREMUM.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/ALL_COUNTS.md",
+        "theory/TAIL_ENDPOINT.md",
+        "theory/TAIL_LOSS.md",
+        "theory/TAIL_SUPREMUM.md"
+      ],
+      "notes": 4,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 4,
+      "symbolLinked": 0,
+      "theorems": 13,
+      "unreferenced": []
+    },
+    "@theory": {
+      "both": 102,
+      "byKind": {
+        "data": 2,
+        "figure": 2,
+        "guide": 1,
+        "lean": 99,
+        "note": 105,
+        "script": 109
+      },
+      "documents": 106,
+      "files": 318,
+      "leanLinked": 102,
+      "missing": {
+        "lean": [
+          "theory/GENERIC_HATS.md",
+          "theory/GRAM_QUERIES.md",
+          "theory/TWO_SCALE.md"
+        ],
+        "script": [],
+        "symbol": [
+          "JOINT_LOSS.md",
+          "LOSS_BOUNDS.md",
+          "LOSS_HIERARCHY.md",
+          "LOSS_MARGIN.md",
+          "theory/ACTIVE_LISTS.md",
+          "theory/ACTIVE_TRANSFER.md",
+          "theory/ADAPTIVE_STRIP.md",
+          "theory/ALL_COUNTS.md",
+          "theory/APPROX_MASS.md",
+          "theory/ATOM_MIXING.md",
+          "theory/AXIS_TRANSFER.md",
+          "theory/BAND_INERTIA.md",
+          "theory/BASIS.md",
+          "theory/BLOCK_ENERGY.md",
+          "theory/CASCADE.md",
+          "theory/COARSE_TAIL.md",
+          "theory/COARSE_TRANSFER.md",
+          "theory/COLLISION_RUNS.md",
+          "theory/COMMON_TEST.md",
+          "theory/CONDITIONAL_LISTS.md",
+          "theory/CONE_CHAIN.md",
+          "theory/DEGREE_SURPLUS.md",
+          "theory/EXTREMAL_BASIS.md",
+          "theory/FACTORIZATION.md",
+          "theory/FIBER_CHARGE.md",
+          "theory/FILTER_WINDOW.md",
+          "theory/FINAL_SCORE.md",
+          "theory/FIRST_RESTRICTION.md",
+          "theory/FIRST_TOUCHES.md",
+          "theory/FIVE_ENTRY.md",
+          "theory/FIXED_AGREEMENT.md",
+          "theory/FLAT_SPECTRUM.md",
+          "theory/FOUR_AGREEMENT.md",
+          "theory/FOUR_ENTRY.md",
+          "theory/FRAME_RIGIDITY.md",
+          "theory/FREE_APPROX.md",
+          "theory/GENERIC_HATS.md",
+          "theory/GRAM_QUERIES.md",
+          "theory/GRAM_STABILITY.md",
+          "theory/GRAPH_COMPOSITION.md",
+          "theory/HAMMING_COMPARISON.md",
+          "theory/HAT_PAIRS.md",
+          "theory/HAT_PERSISTENCE.md",
+          "theory/HAT_REFINEMENT.md",
+          "theory/HEAVY_SITES.md",
+          "theory/JOINT_PROBE.md",
+          "theory/LABEL_SPECTRUM.md",
+          "theory/LIST_SPECTRUM.md",
+          "theory/MASKED_PROBE.md",
+          "theory/NESTED_DEGREE.md",
+          "theory/POSITIVE_BARRIER.md",
+          "theory/PREFIX_MIXING.md",
+          "theory/PROBE_BALANCE.md",
+          "theory/PROBE_CONE.md",
+          "theory/PROBE_CONVOLUTION.md",
+          "theory/PROBE_DRIFT.md",
+          "theory/PROBE_LOCAL.md",
+          "theory/PROBE_OCCUPANCY.md",
+          "theory/PROBE_REACH.md",
+          "theory/PROBE_SLICE.md",
+          "theory/RANKED_ROWS.md",
+          "theory/RECIPROCAL_RUNS.md",
+          "theory/RENEWAL.md",
+          "theory/RETAINED_CAPS.md",
+          "theory/ROW_CONCENTRATION.md",
+          "theory/SAMPLED_FILTER.md",
+          "theory/SCALE_GAP.md",
+          "theory/SCATTERED_ENERGY.md",
+          "theory/SECOND_COMPRESSION.md",
+          "theory/SHIFTED_GRID.md",
+          "theory/SIGNED_BARRIER.md",
+          "theory/SIGN_RIGIDITY.md",
+          "theory/SMOOTH.md",
+          "theory/SPARSE_LOCALIZATION.md",
+          "theory/SPARSE_RESIDUAL.md",
+          "theory/SPECTRAL_RESTRICTION.md",
+          "theory/SPECTRAL_SCALES.md",
+          "theory/SQUARED_RESTRICTION.md",
+          "theory/STRIP_ENERGY.md",
+          "theory/STRIP_MOMENTS.md",
+          "theory/SUFFIX_LIFT.md",
+          "theory/SURVIVING_INPUTS.md",
+          "theory/TAIL_ALTERNATION.md",
+          "theory/TAIL_ENDPOINT.md",
+          "theory/TAIL_LOSS.md",
+          "theory/TAIL_SUPREMUM.md",
+          "theory/TAIL_WINDOW.md",
+          "theory/TENSOR_BANDS.md",
+          "theory/TENSOR_COUPLING.md",
+          "theory/TENSOR_KERNEL.md",
+          "theory/THREE_ENTRY.md",
+          "theory/THREE_SCALE.md",
+          "theory/TRACE_FILTER.md",
+          "theory/TRACE_SPACING.md",
+          "theory/TRANSFER_FRONTIER.md",
+          "theory/TWO_QUERIES.md",
+          "theory/TWO_SCALE.md",
+          "theory/VARIABLE_CAPS.md",
+          "theory/WALSH.md",
+          "theory/WALSH_PREFIX.md",
+          "theory/WEIGHTED_BANDS.md",
+          "theory/WEIGHT_SWEEP.md",
+          "theory/WIDE_PRODUCT.md",
+          "theory/WIDE_RANK.md",
+          "theory/WIDTH_PRODUCT.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "JOINT_LOSS.md",
+        "LOSS_BOUNDS.md",
+        "LOSS_HIERARCHY.md",
+        "LOSS_MARGIN.md",
+        "theory/ACTIVE_LISTS.md",
+        "theory/ACTIVE_TRANSFER.md",
+        "theory/ADAPTIVE_STRIP.md",
+        "theory/ALL_COUNTS.md",
+        "theory/APPROX_MASS.md",
+        "theory/ATOM_MIXING.md",
+        "theory/AXIS_TRANSFER.md",
+        "theory/BAND_INERTIA.md",
+        "theory/BASIS.md",
+        "theory/BLOCK_ENERGY.md",
+        "theory/CASCADE.md",
+        "theory/COARSE_TAIL.md",
+        "theory/COARSE_TRANSFER.md",
+        "theory/COLLISION_RUNS.md",
+        "theory/COMMON_TEST.md",
+        "theory/CONDITIONAL_LISTS.md",
+        "theory/CONE_CHAIN.md",
+        "theory/DEGREE_SURPLUS.md",
+        "theory/EXTREMAL_BASIS.md",
+        "theory/FACTORIZATION.md",
+        "theory/FIBER_CHARGE.md",
+        "theory/FILTER_WINDOW.md",
+        "theory/FINAL_SCORE.md",
+        "theory/FIRST_RESTRICTION.md",
+        "theory/FIRST_TOUCHES.md",
+        "theory/FIVE_ENTRY.md",
+        "theory/FIXED_AGREEMENT.md",
+        "theory/FLAT_SPECTRUM.md",
+        "theory/FOUR_AGREEMENT.md",
+        "theory/FOUR_ENTRY.md",
+        "theory/FRAME_RIGIDITY.md",
+        "theory/FREE_APPROX.md",
+        "theory/GENERIC_HATS.md",
+        "theory/GRAM_QUERIES.md",
+        "theory/GRAM_STABILITY.md",
+        "theory/GRAPH_COMPOSITION.md",
+        "theory/HAMMING_COMPARISON.md",
+        "theory/HAT_PAIRS.md",
+        "theory/HAT_PERSISTENCE.md",
+        "theory/HAT_REFINEMENT.md",
+        "theory/HEAVY_SITES.md",
+        "theory/JOINT_PROBE.md",
+        "theory/LABEL_SPECTRUM.md",
+        "theory/LIST_SPECTRUM.md",
+        "theory/MASKED_PROBE.md",
+        "theory/NESTED_DEGREE.md",
+        "theory/POSITIVE_BARRIER.md",
+        "theory/PREFIX_MIXING.md",
+        "theory/PROBE_BALANCE.md",
+        "theory/PROBE_CONE.md",
+        "theory/PROBE_CONVOLUTION.md",
+        "theory/PROBE_DRIFT.md",
+        "theory/PROBE_LOCAL.md",
+        "theory/PROBE_OCCUPANCY.md",
+        "theory/PROBE_REACH.md",
+        "theory/PROBE_SLICE.md",
+        "theory/RANKED_ROWS.md",
+        "theory/RECIPROCAL_RUNS.md",
+        "theory/RENEWAL.md",
+        "theory/RETAINED_CAPS.md",
+        "theory/ROW_CONCENTRATION.md",
+        "theory/SAMPLED_FILTER.md",
+        "theory/SCALE_GAP.md",
+        "theory/SCATTERED_ENERGY.md",
+        "theory/SECOND_COMPRESSION.md",
+        "theory/SHIFTED_GRID.md",
+        "theory/SIGNED_BARRIER.md",
+        "theory/SIGN_RIGIDITY.md",
+        "theory/SMOOTH.md",
+        "theory/SPARSE_LOCALIZATION.md",
+        "theory/SPARSE_RESIDUAL.md",
+        "theory/SPECTRAL_RESTRICTION.md",
+        "theory/SPECTRAL_SCALES.md",
+        "theory/SQUARED_RESTRICTION.md",
+        "theory/STRIP_ENERGY.md",
+        "theory/STRIP_MOMENTS.md",
+        "theory/SUFFIX_LIFT.md",
+        "theory/SURVIVING_INPUTS.md",
+        "theory/TAIL_ALTERNATION.md",
+        "theory/TAIL_ENDPOINT.md",
+        "theory/TAIL_LOSS.md",
+        "theory/TAIL_SUPREMUM.md",
+        "theory/TAIL_WINDOW.md",
+        "theory/TENSOR_BANDS.md",
+        "theory/TENSOR_COUPLING.md",
+        "theory/TENSOR_KERNEL.md",
+        "theory/THREE_ENTRY.md",
+        "theory/THREE_SCALE.md",
+        "theory/TRACE_FILTER.md",
+        "theory/TRACE_SPACING.md",
+        "theory/TRANSFER_FRONTIER.md",
+        "theory/TWO_QUERIES.md",
+        "theory/TWO_SCALE.md",
+        "theory/VARIABLE_CAPS.md",
+        "theory/WALSH.md",
+        "theory/WALSH_PREFIX.md",
+        "theory/WEIGHTED_BANDS.md",
+        "theory/WEIGHT_SWEEP.md",
+        "theory/WIDE_PRODUCT.md",
+        "theory/WIDE_RANK.md",
+        "theory/WIDTH_PRODUCT.md"
+      ],
+      "notes": 105,
+      "questionStates": {
+        "?fixed-cost-basis": "open",
+        "?noisy-deletions": "open",
+        "?one-nested-sequence": "open",
+        "?smooth-design": "open"
+      },
+      "questions": {
+        "open": 4
+      },
+      "scriptLinked": 105,
+      "symbolLinked": 0,
+      "theorems": 415,
+      "unreferenced": []
+    },
+    "@trace": {
+      "both": 8,
+      "byKind": {
+        "lean": 8,
+        "note": 8,
+        "script": 8
+      },
+      "documents": 8,
+      "files": 24,
+      "leanLinked": 8,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/BAND_INERTIA.md",
+          "theory/COMMON_TEST.md",
+          "theory/FILTER_WINDOW.md",
+          "theory/SPECTRAL_SCALES.md",
+          "theory/TAIL_ALTERNATION.md",
+          "theory/TRACE_FILTER.md",
+          "theory/TRACE_SPACING.md",
+          "theory/WEIGHT_SWEEP.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/BAND_INERTIA.md",
+        "theory/COMMON_TEST.md",
+        "theory/FILTER_WINDOW.md",
+        "theory/SPECTRAL_SCALES.md",
+        "theory/TAIL_ALTERNATION.md",
+        "theory/TRACE_FILTER.md",
+        "theory/TRACE_SPACING.md",
+        "theory/WEIGHT_SWEEP.md"
+      ],
+      "notes": 8,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 8,
+      "symbolLinked": 0,
+      "theorems": 33,
+      "unreferenced": []
+    },
+    "@verification": {
+      "both": 0,
+      "byKind": {
+        "figure": 1,
+        "guide": 1,
+        "lean": 3,
+        "script": 5
+      },
+      "documents": 1,
+      "files": 10,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@wide": {
+      "both": 2,
+      "byKind": {
+        "lean": 2,
+        "note": 2,
+        "script": 2
+      },
+      "documents": 2,
+      "files": 6,
+      "leanLinked": 2,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": [
+          "theory/WIDE_PRODUCT.md",
+          "theory/WIDE_RANK.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "theory/WIDE_PRODUCT.md",
+        "theory/WIDE_RANK.md"
+      ],
+      "notes": 2,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 2,
+      "symbolLinked": 0,
+      "theorems": 8,
+      "unreferenced": []
+    }
+  }
+}

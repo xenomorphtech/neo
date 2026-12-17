@@ -1,0 +1,10 @@
+5a07cbd Session close-out (coordinator commit of any uncommitted deliverables)
+c1e7b65 Publish exact round dimensions and document invalid and undefined inputs
+1a59003 Record full rank certificates across constants and widths
+007badb Record validation evidence and explicit unresolved task scope
+7477f59 Build packed equations directly and compare against reference matrices
+a9b0e70 Strengthen independent rank checks and record successful self-test
+40a53c3 Add complete round sweep, independent subset confirmations and reporting
+53f62fa Bound memory of exhaustive reference self-test without changing coverage
+931b810 Implement packed exact equation elimination and reference checks
+7e3e357 Record authoritative width parameterised reference

@@ -1,0 +1,98 @@
+[reduced F4] R=1 n=1028 dupR=896 SGDcoll={'edges': 11630, 'sampled_1000': 11008} SGRhits={'edges': 896, 'sampled_1000': 177} PR(rec=0/0) PRc={'candidates': 16, 'recovered': 16, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'edges': (2, 3709), 'sampled_1000': (1, 7089)} XR z=28.94 W=29.00 xd=895 | nodup n=128 z=3.36 W=3.54 | XM z=29.13
+flushed sections: ['reduced']
+[reduced F3] R=1 n=1000 dupR=0 SGDcoll={'all': 0, 'edges': 0, 'sampled_1000': 0} SGRhits={'all': 0, 'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=3.58 W=3.67 xd=0 | nodup n=500 z=3.58 W=3.67 | XM z=4.3
+flushed sections: ['reduced']
+[reduced F2] R=1 n=1000 dupR=999 SGDcoll={'all': 499495, 'sampled_1000': 12987, 'edges': 12974} SGRhits={'all': 499500, 'sampled_1000': 1000, 'edges': 999} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 0), 'sampled_1000': (0, 0)} XR z=31.61 W=31.61 xd=998 | nodup n=0 z=None W=None | XM z=None
+flushed sections: ['reduced']
+[reduced F4] R=2 n=1028 dupR=768 SGDcoll={'edges': 9971, 'sampled_1000': 8355} SGRhits={'edges': 768, 'sampled_1000': 139} PR(rec=0/0) PRc={'candidates': 18, 'recovered': 18, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'edges': (2, 3582), 'sampled_1000': (0, 7307)} XR z=25.38 W=25.69 xd=767 | nodup n=256 z=3.12 W=3.38 | XM z=25.58
+flushed sections: ['reduced']
+[reduced F3] R=2 n=1000 dupR=0 SGDcoll={'all': 0, 'edges': 0, 'sampled_1000': 0} SGRhits={'all': 0, 'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=3.22 W=3.31 xd=0 | nodup n=500 z=3.22 W=3.31 | XM z=4.43
+flushed sections: ['reduced']
+[reduced F2] R=2 n=1000 dupR=0 SGDcoll={'all': 0, 'sampled_1000': 0, 'edges': 0} SGRhits={'all': 0, 'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 7984), 'sampled_1000': (0, 7992)} XR z=2.75 W=4.65 xd=0 | nodup n=999 z=2.75 W=4.65 | XM z=3.54
+flushed sections: ['reduced']
+[reduced F4] R=3 n=1028 dupR=640 SGDcoll={'edges': 8308, 'sampled_1000': 6121} SGRhits={'edges': 640, 'sampled_1000': 96} PR(rec=0/0) PRc={'candidates': 19, 'recovered': 19, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'edges': (0, 4989), 'sampled_1000': (0, 7934)} XR z=21.56 W=22.00 xd=639 | nodup n=384 z=3.67 W=3.67 | XM z=21.65
+flushed sections: ['reduced']
+[reduced F3] R=3 n=1000 dupR=0 SGDcoll={'all': 0, 'edges': 0, 'sampled_1000': 0} SGRhits={'all': 0, 'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=3.31 W=3.31 xd=0 | nodup n=500 z=3.31 W=3.31 | XM z=4.55
+flushed sections: ['reduced']
+[reduced F2] R=3 n=1000 dupR=0 SGDcoll={'all': 0, 'sampled_1000': 0, 'edges': 0} SGRhits={'all': 0, 'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 7984), 'sampled_1000': (0, 7992)} XR z=2.69 W=3.95 xd=0 | nodup n=999 z=2.69 W=3.95 | XM z=4.36
+flushed sections: ['reduced']
+[reduced F4] R=4 n=1028 dupR=512 SGDcoll={'edges': 6649, 'sampled_1000': 4087} SGRhits={'edges': 512, 'sampled_1000': 49} PR(rec=0/0) PRc={'candidates': 30, 'recovered': 30, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'edges': (0, 6651), 'sampled_1000': (1, 7888)} XR z=18.31 W=18.31 xd=511 | nodup n=512 z=3.27 W=3.36 | XM z=18.65
+flushed sections: ['reduced']
+[reduced F3] R=4 n=1000 dupR=0 SGDcoll={'all': 0, 'edges': 0, 'sampled_1000': 0} SGRhits={'all': 0, 'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=3.76 W=3.76 xd=0 | nodup n=500 z=3.76 W=3.76 | XM z=4.24
+flushed sections: ['reduced']
+[reduced F2] R=4 n=1000 dupR=0 SGDcoll={'all': 0, 'sampled_1000': 0, 'edges': 0} SGRhits={'all': 0, 'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 7984), 'sampled_1000': (0, 7992)} XR z=2.44 W=3.45 xd=0 | nodup n=999 z=2.44 W=3.45 | XM z=4.68
+flushed sections: ['reduced']
+[reduced F4] R=5 n=1028 dupR=384 SGDcoll={'edges': 4973, 'sampled_1000': 2584} SGRhits={'edges': 384, 'sampled_1000': 40} PR(rec=0/0) PRc={'candidates': 14, 'recovered': 14, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'edges': (0, 6269), 'sampled_1000': (0, 7950)} XR z=14.31 W=15.31 xd=383 | nodup n=640 z=2.93 W=4.19 | XM z=14.53
+flushed sections: ['reduced']
+[reduced F3] R=5 n=1000 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=2.77 W=3.04 xd=0 | nodup n=500 z=2.77 W=3.04 | XM z=4.68
+flushed sections: ['reduced']
+[reduced F2] R=5 n=1000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 7984), 'sampled_1000': (0, 7992)} XR z=3.20 W=3.20 xd=0 | nodup n=999 z=3.2 W=3.2 | XM z=4.55
+flushed sections: ['reduced']
+[reduced F4] R=6 n=1028 dupR=256 SGDcoll={'edges': 3317, 'sampled_1000': 1120} SGRhits={'edges': 256, 'sampled_1000': 20} PR(rec=0/0) PRc={'candidates': 20, 'recovered': 20, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'edges': (0, 7164), 'sampled_1000': (0, 7990)} XR z=10.50 W=10.50 xd=255 | nodup n=768 z=2.89 W=3.32 | XM z=10.85
+flushed sections: ['reduced']
+[reduced F3] R=6 n=1000 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=2.50 W=3.49 xd=0 | nodup n=500 z=2.5 W=3.49 | XM z=4.81
+flushed sections: ['reduced']
+[reduced F2] R=6 n=1000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 7984), 'sampled_1000': (0, 7992)} XR z=3.07 W=3.39 xd=0 | nodup n=999 z=3.07 W=3.39 | XM z=4.93
+flushed sections: ['reduced']
+[reduced F4] R=7 n=1028 dupR=128 SGDcoll={'edges': 1651, 'sampled_1000': 238} SGRhits={'edges': 128, 'sampled_1000': 2} PR(rec=0/0) PRc={'candidates': 24, 'recovered': 24, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'edges': (0, 7930), 'sampled_1000': (0, 7987)} XR z=6.81 W=7.25 xd=127 | nodup n=896 z=3.01 W=3.47 | XM z=7.05
+flushed sections: ['reduced']
+[reduced F3] R=7 n=1000 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=3.40 W=3.76 xd=0 | nodup n=500 z=3.4 W=3.76 | XM z=4.49
+flushed sections: ['reduced']
+[reduced F2] R=7 n=1000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 7984), 'sampled_1000': (0, 7992)} XR z=2.82 W=3.39 xd=0 | nodup n=999 z=2.82 W=3.39 | XM z=4.17
+flushed sections: ['reduced']
+[reduced F4] R=8 n=1028 dupR=0 SGDcoll={'edges': 36, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 36, 'recovered': 36, 'd_recovered': 1050500606870752485198228980304163450114633471186921402618710004465750886595} PR2={'sampled_1000': (0, 7992), 'edges': (0, 8184)} XR z=2.69 W=3.19 xd=0 | nodup n=1024 z=2.69 W=3.19 | XM z=3.68
+flushed sections: ['reduced']
+[reduced F3] R=8 n=1000 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=2.50 W=3.22 xd=0 | nodup n=500 z=2.5 W=3.22 | XM z=4.36
+flushed sections: ['reduced']
+[reduced F2] R=8 n=1000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 7984), 'sampled_1000': (0, 7992)} XR z=3.45 W=3.58 xd=0 | nodup n=999 z=3.45 W=3.58 | XM z=4.49
+flushed sections: ['reduced']
+[reduced F4] R=10 n=1028 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 8184)} XR z=3.44 W=3.44 xd=0 | nodup n=1024 z=3.44 W=3.44 | XM z=4.12
+flushed sections: ['reduced']
+[reduced F3] R=10 n=1000 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=2.95 W=3.49 xd=0 | nodup n=500 z=2.95 W=3.49 | XM z=4.68
+flushed sections: ['reduced']
+[reduced F2] R=10 n=1000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 7984), 'sampled_1000': (0, 7992)} XR z=2.82 W=3.58 xd=0 | nodup n=999 z=2.82 W=3.58 | XM z=4.55
+flushed sections: ['reduced']
+[reduced F4] R=12 n=1028 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 8184)} XR z=2.88 W=3.06 xd=0 | nodup n=1024 z=2.88 W=3.06 | XM z=3.56
+flushed sections: ['reduced']
+[reduced F3] R=12 n=1000 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=3.13 W=3.67 xd=0 | nodup n=500 z=3.13 W=3.67 | XM z=4.17
+flushed sections: ['reduced']
+[reduced F2] R=12 n=1000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 7984)} XR z=2.50 W=3.64 xd=0 | nodup n=999 z=2.5 W=3.64 | XM z=4.93
+flushed sections: ['reduced']
+[reduced F4] R=16 n=1028 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 8184)} XR z=2.75 W=3.69 xd=0 | nodup n=1024 z=2.75 W=3.69 | XM z=3.81
+flushed sections: ['reduced']
+[reduced F3] R=16 n=1000 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=2.68 W=3.22 xd=0 | nodup n=500 z=2.68 W=3.22 | XM z=4.49
+flushed sections: ['reduced']
+[reduced F2] R=16 n=1000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 7984), 'sampled_1000': (0, 7992)} XR z=3.01 W=3.45 xd=0 | nodup n=999 z=3.01 W=3.45 | XM z=4.11
+flushed sections: ['reduced']
+[reduced F4] R=24 n=1028 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 8184)} XR z=3.19 W=3.19 xd=0 | nodup n=1024 z=3.19 W=3.19 | XM z=3.74
+flushed sections: ['reduced']
+[reduced F3] R=24 n=1000 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=3.58 W=3.58 xd=0 | nodup n=500 z=3.58 W=3.58 | XM z=4.11
+flushed sections: ['reduced']
+[reduced F2] R=24 n=1000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 7984)} XR z=2.82 W=3.51 xd=0 | nodup n=999 z=2.82 W=3.51 | XM z=4.55
+flushed sections: ['reduced']
+[reduced F4] R=64 n=1028 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 8184)} XR z=3.44 W=3.44 xd=0 | nodup n=1024 z=3.44 W=3.44 | XM z=3.87
+flushed sections: ['reduced']
+[reduced F3] R=64 n=1000 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=2.86 W=3.31 xd=0 | nodup n=500 z=2.86 W=3.31 | XM z=4.55
+flushed sections: ['reduced']
+[reduced F2] R=64 n=1000 dupR=0 SGDcoll={'sampled_1000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 7984), 'sampled_1000': (0, 7992)} XR z=3.95 W=3.95 xd=0 | nodup n=999 z=3.95 W=3.95 | XM z=4.49
+flushed sections: ['reduced']
+flushed sections: ['reduced']
+[F1_1000] R=64 n=1000 dupR=0 SGDcoll={'all': 0, 'sampled_1000': 0} SGRhits={'all': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992)} XR z=2.85 W=3.73 xd=0 | nodup n=1000 z=2.85 W=3.73 | XM z=4.49
+flushed sections: ['real', 'reduced']
+[F2_1000] R=64 n=1000 dupR=0 SGDcoll={'all': 0, 'sampled_1000': 0, 'edges': 0} SGRhits={'all': 0, 'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 7984), 'sampled_1000': (0, 7992)} XR z=2.37 W=3.64 xd=0 | nodup n=999 z=2.37 W=3.64 | XM z=4.49
+flushed sections: ['real', 'reduced']
+[F3_500pairs] R=64 n=1000 dupR=0 SGDcoll={'all': 0, 'edges': 0, 'sampled_1000': 0} SGRhits={'all': 0, 'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 3992), 'sampled_1000': (0, 7992)} XR z=3.31 W=3.31 xd=0 | nodup n=500 z=3.31 W=3.31 | XM z=5.0
+flushed sections: ['real', 'reduced']
+[F4_4bases] R=64 n=1028 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0} SGRhits={'edges': 0, 'sampled_1000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 8184)} XR z=3.12 W=3.62 xd=0 | nodup n=1024 z=3.12 W=3.62 | XM z=3.62
+flushed sections: ['real', 'reduced']
+[F5_1000] R=64 n=1000 dupR=0 SGDcoll={'all': 0, 'sampled_1000': 0, 'edges': 0} SGRhits={'all': 0, 'sampled_1000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'edges': (0, 7984), 'sampled_1000': (0, 7992)} XR z=2.69 W=3.39 xd=0 | nodup n=999 z=2.69 W=3.39 | XM z=4.36
+flushed sections: ['real', 'reduced']
+[F1_16384] R=64 n=16384 dupR=0 SGDcoll={'sampled_1000': 0, 'sampled_100000': 0} SGRhits={'sampled_1000': 0, 'sampled_100000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992)} XR z=2.92 W=3.08 xd=0 | nodup n=16384 z=2.92 W=3.08 | XM z=5.17
+flushed sections: ['real', 'reduced']
+[F2_16384] R=64 n=16384 dupR=0 SGDcoll={'sampled_1000': 0, 'sampled_100000': 0, 'edges': 0} SGRhits={'sampled_1000': 0, 'sampled_100000': 0, 'edges': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 131056)} XR z=3.23 W=3.49 xd=0 | nodup n=16383 z=3.23 W=3.49 | XM z=4.92
+flushed sections: ['real', 'reduced']
+[F4_48bases] R=64 n=12336 dupR=0 SGDcoll={'edges': 0, 'sampled_1000': 0, 'sampled_100000': 0} SGRhits={'edges': 0, 'sampled_1000': 0, 'sampled_100000': 0} PR(rec=0/0) PRc={'candidates': 0, 'recovered': 0, 'd_recovered': None} PR2={'sampled_1000': (0, 7992), 'edges': (0, 98296)} XR z=3.27 W=3.50 xd=0 | nodup n=12288 z=3.27 W=3.5 | XM z=4.66
+flushed sections: ['real', 'reduced']
+flushed sections: ['real', 'reduced']
+wrote results/i1_persistence_reduced_real.json total 1828s
+I1_DONE

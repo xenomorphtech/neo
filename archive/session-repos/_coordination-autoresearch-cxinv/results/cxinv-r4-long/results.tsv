@@ -1,0 +1,2 @@
+commit	val_bpb	memory_gb	status	description
+930b089	8.000026	1.2	keep	LONG RUN 30 min: aligned columns + E-register auxiliary (astra #2+#3), depth 16, R=4 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0040 word_exact_rate=0.0000 num_steps=21301

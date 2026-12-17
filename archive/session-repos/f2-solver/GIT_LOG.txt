@@ -1,0 +1,7 @@
+0616350 Publish bounded-target curves, signed planting audit and measurement report
+bfaedee Calibrate degenerate minimum sizes and arbitrary-sign pattern solver
+8b74381 Measure bounded-target counterexamples and certify exact lattice reductions
+8bb702d Record lattice recovery rates and mixed-support audits
+e0a4369 Record planted reliability gates and measured tree thresholds
+94b5365 Add planted off-set oracle, exact verification and lattice embeddings
+86ff116 Record supplied bounded-memory k-sum reference

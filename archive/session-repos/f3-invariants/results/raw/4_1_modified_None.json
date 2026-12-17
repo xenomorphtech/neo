@@ -1,0 +1,28 @@
+{
+  "columns_without_constant": 32,
+  "equations_used": 576,
+  "rank": 32,
+  "augmented_rank": 33,
+  "dimension_beyond_constants": 0,
+  "anti_consistent": false,
+  "basis": [],
+  "anti_particular": null,
+  "u": 4,
+  "d": 1,
+  "object": "modified",
+  "constant": null,
+  "seed": 20261216,
+  "seconds": 0.007,
+  "exact": true,
+  "certificate": "full column rank witness",
+  "word_parities_in_kernel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ]
+}

@@ -1,0 +1,2 @@
+commit	val_bpb	memory_gb	status	description
+af96ecd	0.000000	0.0	crash	baseline r9: GPT d=384 L=6 byte tokens, TBS 2^14, DBS 64

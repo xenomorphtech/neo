@@ -1,0 +1,2 @@
+#01 b520e1b wall=5s baseline r8: GPT d=384 L=6 byte tokens, TBS 2^14, DBS 64
+

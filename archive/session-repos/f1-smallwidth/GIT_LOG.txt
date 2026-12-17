@@ -1,0 +1,9 @@
+c44ff8c Complete item 7: labelled results tables and five-sentence scaling report
+a1a9f70 Complete item 6: seeded random-table check through the shared native counter
+9f73061 Complete item 5: exact three-block total variation distances
+10a7162 Complete item 4: exact two-round projection and selector class checks
+b421546 Complete item 3: width-curve fits, residuals, and non-decrease transitions
+a1dc1d0 Complete item 2: sampled tables at widths five through eight
+99b6f01 Complete item 1: exact width-four tables through four rounds
+e99084a Salvage: u=3 tables, native kernel, run/tables scripts (from interrupted session)
+49cedbc Add authoritative inputs and native exact counting implementation

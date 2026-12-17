@@ -1,0 +1,7528 @@
+{
+  "p": 144115188075855859,
+  "summaries": [
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 17,
+      "size": 131072,
+      "s": 0,
+      "trials": 10,
+      "successes": 0,
+      "planted_z_correct": 0,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 0.39655664399906526,
+      "median_wall_seconds": 0.38539346399193164,
+      "total_wall_seconds": 3.9655664399906527,
+      "success_rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.2775327998628892
+      ],
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 18,
+      "size": 262144,
+      "s": 0,
+      "trials": 10,
+      "successes": 1,
+      "planted_z_correct": 0,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 1.3133577710977988,
+      "median_wall_seconds": 1.332606415002374,
+      "total_wall_seconds": 13.133577710977988,
+      "success_rate": 0.1,
+      "wilson_95": [
+        0.017876213095072896,
+        0.4041500267952385
+      ],
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 19,
+      "size": 524288,
+      "s": 0,
+      "trials": 10,
+      "successes": 7,
+      "planted_z_correct": 0,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 2.924530052609043,
+      "median_wall_seconds": 3.073765896508121,
+      "total_wall_seconds": 29.245300526090432,
+      "success_rate": 0.7,
+      "wilson_95": [
+        0.39677814746114537,
+        0.8922087325936989
+      ],
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 12,
+      "size": 4096,
+      "s": 0,
+      "trials": 10,
+      "successes": 0,
+      "planted_z_correct": 0,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 0.04595668009715155,
+      "median_wall_seconds": 0.047068699495866895,
+      "total_wall_seconds": 0.4595668009715155,
+      "success_rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.2775327998628892
+      ],
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 13,
+      "size": 8192,
+      "s": 0,
+      "trials": 10,
+      "successes": 0,
+      "planted_z_correct": 0,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 0.11576831760175992,
+      "median_wall_seconds": 0.1218559659901075,
+      "total_wall_seconds": 1.1576831760175992,
+      "success_rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.2775327998628892
+      ],
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 14,
+      "size": 16384,
+      "s": 0,
+      "trials": 10,
+      "successes": 2,
+      "planted_z_correct": 0,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 0.18901443379581906,
+      "median_wall_seconds": 0.20928298401122447,
+      "total_wall_seconds": 1.8901443379581906,
+      "success_rate": 0.2,
+      "wilson_95": [
+        0.05668215145437519,
+        0.5098375284633583
+      ],
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 15,
+      "size": 32768,
+      "s": 0,
+      "trials": 10,
+      "successes": 10,
+      "planted_z_correct": 0,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 0.35484438730345574,
+      "median_wall_seconds": 0.20761302100436296,
+      "total_wall_seconds": 3.5484438730345573,
+      "success_rate": 1.0,
+      "wilson_95": [
+        0.7224672001371107,
+        0.9999999999999999
+      ],
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 9,
+      "size": 512,
+      "s": 0,
+      "trials": 10,
+      "successes": 0,
+      "planted_z_correct": 0,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 0.012302580202231184,
+      "median_wall_seconds": 0.011716077016899362,
+      "total_wall_seconds": 0.12302580202231184,
+      "success_rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.2775327998628892
+      ],
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 10,
+      "size": 1024,
+      "s": 0,
+      "trials": 10,
+      "successes": 0,
+      "planted_z_correct": 0,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 0.01765511189296376,
+      "median_wall_seconds": 0.013492357495124452,
+      "total_wall_seconds": 0.1765511189296376,
+      "success_rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.2775327998628892
+      ],
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 11,
+      "size": 2048,
+      "s": 0,
+      "trials": 10,
+      "successes": 0,
+      "planted_z_correct": 0,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 0.035452861501835284,
+      "median_wall_seconds": 0.027172033005626872,
+      "total_wall_seconds": 0.35452861501835287,
+      "success_rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.2775327998628892
+      ],
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 12,
+      "size": 4096,
+      "s": 0,
+      "trials": 10,
+      "successes": 10,
+      "planted_z_correct": 0,
+      "planted_witness_correct": 0,
+      "mean_wall_seconds": 0.11007590369845274,
+      "median_wall_seconds": 0.07382393899024464,
+      "total_wall_seconds": 1.1007590369845275,
+      "success_rate": 1.0,
+      "wilson_95": [
+        0.7224672001371107,
+        0.9999999999999999
+      ],
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    }
+  ],
+  "thresholds": [
+    {
+      "solver": "ros_tree_signed_plant",
+      "n": 4,
+      "ell": 19,
+      "size": 524288,
+      "formula_size": 524287.9999999996,
+      "constant_factor": 1.0000000000000009,
+      "successes": 7,
+      "trials": 10
+    },
+    {
+      "solver": "ros_tree_signed_plant",
+      "n": 8,
+      "ell": 15,
+      "size": 32768,
+      "formula_size": 19483.96937220458,
+      "constant_factor": 1.6817928305074292,
+      "successes": 10,
+      "trials": 10
+    },
+    {
+      "solver": "ros_tree_signed_plant",
+      "n": 16,
+      "ell": 12,
+      "size": 4096,
+      "formula_size": 2702.3522012628887,
+      "constant_factor": 1.5157165665103973,
+      "successes": 10,
+      "trials": 10
+    }
+  ],
+  "trials": [
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 17,
+      "s": 0,
+      "seed": 81000,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 131072,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 1048576,
+        "levels": [
+          {
+            "retained": [
+              65613,
+              65410
+            ],
+            "candidates": [
+              65613,
+              65410
+            ]
+          }
+        ],
+        "peak_list_size": 131072,
+        "peak_candidates": 65613,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.46191814000485465
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 17,
+      "s": 0,
+      "seed": 81001,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 131072,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 1048576,
+        "levels": [
+          {
+            "retained": [
+              65377,
+              65321
+            ],
+            "candidates": [
+              65377,
+              65321
+            ]
+          }
+        ],
+        "peak_list_size": 131072,
+        "peak_candidates": 65377,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.30621998201240785
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 17,
+      "s": 0,
+      "seed": 81002,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 131072,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 1048576,
+        "levels": [
+          {
+            "retained": [
+              65569,
+              65674
+            ],
+            "candidates": [
+              65569,
+              65674
+            ]
+          }
+        ],
+        "peak_list_size": 131072,
+        "peak_candidates": 65674,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.31746111999382265
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 17,
+      "s": 0,
+      "seed": 81003,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 131072,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 1048576,
+        "levels": [
+          {
+            "retained": [
+              65827,
+              65104
+            ],
+            "candidates": [
+              65827,
+              65104
+            ]
+          }
+        ],
+        "peak_list_size": 131072,
+        "peak_candidates": 65827,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.45332580799004063
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 17,
+      "s": 0,
+      "seed": 81004,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 131072,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 1048576,
+        "levels": [
+          {
+            "retained": [
+              65155,
+              65897
+            ],
+            "candidates": [
+              65155,
+              65897
+            ]
+          }
+        ],
+        "peak_list_size": 131072,
+        "peak_candidates": 65897,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.48681234000832774
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 17,
+      "s": 0,
+      "seed": 81005,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 131072,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 1048576,
+        "levels": [
+          {
+            "retained": [
+              65156,
+              65354
+            ],
+            "candidates": [
+              65156,
+              65354
+            ]
+          }
+        ],
+        "peak_list_size": 131072,
+        "peak_candidates": 65354,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.19450518698431551
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 17,
+      "s": 0,
+      "seed": 81006,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 131072,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 1048576,
+        "levels": [
+          {
+            "retained": [
+              65655,
+              65484
+            ],
+            "candidates": [
+              65655,
+              65484
+            ]
+          }
+        ],
+        "peak_list_size": 131072,
+        "peak_candidates": 65655,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.19908798101823777
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 17,
+      "s": 0,
+      "seed": 81007,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 131072,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 1048576,
+        "levels": [
+          {
+            "retained": [
+              65788,
+              65647
+            ],
+            "candidates": [
+              65788,
+              65647
+            ]
+          }
+        ],
+        "peak_list_size": 131072,
+        "peak_candidates": 65788,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.7952005119877867
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 17,
+      "s": 0,
+      "seed": 81008,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 131072,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 1048576,
+        "levels": [
+          {
+            "retained": [
+              65053,
+              65733
+            ],
+            "candidates": [
+              65053,
+              65733
+            ]
+          }
+        ],
+        "peak_list_size": 131072,
+        "peak_candidates": 65733,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.5546453499991912
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 17,
+      "s": 0,
+      "seed": 81009,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 131072,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 1048576,
+        "levels": [
+          {
+            "retained": [
+              65907,
+              65368
+            ],
+            "candidates": [
+              65907,
+              65368
+            ]
+          }
+        ],
+        "peak_list_size": 131072,
+        "peak_candidates": 65907,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.19639001999166794
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 18,
+      "s": 0,
+      "seed": 81000,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 262144,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 2097152,
+        "levels": [
+          {
+            "retained": [
+              261870,
+              262901
+            ],
+            "candidates": [
+              261870,
+              262901
+            ]
+          }
+        ],
+        "peak_list_size": 262901,
+        "peak_candidates": 262901,
+        "peak_level_size": 1048576
+      },
+      "wall_seconds": 1.1010468489839695
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 18,
+      "s": 0,
+      "seed": 81001,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 262144,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 2097152,
+        "levels": [
+          {
+            "retained": [
+              262452,
+              262564
+            ],
+            "candidates": [
+              262452,
+              262564
+            ]
+          }
+        ],
+        "peak_list_size": 262564,
+        "peak_candidates": 262564,
+        "peak_level_size": 1048576
+      },
+      "wall_seconds": 0.7180697959847748
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 18,
+      "s": 0,
+      "seed": 81002,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 262144,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 2097152,
+        "levels": [
+          {
+            "retained": [
+              261937,
+              262706
+            ],
+            "candidates": [
+              261937,
+              262706
+            ]
+          }
+        ],
+        "peak_list_size": 262706,
+        "peak_candidates": 262706,
+        "peak_level_size": 1048576
+      },
+      "wall_seconds": 1.5401298130163923
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 18,
+      "s": 0,
+      "seed": 81003,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 262144,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 2097152,
+        "levels": [
+          {
+            "retained": [
+              262067,
+              263060
+            ],
+            "candidates": [
+              262067,
+              263060
+            ]
+          }
+        ],
+        "peak_list_size": 263060,
+        "peak_candidates": 263060,
+        "peak_level_size": 1048576
+      },
+      "wall_seconds": 1.4628767629910726
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 18,
+      "s": 0,
+      "seed": 81004,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 262144,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 2097152,
+        "levels": [
+          {
+            "retained": [
+              260989,
+              262429
+            ],
+            "candidates": [
+              260989,
+              262429
+            ]
+          }
+        ],
+        "peak_list_size": 262429,
+        "peak_candidates": 262429,
+        "peak_level_size": 1048576
+      },
+      "wall_seconds": 1.6835686349950265
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 18,
+      "s": 0,
+      "seed": 81005,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 262144,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 2097152,
+        "levels": [
+          {
+            "retained": [
+              261345,
+              261893
+            ],
+            "candidates": [
+              261345,
+              261893
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 261893,
+        "peak_level_size": 1048576
+      },
+      "wall_seconds": 1.2023360670136753
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 18,
+      "s": 0,
+      "seed": 81006,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 262144,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 2097152,
+        "levels": [
+          {
+            "retained": [
+              261735,
+              262701
+            ],
+            "candidates": [
+              261735,
+              262701
+            ]
+          }
+        ],
+        "peak_list_size": 262701,
+        "peak_candidates": 262701,
+        "peak_level_size": 1048576
+      },
+      "wall_seconds": 1.878115698986221
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 18,
+      "s": 0,
+      "seed": 81007,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 262144,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 2097152,
+        "levels": [
+          {
+            "retained": [
+              263073,
+              262130
+            ],
+            "candidates": [
+              263073,
+              262130
+            ]
+          }
+        ],
+        "peak_list_size": 263073,
+        "peak_candidates": 263073,
+        "peak_level_size": 1048576
+      },
+      "wall_seconds": 0.8262888080207631
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 18,
+      "s": 0,
+      "seed": 81008,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 262144,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 2097152,
+        "levels": [
+          {
+            "retained": [
+              262077,
+              262866
+            ],
+            "candidates": [
+              262077,
+              262866
+            ]
+          }
+        ],
+        "peak_list_size": 262866,
+        "peak_candidates": 262866,
+        "peak_level_size": 1048576
+      },
+      "wall_seconds": 1.6083623399899807
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 18,
+      "s": 0,
+      "seed": 81009,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 262144,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 2097152,
+        "levels": [
+          {
+            "retained": [
+              262592,
+              261027
+            ],
+            "candidates": [
+              262592,
+              261027
+            ]
+          }
+        ],
+        "peak_list_size": 262592,
+        "peak_candidates": 262592,
+        "peak_level_size": 1048576
+      },
+      "wall_seconds": 1.1127829409961123
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 19,
+      "s": 0,
+      "seed": 81000,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1048518,
+              1047330
+            ],
+            "candidates": [
+              1048518,
+              1047330
+            ]
+          }
+        ],
+        "peak_list_size": 1048518,
+        "peak_candidates": 1048518,
+        "peak_level_size": 2097152
+      },
+      "wall_seconds": 1.9432433450128883
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 19,
+      "s": 0,
+      "seed": 81001,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1047639,
+              1047615
+            ],
+            "candidates": [
+              1047639,
+              1047615
+            ]
+          }
+        ],
+        "peak_list_size": 1047639,
+        "peak_candidates": 1047639,
+        "peak_level_size": 2097152
+      },
+      "wall_seconds": 3.649443097994663
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 19,
+      "s": 0,
+      "seed": 81002,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1048648,
+              1049747
+            ],
+            "candidates": [
+              1048648,
+              1049747
+            ]
+          }
+        ],
+        "peak_list_size": 1049747,
+        "peak_candidates": 1049747,
+        "peak_level_size": 2098395
+      },
+      "wall_seconds": 3.6685800020059105
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 19,
+      "s": 0,
+      "seed": 81003,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1049323,
+              1049192
+            ],
+            "candidates": [
+              1049323,
+              1049192
+            ]
+          }
+        ],
+        "peak_list_size": 1049323,
+        "peak_candidates": 1049323,
+        "peak_level_size": 2098515
+      },
+      "wall_seconds": 3.267005733010592
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 19,
+      "s": 0,
+      "seed": 81004,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1049191,
+              1048259
+            ],
+            "candidates": [
+              1049191,
+              1048259
+            ]
+          }
+        ],
+        "peak_list_size": 1049191,
+        "peak_candidates": 1049191,
+        "peak_level_size": 2097450
+      },
+      "wall_seconds": 3.585907563014189
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 19,
+      "s": 0,
+      "seed": 81005,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1048228,
+              1049305
+            ],
+            "candidates": [
+              1048228,
+              1049305
+            ]
+          }
+        ],
+        "peak_list_size": 1049305,
+        "peak_candidates": 1049305,
+        "peak_level_size": 2097533
+      },
+      "wall_seconds": 3.66959587202291
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 19,
+      "s": 0,
+      "seed": 81006,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1048412,
+              1047702
+            ],
+            "candidates": [
+              1048412,
+              1047702
+            ]
+          }
+        ],
+        "peak_list_size": 1048412,
+        "peak_candidates": 1048412,
+        "peak_level_size": 2097152
+      },
+      "wall_seconds": 2.223631116998149
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 19,
+      "s": 0,
+      "seed": 81007,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1050940,
+              1047613
+            ],
+            "candidates": [
+              1050940,
+              1047613
+            ]
+          }
+        ],
+        "peak_list_size": 1050940,
+        "peak_candidates": 1050940,
+        "peak_level_size": 2098553
+      },
+      "wall_seconds": 2.88052606000565
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 19,
+      "s": 0,
+      "seed": 81008,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1047276,
+              1049292
+            ],
+            "candidates": [
+              1047276,
+              1049292
+            ]
+          }
+        ],
+        "peak_list_size": 1049292,
+        "peak_candidates": 1049292,
+        "peak_level_size": 2097152
+      },
+      "wall_seconds": 2.4290502990188543
+    },
+    {
+      "solver": "ros_tree",
+      "n": 4,
+      "ell": 19,
+      "s": 0,
+      "seed": 81009,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 524288,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 18,
+        "cap": 4194304,
+        "levels": [
+          {
+            "retained": [
+              1050362,
+              1049251
+            ],
+            "candidates": [
+              1050362,
+              1049251
+            ]
+          }
+        ],
+        "peak_list_size": 1050362,
+        "peak_candidates": 1050362,
+        "peak_level_size": 2099613
+      },
+      "wall_seconds": 1.9283174370066263
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 12,
+      "s": 0,
+      "seed": 81000,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              1034,
+              1047,
+              1057,
+              1046
+            ],
+            "candidates": [
+              1034,
+              1047,
+              1057,
+              1046
+            ]
+          },
+          {
+            "retained": [
+              59,
+              79
+            ],
+            "candidates": [
+              59,
+              79
+            ]
+          }
+        ],
+        "peak_list_size": 4096,
+        "peak_candidates": 1057,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.05563188300584443
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 12,
+      "s": 0,
+      "seed": 81001,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              1002,
+              1051,
+              1037,
+              1040
+            ],
+            "candidates": [
+              1002,
+              1051,
+              1037,
+              1040
+            ]
+          },
+          {
+            "retained": [
+              58,
+              50
+            ],
+            "candidates": [
+              58,
+              50
+            ]
+          }
+        ],
+        "peak_list_size": 4096,
+        "peak_candidates": 1051,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.05571669898927212
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 12,
+      "s": 0,
+      "seed": 81002,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              1020,
+              1019,
+              1032,
+              1032
+            ],
+            "candidates": [
+              1020,
+              1019,
+              1032,
+              1032
+            ]
+          },
+          {
+            "retained": [
+              63,
+              66
+            ],
+            "candidates": [
+              63,
+              66
+            ]
+          }
+        ],
+        "peak_list_size": 4096,
+        "peak_candidates": 1032,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.02852276701014489
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 12,
+      "s": 0,
+      "seed": 81003,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              1017,
+              1004,
+              1004,
+              1004
+            ],
+            "candidates": [
+              1017,
+              1004,
+              1004,
+              1004
+            ]
+          },
+          {
+            "retained": [
+              70,
+              55
+            ],
+            "candidates": [
+              70,
+              55
+            ]
+          }
+        ],
+        "peak_list_size": 4096,
+        "peak_candidates": 1017,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.04160863399738446
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 12,
+      "s": 0,
+      "seed": 81004,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              1008,
+              1001,
+              1035,
+              986
+            ],
+            "candidates": [
+              1008,
+              1001,
+              1035,
+              986
+            ]
+          },
+          {
+            "retained": [
+              64,
+              61
+            ],
+            "candidates": [
+              64,
+              61
+            ]
+          }
+        ],
+        "peak_list_size": 4096,
+        "peak_candidates": 1035,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.04845553997438401
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 12,
+      "s": 0,
+      "seed": 81005,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              1030,
+              1063,
+              1026,
+              1018
+            ],
+            "candidates": [
+              1030,
+              1063,
+              1026,
+              1018
+            ]
+          },
+          {
+            "retained": [
+              77,
+              65
+            ],
+            "candidates": [
+              77,
+              65
+            ]
+          }
+        ],
+        "peak_list_size": 4096,
+        "peak_candidates": 1063,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.04676998397917487
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 12,
+      "s": 0,
+      "seed": 81006,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              951,
+              1051,
+              1003,
+              1059
+            ],
+            "candidates": [
+              951,
+              1051,
+              1003,
+              1059
+            ]
+          },
+          {
+            "retained": [
+              53,
+              69
+            ],
+            "candidates": [
+              53,
+              69
+            ]
+          }
+        ],
+        "peak_list_size": 4096,
+        "peak_candidates": 1059,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.04910966398892924
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 12,
+      "s": 0,
+      "seed": 81007,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              1053,
+              1032,
+              995,
+              1027
+            ],
+            "candidates": [
+              1053,
+              1032,
+              995,
+              1027
+            ]
+          },
+          {
+            "retained": [
+              56,
+              47
+            ],
+            "candidates": [
+              56,
+              47
+            ]
+          }
+        ],
+        "peak_list_size": 4096,
+        "peak_candidates": 1053,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.04736741501255892
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 12,
+      "s": 0,
+      "seed": 81008,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              1056,
+              1020,
+              1047,
+              1092
+            ],
+            "candidates": [
+              1056,
+              1020,
+              1047,
+              1092
+            ]
+          },
+          {
+            "retained": [
+              72,
+              72
+            ],
+            "candidates": [
+              72,
+              72
+            ]
+          }
+        ],
+        "peak_list_size": 4096,
+        "peak_candidates": 1092,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.04601887200260535
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 12,
+      "s": 0,
+      "seed": 81009,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              1037,
+              1008,
+              1068,
+              1044
+            ],
+            "candidates": [
+              1037,
+              1008,
+              1068,
+              1044
+            ]
+          },
+          {
+            "retained": [
+              58,
+              78
+            ],
+            "candidates": [
+              58,
+              78
+            ]
+          }
+        ],
+        "peak_list_size": 4096,
+        "peak_candidates": 1068,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.04036534301121719
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 13,
+      "s": 0,
+      "seed": 81000,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 8192,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 65536,
+        "levels": [
+          {
+            "retained": [
+              4051,
+              4066,
+              4058,
+              4056
+            ],
+            "candidates": [
+              4051,
+              4066,
+              4058,
+              4056
+            ]
+          },
+          {
+            "retained": [
+              1009,
+              1003
+            ],
+            "candidates": [
+              1009,
+              1003
+            ]
+          }
+        ],
+        "peak_list_size": 8192,
+        "peak_candidates": 4066,
+        "peak_level_size": 65536
+      },
+      "wall_seconds": 0.14835609099827707
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 13,
+      "s": 0,
+      "seed": 81001,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 8192,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 65536,
+        "levels": [
+          {
+            "retained": [
+              4075,
+              4020,
+              4163,
+              4036
+            ],
+            "candidates": [
+              4075,
+              4020,
+              4163,
+              4036
+            ]
+          },
+          {
+            "retained": [
+              1043,
+              1006
+            ],
+            "candidates": [
+              1043,
+              1006
+            ]
+          }
+        ],
+        "peak_list_size": 8192,
+        "peak_candidates": 4163,
+        "peak_level_size": 65536
+      },
+      "wall_seconds": 0.15665809900383465
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 13,
+      "s": 0,
+      "seed": 81002,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 8192,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 65536,
+        "levels": [
+          {
+            "retained": [
+              4027,
+              4133,
+              4074,
+              4082
+            ],
+            "candidates": [
+              4027,
+              4133,
+              4074,
+              4082
+            ]
+          },
+          {
+            "retained": [
+              991,
+              1075
+            ],
+            "candidates": [
+              991,
+              1075
+            ]
+          }
+        ],
+        "peak_list_size": 8192,
+        "peak_candidates": 4133,
+        "peak_level_size": 65536
+      },
+      "wall_seconds": 0.13751756100100465
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 13,
+      "s": 0,
+      "seed": 81003,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 8192,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 65536,
+        "levels": [
+          {
+            "retained": [
+              4101,
+              4042,
+              4128,
+              4015
+            ],
+            "candidates": [
+              4101,
+              4042,
+              4128,
+              4015
+            ]
+          },
+          {
+            "retained": [
+              990,
+              1005
+            ],
+            "candidates": [
+              990,
+              1005
+            ]
+          }
+        ],
+        "peak_list_size": 8192,
+        "peak_candidates": 4128,
+        "peak_level_size": 65536
+      },
+      "wall_seconds": 0.08625785302137956
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 13,
+      "s": 0,
+      "seed": 81004,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 8192,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 65536,
+        "levels": [
+          {
+            "retained": [
+              4060,
+              4045,
+              4100,
+              4105
+            ],
+            "candidates": [
+              4060,
+              4045,
+              4100,
+              4105
+            ]
+          },
+          {
+            "retained": [
+              1009,
+              1027
+            ],
+            "candidates": [
+              1009,
+              1027
+            ]
+          }
+        ],
+        "peak_list_size": 8192,
+        "peak_candidates": 4105,
+        "peak_level_size": 65536
+      },
+      "wall_seconds": 0.12775059099658392
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 13,
+      "s": 0,
+      "seed": 81005,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 8192,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 65536,
+        "levels": [
+          {
+            "retained": [
+              4131,
+              4145,
+              4067,
+              4141
+            ],
+            "candidates": [
+              4131,
+              4145,
+              4067,
+              4141
+            ]
+          },
+          {
+            "retained": [
+              1054,
+              965
+            ],
+            "candidates": [
+              1054,
+              965
+            ]
+          }
+        ],
+        "peak_list_size": 8192,
+        "peak_candidates": 4145,
+        "peak_level_size": 65536
+      },
+      "wall_seconds": 0.12312259100144729
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 13,
+      "s": 0,
+      "seed": 81006,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 8192,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 65536,
+        "levels": [
+          {
+            "retained": [
+              4091,
+              4120,
+              4107,
+              4074
+            ],
+            "candidates": [
+              4091,
+              4120,
+              4107,
+              4074
+            ]
+          },
+          {
+            "retained": [
+              1001,
+              1066
+            ],
+            "candidates": [
+              1001,
+              1066
+            ]
+          }
+        ],
+        "peak_list_size": 8192,
+        "peak_candidates": 4120,
+        "peak_level_size": 65536
+      },
+      "wall_seconds": 0.0756606089998968
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 13,
+      "s": 0,
+      "seed": 81007,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 8192,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 65536,
+        "levels": [
+          {
+            "retained": [
+              4126,
+              4166,
+              4143,
+              4000
+            ],
+            "candidates": [
+              4126,
+              4166,
+              4143,
+              4000
+            ]
+          },
+          {
+            "retained": [
+              1098,
+              989
+            ],
+            "candidates": [
+              1098,
+              989
+            ]
+          }
+        ],
+        "peak_list_size": 8192,
+        "peak_candidates": 4166,
+        "peak_level_size": 65536
+      },
+      "wall_seconds": 0.10529993701493368
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 13,
+      "s": 0,
+      "seed": 81008,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 8192,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 65536,
+        "levels": [
+          {
+            "retained": [
+              4114,
+              4190,
+              4105,
+              4184
+            ],
+            "candidates": [
+              4114,
+              4190,
+              4105,
+              4184
+            ]
+          },
+          {
+            "retained": [
+              1011,
+              980
+            ],
+            "candidates": [
+              1011,
+              980
+            ]
+          }
+        ],
+        "peak_list_size": 8192,
+        "peak_candidates": 4190,
+        "peak_level_size": 65536
+      },
+      "wall_seconds": 0.12058934097876772
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 13,
+      "s": 0,
+      "seed": 81009,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 8192,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 65536,
+        "levels": [
+          {
+            "retained": [
+              4131,
+              4159,
+              4040,
+              3986
+            ],
+            "candidates": [
+              4131,
+              4159,
+              4040,
+              3986
+            ]
+          },
+          {
+            "retained": [
+              998,
+              975
+            ],
+            "candidates": [
+              998,
+              975
+            ]
+          }
+        ],
+        "peak_list_size": 8192,
+        "peak_candidates": 4159,
+        "peak_level_size": 65536
+      },
+      "wall_seconds": 0.07647050300147384
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 14,
+      "s": 0,
+      "seed": 81000,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 16384,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 131072,
+        "levels": [
+          {
+            "retained": [
+              16541,
+              16443,
+              16452,
+              16280
+            ],
+            "candidates": [
+              16541,
+              16443,
+              16452,
+              16280
+            ]
+          },
+          {
+            "retained": [
+              16591,
+              16412
+            ],
+            "candidates": [
+              16591,
+              16412
+            ]
+          }
+        ],
+        "peak_list_size": 16591,
+        "peak_candidates": 16591,
+        "peak_level_size": 131072
+      },
+      "wall_seconds": 0.2575024690013379
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 14,
+      "s": 0,
+      "seed": 81001,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 16384,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 131072,
+        "levels": [
+          {
+            "retained": [
+              16265,
+              16441,
+              16366,
+              16411
+            ],
+            "candidates": [
+              16265,
+              16441,
+              16366,
+              16411
+            ]
+          },
+          {
+            "retained": [
+              16338,
+              16414
+            ],
+            "candidates": [
+              16338,
+              16414
+            ]
+          }
+        ],
+        "peak_list_size": 16441,
+        "peak_candidates": 16441,
+        "peak_level_size": 131072
+      },
+      "wall_seconds": 0.24781171197537333
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 14,
+      "s": 0,
+      "seed": 81002,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 16384,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 131072,
+        "levels": [
+          {
+            "retained": [
+              16690,
+              16160,
+              16569,
+              16143
+            ],
+            "candidates": [
+              16690,
+              16160,
+              16569,
+              16143
+            ]
+          },
+          {
+            "retained": [
+              16286,
+              16436
+            ],
+            "candidates": [
+              16286,
+              16436
+            ]
+          }
+        ],
+        "peak_list_size": 16690,
+        "peak_candidates": 16690,
+        "peak_level_size": 131072
+      },
+      "wall_seconds": 0.24855594997643493
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 14,
+      "s": 0,
+      "seed": 81003,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 16384,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 131072,
+        "levels": [
+          {
+            "retained": [
+              16227,
+              16388,
+              16503,
+              16528
+            ],
+            "candidates": [
+              16227,
+              16388,
+              16503,
+              16528
+            ]
+          },
+          {
+            "retained": [
+              16294,
+              16658
+            ],
+            "candidates": [
+              16294,
+              16658
+            ]
+          }
+        ],
+        "peak_list_size": 16658,
+        "peak_candidates": 16658,
+        "peak_level_size": 131072
+      },
+      "wall_seconds": 0.21033944500959478
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 14,
+      "s": 0,
+      "seed": 81004,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 16384,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 131072,
+        "levels": [
+          {
+            "retained": [
+              16313,
+              16306,
+              16158,
+              16228
+            ],
+            "candidates": [
+              16313,
+              16306,
+              16158,
+              16228
+            ]
+          },
+          {
+            "retained": [
+              16258,
+              15967
+            ],
+            "candidates": [
+              16258,
+              15967
+            ]
+          }
+        ],
+        "peak_list_size": 16384,
+        "peak_candidates": 16313,
+        "peak_level_size": 131072
+      },
+      "wall_seconds": 0.20822652301285416
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 14,
+      "s": 0,
+      "seed": 81005,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 16384,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 131072,
+        "levels": [
+          {
+            "retained": [
+              16345,
+              16434,
+              16573,
+              16677
+            ],
+            "candidates": [
+              16345,
+              16434,
+              16573,
+              16677
+            ]
+          },
+          {
+            "retained": [
+              16447,
+              16733
+            ],
+            "candidates": [
+              16447,
+              16733
+            ]
+          }
+        ],
+        "peak_list_size": 16733,
+        "peak_candidates": 16733,
+        "peak_level_size": 131072
+      },
+      "wall_seconds": 0.2163034749974031
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 14,
+      "s": 0,
+      "seed": 81006,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 16384,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 131072,
+        "levels": [
+          {
+            "retained": [
+              16476,
+              16206,
+              16364,
+              16572
+            ],
+            "candidates": [
+              16476,
+              16206,
+              16364,
+              16572
+            ]
+          },
+          {
+            "retained": [
+              16291,
+              16544
+            ],
+            "candidates": [
+              16291,
+              16544
+            ]
+          }
+        ],
+        "peak_list_size": 16572,
+        "peak_candidates": 16572,
+        "peak_level_size": 131072
+      },
+      "wall_seconds": 0.1427282860095147
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 14,
+      "s": 0,
+      "seed": 81007,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 16384,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 131072,
+        "levels": [
+          {
+            "retained": [
+              16428,
+              16540,
+              16492,
+              16391
+            ],
+            "candidates": [
+              16428,
+              16540,
+              16492,
+              16391
+            ]
+          },
+          {
+            "retained": [
+              16407,
+              16533
+            ],
+            "candidates": [
+              16407,
+              16533
+            ]
+          }
+        ],
+        "peak_list_size": 16540,
+        "peak_candidates": 16540,
+        "peak_level_size": 131072
+      },
+      "wall_seconds": 0.1378051429928746
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 14,
+      "s": 0,
+      "seed": 81008,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 16384,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 131072,
+        "levels": [
+          {
+            "retained": [
+              16591,
+              16494,
+              16380,
+              16409
+            ],
+            "candidates": [
+              16591,
+              16494,
+              16380,
+              16409
+            ]
+          },
+          {
+            "retained": [
+              16837,
+              16113
+            ],
+            "candidates": [
+              16837,
+              16113
+            ]
+          }
+        ],
+        "peak_list_size": 16837,
+        "peak_candidates": 16837,
+        "peak_level_size": 131072
+      },
+      "wall_seconds": 0.1637840859766584
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 14,
+      "s": 0,
+      "seed": 81009,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 16384,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 131072,
+        "levels": [
+          {
+            "retained": [
+              16589,
+              16357,
+              16559,
+              16602
+            ],
+            "candidates": [
+              16589,
+              16357,
+              16559,
+              16602
+            ]
+          },
+          {
+            "retained": [
+              16505,
+              16719
+            ],
+            "candidates": [
+              16505,
+              16719
+            ]
+          }
+        ],
+        "peak_list_size": 16719,
+        "peak_candidates": 16719,
+        "peak_level_size": 131072
+      },
+      "wall_seconds": 0.0570872490061447
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 15,
+      "s": 0,
+      "seed": 81000,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65654,
+              65589,
+              65754,
+              65635
+            ],
+            "candidates": [
+              65654,
+              65589,
+              65754,
+              65635
+            ]
+          },
+          {
+            "retained": [
+              262144,
+              262144
+            ],
+            "candidates": [
+              262786,
+              263430
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 263430,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.606026172026759
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 15,
+      "s": 0,
+      "seed": 81001,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65626,
+              65712,
+              65116,
+              65437
+            ],
+            "candidates": [
+              65626,
+              65712,
+              65116,
+              65437
+            ]
+          },
+          {
+            "retained": [
+              262144,
+              260342
+            ],
+            "candidates": [
+              263808,
+              260342
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 263808,
+        "peak_level_size": 522486
+      },
+      "wall_seconds": 0.6507173840072937
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 15,
+      "s": 0,
+      "seed": 81002,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65599,
+              65558,
+              65110,
+              65388
+            ],
+            "candidates": [
+              65599,
+              65558,
+              65110,
+              65388
+            ]
+          },
+          {
+            "retained": [
+              262144,
+              260110
+            ],
+            "candidates": [
+              262932,
+              260110
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 262932,
+        "peak_level_size": 522254
+      },
+      "wall_seconds": 0.20437998601119034
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 15,
+      "s": 0,
+      "seed": 81003,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65701,
+              65306,
+              65051,
+              65451
+            ],
+            "candidates": [
+              65701,
+              65306,
+              65051,
+              65451
+            ]
+          },
+          {
+            "retained": [
+              262144,
+              259362
+            ],
+            "candidates": [
+              262229,
+              259362
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 262229,
+        "peak_level_size": 521506
+      },
+      "wall_seconds": 0.20685364500968717
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 15,
+      "s": 0,
+      "seed": 81004,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65531,
+              65214,
+              65365,
+              65347
+            ],
+            "candidates": [
+              65531,
+              65214,
+              65365,
+              65347
+            ]
+          },
+          {
+            "retained": [
+              260744,
+              260243
+            ],
+            "candidates": [
+              260744,
+              260243
+            ]
+          }
+        ],
+        "peak_list_size": 260744,
+        "peak_candidates": 260744,
+        "peak_level_size": 520987
+      },
+      "wall_seconds": 0.19265892199473456
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 15,
+      "s": 0,
+      "seed": 81005,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65656,
+              65422,
+              65155,
+              66024
+            ],
+            "candidates": [
+              65656,
+              65422,
+              65155,
+              66024
+            ]
+          },
+          {
+            "retained": [
+              262144,
+              262144
+            ],
+            "candidates": [
+              262899,
+              262857
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 262899,
+        "peak_level_size": 524288
+      },
+      "wall_seconds": 0.4652142639970407
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 15,
+      "s": 0,
+      "seed": 81006,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65208,
+              66081,
+              65634,
+              65588
+            ],
+            "candidates": [
+              65208,
+              66081,
+              65634,
+              65588
+            ]
+          },
+          {
+            "retained": [
+              261942,
+              262144
+            ],
+            "candidates": [
+              261942,
+              262743
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 262743,
+        "peak_level_size": 524086
+      },
+      "wall_seconds": 0.19568657298805192
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 15,
+      "s": 0,
+      "seed": 81007,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65419,
+              65379,
+              65882,
+              65728
+            ],
+            "candidates": [
+              65419,
+              65379,
+              65882,
+              65728
+            ]
+          },
+          {
+            "retained": [
+              260918,
+              262144
+            ],
+            "candidates": [
+              260918,
+              264614
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 264614,
+        "peak_level_size": 523062
+      },
+      "wall_seconds": 0.6135159929981455
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 15,
+      "s": 0,
+      "seed": 81008,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65802,
+              65884,
+              65410,
+              65470
+            ],
+            "candidates": [
+              65802,
+              65884,
+              65410,
+              65470
+            ]
+          },
+          {
+            "retained": [
+              262144,
+              261250
+            ],
+            "candidates": [
+              264862,
+              261250
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 264862,
+        "peak_level_size": 523394
+      },
+      "wall_seconds": 0.20501853700261563
+    },
+    {
+      "solver": "ros_tree",
+      "n": 8,
+      "ell": 15,
+      "s": 0,
+      "seed": 81009,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 32768,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 14,
+        "cap": 262144,
+        "levels": [
+          {
+            "retained": [
+              65394,
+              65244,
+              65954,
+              65195
+            ],
+            "candidates": [
+              65394,
+              65244,
+              65954,
+              65195
+            ]
+          },
+          {
+            "retained": [
+              259977,
+              262144
+            ],
+            "candidates": [
+              259977,
+              262297
+            ]
+          }
+        ],
+        "peak_list_size": 262144,
+        "peak_candidates": 262297,
+        "peak_level_size": 522121
+      },
+      "wall_seconds": 0.20837239699903876
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 9,
+      "s": 0,
+      "seed": 81000,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 512,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 4096,
+        "levels": [
+          {
+            "retained": [
+              120,
+              124,
+              128,
+              136,
+              113,
+              135,
+              125,
+              126
+            ],
+            "candidates": [
+              120,
+              124,
+              128,
+              136,
+              113,
+              135,
+              125,
+              126
+            ]
+          },
+          {
+            "retained": [
+              6,
+              9,
+              10,
+              7
+            ],
+            "candidates": [
+              6,
+              9,
+              10,
+              7
+            ]
+          },
+          {
+            "retained": [
+              0,
+              0
+            ],
+            "candidates": [
+              0,
+              0
+            ]
+          }
+        ],
+        "peak_list_size": 512,
+        "peak_candidates": 136,
+        "peak_level_size": 8192
+      },
+      "wall_seconds": 0.0172870010137558
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 9,
+      "s": 0,
+      "seed": 81001,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 512,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 4096,
+        "levels": [
+          {
+            "retained": [
+              112,
+              115,
+              119,
+              113,
+              128,
+              102,
+              119,
+              130
+            ],
+            "candidates": [
+              112,
+              115,
+              119,
+              113,
+              128,
+              102,
+              119,
+              130
+            ]
+          },
+          {
+            "retained": [
+              12,
+              5,
+              2,
+              7
+            ],
+            "candidates": [
+              12,
+              5,
+              2,
+              7
+            ]
+          },
+          {
+            "retained": [
+              0,
+              0
+            ],
+            "candidates": [
+              0,
+              0
+            ]
+          }
+        ],
+        "peak_list_size": 512,
+        "peak_candidates": 130,
+        "peak_level_size": 8192
+      },
+      "wall_seconds": 0.019049494992941618
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 9,
+      "s": 0,
+      "seed": 81002,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 512,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 4096,
+        "levels": [
+          {
+            "retained": [
+              135,
+              135,
+              142,
+              129,
+              127,
+              123,
+              127,
+              119
+            ],
+            "candidates": [
+              135,
+              135,
+              142,
+              129,
+              127,
+              123,
+              127,
+              119
+            ]
+          },
+          {
+            "retained": [
+              4,
+              5,
+              10,
+              10
+            ],
+            "candidates": [
+              4,
+              5,
+              10,
+              10
+            ]
+          },
+          {
+            "retained": [
+              0,
+              0
+            ],
+            "candidates": [
+              0,
+              0
+            ]
+          }
+        ],
+        "peak_list_size": 512,
+        "peak_candidates": 142,
+        "peak_level_size": 8192
+      },
+      "wall_seconds": 0.015531290002400056
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 9,
+      "s": 0,
+      "seed": 81003,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 512,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 4096,
+        "levels": [
+          {
+            "retained": [
+              137,
+              144,
+              123,
+              123,
+              118,
+              123,
+              129,
+              135
+            ],
+            "candidates": [
+              137,
+              144,
+              123,
+              123,
+              118,
+              123,
+              129,
+              135
+            ]
+          },
+          {
+            "retained": [
+              8,
+              10,
+              6,
+              6
+            ],
+            "candidates": [
+              8,
+              10,
+              6,
+              6
+            ]
+          },
+          {
+            "retained": [
+              0,
+              0
+            ],
+            "candidates": [
+              0,
+              0
+            ]
+          }
+        ],
+        "peak_list_size": 512,
+        "peak_candidates": 144,
+        "peak_level_size": 8192
+      },
+      "wall_seconds": 0.008274357998743653
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 9,
+      "s": 0,
+      "seed": 81004,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 512,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 4096,
+        "levels": [
+          {
+            "retained": [
+              136,
+              121,
+              142,
+              120,
+              117,
+              124,
+              122,
+              116
+            ],
+            "candidates": [
+              136,
+              121,
+              142,
+              120,
+              117,
+              124,
+              122,
+              116
+            ]
+          },
+          {
+            "retained": [
+              10,
+              5,
+              8,
+              6
+            ],
+            "candidates": [
+              10,
+              5,
+              8,
+              6
+            ]
+          },
+          {
+            "retained": [
+              0,
+              0
+            ],
+            "candidates": [
+              0,
+              0
+            ]
+          }
+        ],
+        "peak_list_size": 512,
+        "peak_candidates": 142,
+        "peak_level_size": 8192
+      },
+      "wall_seconds": 0.015810217009857297
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 9,
+      "s": 0,
+      "seed": 81005,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 512,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 4096,
+        "levels": [
+          {
+            "retained": [
+              123,
+              145,
+              118,
+              131,
+              113,
+              147,
+              128,
+              148
+            ],
+            "candidates": [
+              123,
+              145,
+              118,
+              131,
+              113,
+              147,
+              128,
+              148
+            ]
+          },
+          {
+            "retained": [
+              9,
+              7,
+              8,
+              10
+            ],
+            "candidates": [
+              9,
+              7,
+              8,
+              10
+            ]
+          },
+          {
+            "retained": [
+              0,
+              0
+            ],
+            "candidates": [
+              0,
+              0
+            ]
+          }
+        ],
+        "peak_list_size": 512,
+        "peak_candidates": 148,
+        "peak_level_size": 8192
+      },
+      "wall_seconds": 0.01027310299105011
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 9,
+      "s": 0,
+      "seed": 81006,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 512,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 4096,
+        "levels": [
+          {
+            "retained": [
+              132,
+              138,
+              130,
+              131,
+              127,
+              122,
+              121,
+              130
+            ],
+            "candidates": [
+              132,
+              138,
+              130,
+              131,
+              127,
+              122,
+              121,
+              130
+            ]
+          },
+          {
+            "retained": [
+              6,
+              5,
+              7,
+              6
+            ],
+            "candidates": [
+              6,
+              5,
+              7,
+              6
+            ]
+          },
+          {
+            "retained": [
+              0,
+              0
+            ],
+            "candidates": [
+              0,
+              0
+            ]
+          }
+        ],
+        "peak_list_size": 512,
+        "peak_candidates": 138,
+        "peak_level_size": 8192
+      },
+      "wall_seconds": 0.011745318013709038
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 9,
+      "s": 0,
+      "seed": 81007,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 512,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 4096,
+        "levels": [
+          {
+            "retained": [
+              133,
+              112,
+              130,
+              123,
+              129,
+              123,
+              121,
+              119
+            ],
+            "candidates": [
+              133,
+              112,
+              130,
+              123,
+              129,
+              123,
+              121,
+              119
+            ]
+          },
+          {
+            "retained": [
+              4,
+              6,
+              10,
+              12
+            ],
+            "candidates": [
+              4,
+              6,
+              10,
+              12
+            ]
+          },
+          {
+            "retained": [
+              0,
+              0
+            ],
+            "candidates": [
+              0,
+              0
+            ]
+          }
+        ],
+        "peak_list_size": 512,
+        "peak_candidates": 133,
+        "peak_level_size": 8192
+      },
+      "wall_seconds": 0.011686836020089686
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 9,
+      "s": 0,
+      "seed": 81008,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 512,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 4096,
+        "levels": [
+          {
+            "retained": [
+              131,
+              140,
+              140,
+              138,
+              151,
+              128,
+              120,
+              135
+            ],
+            "candidates": [
+              131,
+              140,
+              140,
+              138,
+              151,
+              128,
+              120,
+              135
+            ]
+          },
+          {
+            "retained": [
+              10,
+              9,
+              7,
+              5
+            ],
+            "candidates": [
+              10,
+              9,
+              7,
+              5
+            ]
+          },
+          {
+            "retained": [
+              0,
+              0
+            ],
+            "candidates": [
+              0,
+              0
+            ]
+          }
+        ],
+        "peak_list_size": 512,
+        "peak_candidates": 151,
+        "peak_level_size": 8192
+      },
+      "wall_seconds": 0.006756045971997082
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 9,
+      "s": 0,
+      "seed": 81009,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 512,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 4096,
+        "levels": [
+          {
+            "retained": [
+              123,
+              132,
+              121,
+              125,
+              131,
+              130,
+              140,
+              134
+            ],
+            "candidates": [
+              123,
+              132,
+              121,
+              125,
+              131,
+              130,
+              140,
+              134
+            ]
+          },
+          {
+            "retained": [
+              10,
+              6,
+              11,
+              8
+            ],
+            "candidates": [
+              10,
+              6,
+              11,
+              8
+            ]
+          },
+          {
+            "retained": [
+              0,
+              0
+            ],
+            "candidates": [
+              0,
+              0
+            ]
+          }
+        ],
+        "peak_list_size": 512,
+        "peak_candidates": 140,
+        "peak_level_size": 8192
+      },
+      "wall_seconds": 0.0066121380077674985
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 10,
+      "s": 0,
+      "seed": 81000,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 1024,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 8192,
+        "levels": [
+          {
+            "retained": [
+              482,
+              512,
+              560,
+              479,
+              481,
+              543,
+              542,
+              475
+            ],
+            "candidates": [
+              482,
+              512,
+              560,
+              479,
+              481,
+              543,
+              542,
+              475
+            ]
+          },
+          {
+            "retained": [
+              105,
+              146,
+              140,
+              120
+            ],
+            "candidates": [
+              105,
+              146,
+              140,
+              120
+            ]
+          },
+          {
+            "retained": [
+              6,
+              5
+            ],
+            "candidates": [
+              6,
+              5
+            ]
+          }
+        ],
+        "peak_list_size": 1024,
+        "peak_candidates": 560,
+        "peak_level_size": 16384
+      },
+      "wall_seconds": 0.029688182985410094
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 10,
+      "s": 0,
+      "seed": 81001,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 1024,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 8192,
+        "levels": [
+          {
+            "retained": [
+              521,
+              521,
+              500,
+              549,
+              525,
+              556,
+              519,
+              505
+            ],
+            "candidates": [
+              521,
+              521,
+              500,
+              549,
+              525,
+              556,
+              519,
+              505
+            ]
+          },
+          {
+            "retained": [
+              131,
+              134,
+              130,
+              145
+            ],
+            "candidates": [
+              131,
+              134,
+              130,
+              145
+            ]
+          },
+          {
+            "retained": [
+              7,
+              11
+            ],
+            "candidates": [
+              7,
+              11
+            ]
+          }
+        ],
+        "peak_list_size": 1024,
+        "peak_candidates": 556,
+        "peak_level_size": 16384
+      },
+      "wall_seconds": 0.015094372996827587
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 10,
+      "s": 0,
+      "seed": 81002,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 1024,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 8192,
+        "levels": [
+          {
+            "retained": [
+              497,
+              477,
+              514,
+              514,
+              520,
+              537,
+              528,
+              522
+            ],
+            "candidates": [
+              497,
+              477,
+              514,
+              514,
+              520,
+              537,
+              528,
+              522
+            ]
+          },
+          {
+            "retained": [
+              127,
+              139,
+              150,
+              154
+            ],
+            "candidates": [
+              127,
+              139,
+              150,
+              154
+            ]
+          },
+          {
+            "retained": [
+              10,
+              10
+            ],
+            "candidates": [
+              10,
+              10
+            ]
+          }
+        ],
+        "peak_list_size": 1024,
+        "peak_candidates": 537,
+        "peak_level_size": 16384
+      },
+      "wall_seconds": 0.03125282799010165
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 10,
+      "s": 0,
+      "seed": 81003,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 1024,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 8192,
+        "levels": [
+          {
+            "retained": [
+              524,
+              511,
+              524,
+              508,
+              478,
+              547,
+              505,
+              486
+            ],
+            "candidates": [
+              524,
+              511,
+              524,
+              508,
+              478,
+              547,
+              505,
+              486
+            ]
+          },
+          {
+            "retained": [
+              149,
+              127,
+              135,
+              112
+            ],
+            "candidates": [
+              149,
+              127,
+              135,
+              112
+            ]
+          },
+          {
+            "retained": [
+              13,
+              5
+            ],
+            "candidates": [
+              13,
+              5
+            ]
+          }
+        ],
+        "peak_list_size": 1024,
+        "peak_candidates": 547,
+        "peak_level_size": 16384
+      },
+      "wall_seconds": 0.010403571999631822
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 10,
+      "s": 0,
+      "seed": 81004,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 1024,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 8192,
+        "levels": [
+          {
+            "retained": [
+              463,
+              477,
+              512,
+              519,
+              511,
+              469,
+              548,
+              468
+            ],
+            "candidates": [
+              463,
+              477,
+              512,
+              519,
+              511,
+              469,
+              548,
+              468
+            ]
+          },
+          {
+            "retained": [
+              104,
+              126,
+              118,
+              128
+            ],
+            "candidates": [
+              104,
+              126,
+              118,
+              128
+            ]
+          },
+          {
+            "retained": [
+              5,
+              8
+            ],
+            "candidates": [
+              5,
+              8
+            ]
+          }
+        ],
+        "peak_list_size": 1024,
+        "peak_candidates": 548,
+        "peak_level_size": 16384
+      },
+      "wall_seconds": 0.028883819992188364
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 10,
+      "s": 0,
+      "seed": 81005,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 1024,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 8192,
+        "levels": [
+          {
+            "retained": [
+              519,
+              493,
+              535,
+              512,
+              555,
+              515,
+              470,
+              517
+            ],
+            "candidates": [
+              519,
+              493,
+              535,
+              512,
+              555,
+              515,
+              470,
+              517
+            ]
+          },
+          {
+            "retained": [
+              117,
+              113,
+              137,
+              104
+            ],
+            "candidates": [
+              117,
+              113,
+              137,
+              104
+            ]
+          },
+          {
+            "retained": [
+              7,
+              8
+            ],
+            "candidates": [
+              7,
+              8
+            ]
+          }
+        ],
+        "peak_list_size": 1024,
+        "peak_candidates": 555,
+        "peak_level_size": 16384
+      },
+      "wall_seconds": 0.011890341993421316
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 10,
+      "s": 0,
+      "seed": 81006,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 1024,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 8192,
+        "levels": [
+          {
+            "retained": [
+              487,
+              556,
+              498,
+              509,
+              562,
+              535,
+              556,
+              494
+            ],
+            "candidates": [
+              487,
+              556,
+              498,
+              509,
+              562,
+              535,
+              556,
+              494
+            ]
+          },
+          {
+            "retained": [
+              141,
+              130,
+              130,
+              131
+            ],
+            "candidates": [
+              141,
+              130,
+              130,
+              131
+            ]
+          },
+          {
+            "retained": [
+              10,
+              10
+            ],
+            "candidates": [
+              10,
+              10
+            ]
+          }
+        ],
+        "peak_list_size": 1024,
+        "peak_candidates": 562,
+        "peak_level_size": 16384
+      },
+      "wall_seconds": 0.01771225899574347
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 10,
+      "s": 0,
+      "seed": 81007,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 1024,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 8192,
+        "levels": [
+          {
+            "retained": [
+              514,
+              524,
+              494,
+              489,
+              511,
+              480,
+              499,
+              495
+            ],
+            "candidates": [
+              514,
+              524,
+              494,
+              489,
+              511,
+              480,
+              499,
+              495
+            ]
+          },
+          {
+            "retained": [
+              143,
+              116,
+              117,
+              113
+            ],
+            "candidates": [
+              143,
+              116,
+              117,
+              113
+            ]
+          },
+          {
+            "retained": [
+              9,
+              5
+            ],
+            "candidates": [
+              9,
+              5
+            ]
+          }
+        ],
+        "peak_list_size": 1024,
+        "peak_candidates": 524,
+        "peak_level_size": 16384
+      },
+      "wall_seconds": 0.009907312982250005
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 10,
+      "s": 0,
+      "seed": 81008,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 1024,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 8192,
+        "levels": [
+          {
+            "retained": [
+              519,
+              510,
+              500,
+              489,
+              502,
+              560,
+              497,
+              506
+            ],
+            "candidates": [
+              519,
+              510,
+              500,
+              489,
+              502,
+              560,
+              497,
+              506
+            ]
+          },
+          {
+            "retained": [
+              129,
+              131,
+              123,
+              129
+            ],
+            "candidates": [
+              129,
+              131,
+              123,
+              129
+            ]
+          },
+          {
+            "retained": [
+              9,
+              3
+            ],
+            "candidates": [
+              9,
+              3
+            ]
+          }
+        ],
+        "peak_list_size": 1024,
+        "peak_candidates": 560,
+        "peak_level_size": 16384
+      },
+      "wall_seconds": 0.010849509999388829
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 10,
+      "s": 0,
+      "seed": 81009,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 1024,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 8192,
+        "levels": [
+          {
+            "retained": [
+              519,
+              498,
+              504,
+              506,
+              489,
+              546,
+              568,
+              519
+            ],
+            "candidates": [
+              519,
+              498,
+              504,
+              506,
+              489,
+              546,
+              568,
+              519
+            ]
+          },
+          {
+            "retained": [
+              142,
+              120,
+              150,
+              148
+            ],
+            "candidates": [
+              142,
+              120,
+              150,
+              148
+            ]
+          },
+          {
+            "retained": [
+              9,
+              8
+            ],
+            "candidates": [
+              9,
+              8
+            ]
+          }
+        ],
+        "peak_list_size": 1024,
+        "peak_candidates": 568,
+        "peak_level_size": 16384
+      },
+      "wall_seconds": 0.010868918994674459
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 11,
+      "s": 0,
+      "seed": 81000,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 2048,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 16384,
+        "levels": [
+          {
+            "retained": [
+              2019,
+              2080,
+              2119,
+              1998,
+              2045,
+              2038,
+              2045,
+              2039
+            ],
+            "candidates": [
+              2019,
+              2080,
+              2119,
+              1998,
+              2045,
+              2038,
+              2045,
+              2039
+            ]
+          },
+          {
+            "retained": [
+              2072,
+              1974,
+              2015,
+              2044
+            ],
+            "candidates": [
+              2072,
+              1974,
+              2015,
+              2044
+            ]
+          },
+          {
+            "retained": [
+              2026,
+              1938
+            ],
+            "candidates": [
+              2026,
+              1938
+            ]
+          }
+        ],
+        "peak_list_size": 2119,
+        "peak_candidates": 2119,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.05303089300286956
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 11,
+      "s": 0,
+      "seed": 81001,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 2048,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 16384,
+        "levels": [
+          {
+            "retained": [
+              2058,
+              2042,
+              2095,
+              1993,
+              2082,
+              2031,
+              2003,
+              2062
+            ],
+            "candidates": [
+              2058,
+              2042,
+              2095,
+              1993,
+              2082,
+              2031,
+              2003,
+              2062
+            ]
+          },
+          {
+            "retained": [
+              2070,
+              2014,
+              2137,
+              1979
+            ],
+            "candidates": [
+              2070,
+              2014,
+              2137,
+              1979
+            ]
+          },
+          {
+            "retained": [
+              2004,
+              2109
+            ],
+            "candidates": [
+              2004,
+              2109
+            ]
+          }
+        ],
+        "peak_list_size": 2137,
+        "peak_candidates": 2137,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.025592732010409236
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 11,
+      "s": 0,
+      "seed": 81002,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 2048,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 16384,
+        "levels": [
+          {
+            "retained": [
+              2059,
+              2051,
+              2107,
+              2088,
+              2102,
+              2017,
+              2081,
+              2079
+            ],
+            "candidates": [
+              2059,
+              2051,
+              2107,
+              2088,
+              2102,
+              2017,
+              2081,
+              2079
+            ]
+          },
+          {
+            "retained": [
+              2078,
+              2208,
+              2134,
+              2115
+            ],
+            "candidates": [
+              2078,
+              2208,
+              2134,
+              2115
+            ]
+          },
+          {
+            "retained": [
+              2230,
+              2221
+            ],
+            "candidates": [
+              2230,
+              2221
+            ]
+          }
+        ],
+        "peak_list_size": 2230,
+        "peak_candidates": 2230,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.05317600999842398
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 11,
+      "s": 0,
+      "seed": 81003,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 2048,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 16384,
+        "levels": [
+          {
+            "retained": [
+              2056,
+              2133,
+              2012,
+              2025,
+              2020,
+              2050,
+              2118,
+              2015
+            ],
+            "candidates": [
+              2056,
+              2133,
+              2012,
+              2025,
+              2020,
+              2050,
+              2118,
+              2015
+            ]
+          },
+          {
+            "retained": [
+              2034,
+              1960,
+              1986,
+              2078
+            ],
+            "candidates": [
+              2034,
+              1960,
+              1986,
+              2078
+            ]
+          },
+          {
+            "retained": [
+              1959,
+              1982
+            ],
+            "candidates": [
+              1959,
+              1982
+            ]
+          }
+        ],
+        "peak_list_size": 2133,
+        "peak_candidates": 2133,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.02623071600100957
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 11,
+      "s": 0,
+      "seed": 81004,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 2048,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 16384,
+        "levels": [
+          {
+            "retained": [
+              2055,
+              2134,
+              2062,
+              2080,
+              2001,
+              2078,
+              2024,
+              2086
+            ],
+            "candidates": [
+              2055,
+              2134,
+              2062,
+              2080,
+              2001,
+              2078,
+              2024,
+              2086
+            ]
+          },
+          {
+            "retained": [
+              2179,
+              2059,
+              2032,
+              2043
+            ],
+            "candidates": [
+              2179,
+              2059,
+              2032,
+              2043
+            ]
+          },
+          {
+            "retained": [
+              2158,
+              1928
+            ],
+            "candidates": [
+              2158,
+              1928
+            ]
+          }
+        ],
+        "peak_list_size": 2179,
+        "peak_candidates": 2179,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.05292221900890581
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 11,
+      "s": 0,
+      "seed": 81005,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 2048,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 16384,
+        "levels": [
+          {
+            "retained": [
+              2088,
+              2115,
+              2056,
+              2015,
+              2049,
+              1980,
+              2054,
+              2075
+            ],
+            "candidates": [
+              2088,
+              2115,
+              2056,
+              2015,
+              2049,
+              1980,
+              2054,
+              2075
+            ]
+          },
+          {
+            "retained": [
+              2236,
+              2012,
+              1999,
+              2098
+            ],
+            "candidates": [
+              2236,
+              2012,
+              1999,
+              2098
+            ]
+          },
+          {
+            "retained": [
+              2185,
+              2048
+            ],
+            "candidates": [
+              2185,
+              2048
+            ]
+          }
+        ],
+        "peak_list_size": 2236,
+        "peak_candidates": 2236,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.02199082900187932
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 11,
+      "s": 0,
+      "seed": 81006,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 2048,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 16384,
+        "levels": [
+          {
+            "retained": [
+              1995,
+              2060,
+              2078,
+              2013,
+              2059,
+              2038,
+              2097,
+              1996
+            ],
+            "candidates": [
+              1995,
+              2060,
+              2078,
+              2013,
+              2059,
+              2038,
+              2097,
+              1996
+            ]
+          },
+          {
+            "retained": [
+              2044,
+              1967,
+              2052,
+              2032
+            ],
+            "candidates": [
+              2044,
+              1967,
+              2052,
+              2032
+            ]
+          },
+          {
+            "retained": [
+              2003,
+              1985
+            ],
+            "candidates": [
+              2003,
+              1985
+            ]
+          }
+        ],
+        "peak_list_size": 2097,
+        "peak_candidates": 2097,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.052257916977396235
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 11,
+      "s": 0,
+      "seed": 81007,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 2048,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 16384,
+        "levels": [
+          {
+            "retained": [
+              2015,
+              1966,
+              2074,
+              2064,
+              2038,
+              1962,
+              2114,
+              2072
+            ],
+            "candidates": [
+              2015,
+              1966,
+              2074,
+              2064,
+              2038,
+              1962,
+              2114,
+              2072
+            ]
+          },
+          {
+            "retained": [
+              1850,
+              2054,
+              2010,
+              2089
+            ],
+            "candidates": [
+              1850,
+              2054,
+              2010,
+              2089
+            ]
+          },
+          {
+            "retained": [
+              1897,
+              2040
+            ],
+            "candidates": [
+              1897,
+              2040
+            ]
+          }
+        ],
+        "peak_list_size": 2114,
+        "peak_candidates": 2114,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.023613536002812907
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 11,
+      "s": 0,
+      "seed": 81008,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 2048,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 16384,
+        "levels": [
+          {
+            "retained": [
+              2091,
+              2032,
+              1980,
+              2098,
+              1984,
+              2082,
+              2028,
+              1984
+            ],
+            "candidates": [
+              2091,
+              2032,
+              1980,
+              2098,
+              1984,
+              2082,
+              2028,
+              1984
+            ]
+          },
+          {
+            "retained": [
+              2094,
+              1964,
+              2053,
+              2009
+            ],
+            "candidates": [
+              2094,
+              1964,
+              2053,
+              2009
+            ]
+          },
+          {
+            "retained": [
+              2005,
+              1966
+            ],
+            "candidates": [
+              2005,
+              1966
+            ]
+          }
+        ],
+        "peak_list_size": 2098,
+        "peak_candidates": 2098,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.01760041300440207
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 11,
+      "s": 0,
+      "seed": 81009,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 2048,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": false,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": null,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 16384,
+        "levels": [
+          {
+            "retained": [
+              2083,
+              2032,
+              2030,
+              2121,
+              2131,
+              2086,
+              2053,
+              2044
+            ],
+            "candidates": [
+              2083,
+              2032,
+              2030,
+              2121,
+              2131,
+              2086,
+              2053,
+              2044
+            ]
+          },
+          {
+            "retained": [
+              2003,
+              2194,
+              2222,
+              2057
+            ],
+            "candidates": [
+              2003,
+              2194,
+              2222,
+              2057
+            ]
+          },
+          {
+            "retained": [
+              2141,
+              2198
+            ],
+            "candidates": [
+              2141,
+              2198
+            ]
+          }
+        ],
+        "peak_list_size": 2222,
+        "peak_candidates": 2222,
+        "peak_level_size": 32768
+      },
+      "wall_seconds": 0.028113350010244176
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 12,
+      "s": 0,
+      "seed": 81000,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8025,
+              8299,
+              8103,
+              8061,
+              8436,
+              8189,
+              8149,
+              8208
+            ],
+            "candidates": [
+              8025,
+              8299,
+              8103,
+              8061,
+              8436,
+              8189,
+              8149,
+              8208
+            ]
+          },
+          {
+            "retained": [
+              32408,
+              31798,
+              32768,
+              32768
+            ],
+            "candidates": [
+              32408,
+              31798,
+              34041,
+              32806
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              504156,
+              523228
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 523228,
+        "peak_level_size": 129742
+      },
+      "wall_seconds": 0.20521327399183065
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 12,
+      "s": 0,
+      "seed": 81001,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8178,
+              8030,
+              8193,
+              8167,
+              8268,
+              8104,
+              8175,
+              8286
+            ],
+            "candidates": [
+              8178,
+              8030,
+              8193,
+              8167,
+              8268,
+              8104,
+              8175,
+              8286
+            ]
+          },
+          {
+            "retained": [
+              32052,
+              32683,
+              32549,
+              32768
+            ],
+            "candidates": [
+              32052,
+              32683,
+              32549,
+              32894
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              510800,
+              519925
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 519925,
+        "peak_level_size": 130052
+      },
+      "wall_seconds": 0.06339193298481405
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 12,
+      "s": 0,
+      "seed": 81002,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8277,
+              8385,
+              8102,
+              8310,
+              8290,
+              8289,
+              8144,
+              8101
+            ],
+            "candidates": [
+              8277,
+              8385,
+              8102,
+              8310,
+              8290,
+              8289,
+              8144,
+              8101
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32578,
+              32768,
+              32127
+            ],
+            "candidates": [
+              33783,
+              32578,
+              33468,
+              32127
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              520882,
+              514654
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 520882,
+        "peak_level_size": 130241
+      },
+      "wall_seconds": 0.20980707800481468
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 12,
+      "s": 0,
+      "seed": 81003,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8222,
+              8193,
+              8148,
+              8106,
+              8282,
+              8190,
+              8105,
+              8111
+            ],
+            "candidates": [
+              8222,
+              8193,
+              8148,
+              8106,
+              8282,
+              8190,
+              8105,
+              8111
+            ]
+          },
+          {
+            "retained": [
+              32695,
+              32486,
+              32768,
+              31939
+            ],
+            "candidates": [
+              32695,
+              32486,
+              33193,
+              31939
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              518418,
+              512410
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 518418,
+        "peak_level_size": 129888
+      },
+      "wall_seconds": 0.04865587499807589
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 12,
+      "s": 0,
+      "seed": 81004,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8294,
+              8078,
+              8147,
+              8021,
+              8157,
+              8236,
+              8140,
+              8164
+            ],
+            "candidates": [
+              8294,
+              8078,
+              8147,
+              8021,
+              8157,
+              8236,
+              8140,
+              8164
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              31717,
+              32595,
+              32247
+            ],
+            "candidates": [
+              32910,
+              31717,
+              32595,
+              32247
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              506666,
+              514151
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 514151,
+        "peak_level_size": 129327
+      },
+      "wall_seconds": 0.048302915995009243
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 12,
+      "s": 0,
+      "seed": 81005,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8166,
+              8395,
+              8250,
+              8166,
+              8029,
+              8123,
+              8114,
+              8159
+            ],
+            "candidates": [
+              8166,
+              8395,
+              8250,
+              8166,
+              8029,
+              8123,
+              8114,
+              8159
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32743,
+              32100,
+              32511
+            ],
+            "candidates": [
+              33617,
+              32743,
+              32100,
+              32511
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              524113,
+              510331
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 524113,
+        "peak_level_size": 130122
+      },
+      "wall_seconds": 0.04803233401617035
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 12,
+      "s": 0,
+      "seed": 81006,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8156,
+              8293,
+              8168,
+              8297,
+              8157,
+              8120,
+              8246,
+              8186
+            ],
+            "candidates": [
+              8156,
+              8293,
+              8168,
+              8297,
+              8157,
+              8120,
+              8246,
+              8186
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768,
+              32274,
+              32768
+            ],
+            "candidates": [
+              33103,
+              33193,
+              32274,
+              32867
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              523659,
+              516583
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 523659,
+        "peak_level_size": 130578
+      },
+      "wall_seconds": 0.17797548198723234
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 12,
+      "s": 0,
+      "seed": 81007,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8353,
+              8029,
+              8201,
+              8274,
+              8100,
+              8263,
+              8138,
+              8254
+            ],
+            "candidates": [
+              8353,
+              8029,
+              8201,
+              8274,
+              8100,
+              8263,
+              8138,
+              8254
+            ]
+          },
+          {
+            "retained": [
+              32539,
+              32768,
+              32768,
+              32768
+            ],
+            "candidates": [
+              32539,
+              33501,
+              32937,
+              32772
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              520384,
+              524009
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 524009,
+        "peak_level_size": 130843
+      },
+      "wall_seconds": 0.04558984300820157
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 12,
+      "s": 0,
+      "seed": 81008,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8238,
+              8175,
+              8148,
+              8184,
+              8188,
+              8363,
+              8094,
+              8126
+            ],
+            "candidates": [
+              8238,
+              8175,
+              8148,
+              8184,
+              8188,
+              8363,
+              8094,
+              8126
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32351,
+              32768,
+              32184
+            ],
+            "candidates": [
+              32912,
+              32351,
+              33419,
+              32184
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              517396,
+              514818
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 517396,
+        "peak_level_size": 130071
+      },
+      "wall_seconds": 0.16953435700270347
+    },
+    {
+      "solver": "ros_tree",
+      "n": 16,
+      "ell": 12,
+      "s": 0,
+      "seed": 81009,
+      "signs": [
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "size": 4096,
+      "p": 144115188075855859,
+      "status": "measured",
+      "success": true,
+      "planted_z_correct": false,
+      "planted_witness_correct": false,
+      "planted_error": 0,
+      "residual": 0,
+      "solver_stats": {
+        "filter_bits": 11,
+        "cap": 32768,
+        "levels": [
+          {
+            "retained": [
+              8118,
+              8184,
+              8234,
+              8172,
+              8206,
+              8133,
+              8105,
+              8277
+            ],
+            "candidates": [
+              8118,
+              8184,
+              8234,
+              8172,
+              8206,
+              8133,
+              8105,
+              8277
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768,
+              32532,
+              32695
+            ],
+            "candidates": [
+              32902,
+              32925,
+              32532,
+              32695
+            ]
+          },
+          {
+            "retained": [
+              32768,
+              32768
+            ],
+            "candidates": [
+              522874,
+              518989
+            ]
+          }
+        ],
+        "peak_list_size": 32768,
+        "peak_candidates": 522874,
+        "peak_level_size": 130763
+      },
+      "wall_seconds": 0.08425594499567524
+    }
+  ]
+}

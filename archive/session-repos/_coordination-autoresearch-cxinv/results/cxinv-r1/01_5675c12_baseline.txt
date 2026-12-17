@@ -1,0 +1,17 @@
+#01 5675c12 wall=374s baseline r1 (ultimate control): GPT d=384 L=6 byte tokens, TBS 2^14, DBS 64 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0041 word_exact_rate=0.0000 num_steps=2278
+val_bpb:          8.002019
+rounds:           1
+valid_rate:       0.000000
+exact_rate:       0.000000
+word_true_rate:   0.000000
+bpb_w0:           8.002019
+byte_acc:         0.004093
+word_exact_rate:  0.000000
+wordexact_w0:     0.000000
+training_seconds: 300.1
+total_seconds:    369.7
+peak_vram_mb:     570.2
+total_tokens_M:   37.3
+num_steps:        2278
+num_params_M:     11.1
+depth:            6

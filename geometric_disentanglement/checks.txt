@@ -1,0 +1,9 @@
+2 outputs x 4 rows: 5 tables, all error levels verified
+4 outputs x 4 rows: 85 tables, all error levels verified
+4 outputs x 8 rows: 489 tables, all error levels verified
+6 outputs x 3 rows: 580 tables, all error levels verified
+8 outputs x 2 rows: 1107 tables, all error levels verified
+8 outputs x 4 rows: 38165 tables, all error levels verified
+2 labels, 4 outputs x 2 rows: 2520 assignments checked directly
+4 labels, 4 outputs x 2 rows: 2520 assignments checked directly
+3-bit cube: 1107 pairing identities and multiplicity-four counterexample checked

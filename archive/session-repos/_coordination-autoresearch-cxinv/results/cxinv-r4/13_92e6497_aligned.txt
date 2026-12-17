@@ -1,0 +1,23 @@
+#13 92e6497 wall=352s r4: AlignedGPT (astra #2) bit-aligned columns + rotated wires, full attention, bit-product readout, AdamW recipe; 10xd192 B128 valid_rate=0.0000 exact_rate=0.0000 word_true_rate=0.0000 byte_acc=0.0039 word_exact_rate=0.0000 num_steps=11256
+val_bpb:          8.000035
+rounds:           4
+valid_rate:       0.000000
+exact_rate:       0.000000
+word_true_rate:   0.000000
+bpb_w0:           8.000009
+bpb_w1:           8.000077
+bpb_w2:           8.000029
+bpb_w3:           8.000026
+byte_acc:         0.003865
+word_exact_rate:  0.000000
+wordexact_w0:     0.000000
+wordexact_w1:     0.000000
+wordexact_w2:     0.000000
+wordexact_w3:     0.000000
+training_seconds: 300.0
+total_seconds:    350.2
+peak_vram_mb:     420.4
+total_tokens_M:   184.4
+num_steps:        11256
+num_params_M:     4.5
+depth:            10

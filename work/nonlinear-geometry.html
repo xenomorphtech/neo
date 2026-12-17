@@ -1,0 +1,129 @@
+<div id="neo-cube-budgets">
+  <style>
+    #neo-cube-budgets {display:grid; gap:16px}
+    #neo-cube-budgets .metric-key {display:flex;flex-wrap:wrap;gap:10px 24px}
+    #neo-cube-budgets .metric-key>span {display:flex;align-items:center;gap:7px}
+    #neo-cube-budgets .series-mark {width:10px;height:10px;background:var(--viz-series-1);border-radius:50%}
+    #neo-cube-budgets .alt-mark {background:var(--viz-series-2);border-radius:1px}
+    #neo-cube-budgets .metric-key strong {font-weight:500}
+    #neo-cube-budgets .heading {display:grid;gap:4px}
+    #neo-cube-budgets #neo-metric-plot {min-width:0}
+  </style>
+  <div class="viz-row" role="group" aria-label="Measurement">
+    <button type="button" class="btn" aria-pressed="true" id="neo-query-mode">Prediction</button>
+    <button type="button" class="btn" aria-pressed="false" id="neo-sample-mode">Edge sampling</button>
+  </div>
+  <div class="heading">
+    <h2 id="neo-chart-h">Best accuracy on the mixed feature</h2>
+    <div id="neo-subtitle" class="text-muted text-small">Uniform inputs · 5 ordinary bits and 2 controls</div>
+  </div>
+  <div class="metric-key tabular-nums" aria-live="polite">
+    <span><i class="series-mark" aria-hidden="true"></i><span id="neo-first">Raw input</span><strong id="neo-v1">75%</strong></span>
+    <span><i class="series-mark alt-mark" aria-hidden="true"></i><span id="neo-second">Recoded input</span><strong id="neo-v2">100%</strong></span>
+  </div>
+  <div id="neo-metric-plot" data-visualize-await-ready></div>
+  <div class="viz-controls">
+    <label class="form-label" id="neo-dimension-field">
+      <span>Ordinary bits <output class="tabular-nums" id="neo-dimension-value" for="neo-dimension">5</output></span>
+      <input class="form-range" type="range" id="neo-dimension" min="1" max="12" step="1" value="5">
+    </label>
+    <label class="form-label">
+      <span><span id="neo-q-label">Read budget</span> <output class="tabular-nums" id="neo-budget-value" for="neo-budget">5</output></span>
+      <input class="form-range" type="range" id="neo-budget" min="0" max="7" step="1" value="5">
+    </label>
+  </div>
+</div>
+<script type="module">
+import * as Plot from "https://persistent.oaistatic.com/plugins/visualize/charts/1.13.7/plot.js"
+const root = document.getElementById("neo-cube-budgets")
+const el = key => root.querySelector("#neo-" + key)
+const field = el("dimension-field")
+const controls = field.parentElement
+const bits = el("dimension")
+const numberOfBits = el("dimension-value")
+const limits = (x, lo, hi, fallback) => Number.isInteger(x) ? Math.min(hi,Math.max(lo,x)) : fallback
+let chart
+let state
+const load = saved => {
+  const obj = saved?.modelContent
+  const n = limits(obj?.ordinaryBits,1,12,5)
+  state = {
+    measurement: obj?.measurement === "sampling" ? "sampling" : "prediction",
+    ordinaryBits: n,
+    readLimit: limits(obj?.readLimit,0,n+2,n),
+    samples: limits(obj?.samples,0,12,6)
+  }
+}
+const display = () => {
+  const sample = state.measurement === "sampling"
+  const n = state.ordinaryBits
+  const max = sample ? 12 : n+2
+  const k = sample ? state.samples : state.readLimit
+  const data = Array.from({length:max+1}, (_,x) => ({
+    x,
+    first:sample ? 1-(2/3)**x : x<n ? .5 : x<n+2 ? .75 : 1,
+    second:sample ? 1-(7/12)**x : x===0 ? .5 : 1
+  }))
+  const first = sample ? "Twist" : "Raw input"
+  const second = sample ? "Conjugated swap" : "Recoded input"
+  const fmt = x => (x*100).toFixed(sample ? 1 : 0) + "%"
+  el("query-mode").setAttribute("aria-pressed", String(!sample))
+  el("sample-mode").setAttribute("aria-pressed", String(sample))
+  el("chart-h").textContent = sample ? "Chance of detecting a stretched edge" : "Best accuracy on the mixed feature"
+  el("subtitle").textContent = sample ? "Three-bit cube · Independent uniform edges with replacement" : "Uniform inputs · " + n + (n===1 ? " ordinary bit" : " ordinary bits") + " and 2 controls"
+  el("first").textContent = first
+  el("second").textContent = second
+  el("v1").textContent = fmt(data[k].first)
+  el("v2").textContent = fmt(data[k].second)
+  if (sample) field.remove()
+  else if (!field.isConnected) controls.prepend(field)
+  bits.value = n
+  numberOfBits.value = n
+  el("budget").max = max
+  el("budget").value = k
+  el("q-label").textContent = sample ? "Sampled edges" : "Read budget"
+  el("budget-value").value = k
+  const color1 = Plot.designSystem.series[0]
+  const color2 = Plot.designSystem.series[1]
+  const style = {x:"x",curve:sample?"linear":"step-after",tip:true}
+  const focus = [data[k]]
+  const options = {
+    height:218,marginTop:10,marginRight:16,marginBottom:37,
+    x:{label:sample?"Sampled edges":"Reads",domain:[0,max],ticks:max<7?max:6,tickFormat:v=>Number.isInteger(v)?String(v):""},
+    y:{label:null,domain:sample?[0,1]:[.47,1],ticks:sample?[0,.25,.5,.75,.95]:[.5,.75,1],tickFormat:".0%",grid:true},
+    marks:[
+      ...(sample?[Plot.ruleY([.95],{stroke:"currentColor",strokeOpacity:.4,strokeDasharray:"3,4"})]:[]),
+      Plot.ruleX([k],{stroke:"currentColor",strokeOpacity:.35}),
+      Plot.lineY(data,{...style,y:"second",stroke:color2,strokeDasharray:"5,3",title:d=>second+" · "+fmt(d.second)}),
+      Plot.lineY(data,{...style,y:"first",stroke:color1,title:d=>first+" · "+fmt(d.first)}),
+      Plot.dot(data,{x:"x",y:"second",symbol:"square",fill:color2,r:2.7}),
+      Plot.dot(data,{x:"x",y:"first",fill:color1,r:2.7}),
+      Plot.dot(focus,{x:"x",y:"second",symbol:"square",fill:color2,r:6.5}),
+      Plot.dot(focus,{x:"x",y:"first",fill:color1,r:4.5})
+    ]
+  }
+  if(chart) chart.update(options)
+  else chart=Plot.mount(el("metric-plot"),options)
+}
+function update(fields) {
+  Object.assign(state,fields)
+  display()
+  window.openai?.setWidgetState?.({modelContent:{...state},privateContent:null}).catch(()=>{})
+}
+el("query-mode").onclick = ()=>update({measurement:"prediction"})
+el("sample-mode").onclick = ()=>update({measurement:"sampling"})
+bits.oninput = event=>{
+  const ordinaryBits = event.target.valueAsNumber
+  update({ordinaryBits,readLimit:Math.min(state.readLimit,ordinaryBits+2)})
+}
+el("budget").oninput = event=>{
+  const key = state.measurement==="sampling"?"samples":"readLimit"
+  update({[key]:event.target.valueAsNumber})
+}
+window.addEventListener("openai:set_globals",event=>{
+  const globals = event.detail?.globals
+  if(globals && "widgetState" in globals){load(globals.widgetState);display()}
+})
+load(window.openai?.widgetState)
+display()
+</script>

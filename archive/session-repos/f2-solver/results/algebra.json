@@ -1,0 +1,278 @@
+{
+  "p": 144115188075855859,
+  "basis_trials": [
+    {
+      "general": false,
+      "n": 2,
+      "s": 0,
+      "dimension": 5,
+      "determinant": "5764607523034234360",
+      "D": 2,
+      "W": 1,
+      "C": 40,
+      "bounded": true,
+      "planted_vector_in_lattice": true,
+      "volume_preserved": true,
+      "lll_certificate": true,
+      "wall_seconds": 0.01767279300838709
+    },
+    {
+      "general": false,
+      "n": 2,
+      "s": 4,
+      "dimension": 5,
+      "determinant": "377789318629571583016960",
+      "D": 2,
+      "W": 16,
+      "C": 640,
+      "bounded": true,
+      "planted_vector_in_lattice": true,
+      "volume_preserved": true,
+      "lll_certificate": true,
+      "wall_seconds": 0.0045090849744156
+    },
+    {
+      "general": false,
+      "n": 2,
+      "s": 24,
+      "dimension": 5,
+      "determinant": "456719261665907120740007002806382894999624744960",
+      "D": 2,
+      "W": 16777216,
+      "C": 671088640,
+      "bounded": true,
+      "planted_vector_in_lattice": true,
+      "volume_preserved": true,
+      "lll_certificate": true,
+      "wall_seconds": 0.01472281600581482
+    },
+    {
+      "general": false,
+      "n": 4,
+      "s": 0,
+      "dimension": 6,
+      "determinant": "6917529027641081232",
+      "D": 3,
+      "W": 1,
+      "C": 48,
+      "bounded": true,
+      "planted_vector_in_lattice": true,
+      "volume_preserved": true,
+      "lll_certificate": true,
+      "wall_seconds": 0.00885849999031052
+    },
+    {
+      "general": false,
+      "n": 4,
+      "s": 4,
+      "dimension": 6,
+      "determinant": "7253554917687774393925632",
+      "D": 3,
+      "W": 16,
+      "C": 768,
+      "bounded": true,
+      "planted_vector_in_lattice": true,
+      "volume_preserved": true,
+      "lll_certificate": true,
+      "wall_seconds": 0.008739123994018883
+    },
+    {
+      "general": false,
+      "n": 4,
+      "s": 24,
+      "dimension": 6,
+      "determinant": "9194973245195332320711812793114350409736829118166597632",
+      "D": 3,
+      "W": 16777216,
+      "C": 805306368,
+      "bounded": true,
+      "planted_vector_in_lattice": true,
+      "volume_preserved": true,
+      "lll_certificate": true,
+      "wall_seconds": 0.008456015988485888
+    },
+    {
+      "general": true,
+      "n": 2,
+      "s": 0,
+      "dimension": 8,
+      "D": 5,
+      "W": 1,
+      "C": 64,
+      "determinant": "9223372036854774976",
+      "bounded": true,
+      "planted_vector_in_lattice": true,
+      "volume_preserved": true,
+      "lll_certificate": true,
+      "wall_seconds": 0.018490135989850387
+    },
+    {
+      "general": true,
+      "n": 2,
+      "s": 4,
+      "dimension": 8,
+      "D": 5,
+      "W": 16,
+      "C": 1024,
+      "determinant": "2475880078570760326459949056",
+      "bounded": true,
+      "planted_vector_in_lattice": true,
+      "volume_preserved": true,
+      "lll_certificate": true,
+      "wall_seconds": 0.017122876015491784
+    },
+    {
+      "general": true,
+      "n": 2,
+      "s": 24,
+      "dimension": 8,
+      "D": 5,
+      "W": 16777216,
+      "C": 1073741824,
+      "determinant": "3450873173395281582429221192754838372186314596178640355024877918355456",
+      "bounded": true,
+      "planted_vector_in_lattice": true,
+      "volume_preserved": true,
+      "lll_certificate": true,
+      "wall_seconds": 0.02051673599635251
+    },
+    {
+      "general": true,
+      "n": 4,
+      "s": 0,
+      "dimension": 17,
+      "D": 14,
+      "W": 1,
+      "C": 136,
+      "determinant": "19599665578316396824",
+      "bounded": true,
+      "planted_vector_in_lattice": true,
+      "volume_preserved": true,
+      "lll_certificate": true,
+      "wall_seconds": 0.12980700700427406
+    },
+    {
+      "general": true,
+      "n": 4,
+      "s": 4,
+      "dimension": 17,
+      "D": 14,
+      "W": 16,
+      "C": 2176,
+      "determinant": "361550014853497084815991998077766467584",
+      "bounded": true,
+      "planted_vector_in_lattice": true,
+      "volume_preserved": true,
+      "lll_certificate": true,
+      "wall_seconds": 0.15115447001880966
+    },
+    {
+      "general": true,
+      "n": 4,
+      "s": 24,
+      "dimension": 17,
+      "D": 14,
+      "W": 16777216,
+      "C": 2281701376,
+      "determinant": "772266144564082251545909590655565570441401048676366231668104306446519534687902554827641899376305427427887440570126961108262227367952384",
+      "bounded": true,
+      "planted_vector_in_lattice": true,
+      "volume_preserved": true,
+      "lll_certificate": true,
+      "wall_seconds": 0.16355891697457992
+    }
+  ],
+  "boundary_trials": [
+    {
+      "s": 0,
+      "error": -1,
+      "accepted": false,
+      "correct": true
+    },
+    {
+      "s": 0,
+      "error": 0,
+      "accepted": true,
+      "correct": true
+    },
+    {
+      "s": 0,
+      "error": 0,
+      "accepted": true,
+      "correct": true
+    },
+    {
+      "s": 0,
+      "error": 0,
+      "accepted": true,
+      "correct": true
+    },
+    {
+      "s": 0,
+      "error": 1,
+      "accepted": false,
+      "correct": true
+    },
+    {
+      "s": 4,
+      "error": -16,
+      "accepted": false,
+      "correct": true
+    },
+    {
+      "s": 4,
+      "error": -15,
+      "accepted": true,
+      "correct": true
+    },
+    {
+      "s": 4,
+      "error": 0,
+      "accepted": true,
+      "correct": true
+    },
+    {
+      "s": 4,
+      "error": 15,
+      "accepted": true,
+      "correct": true
+    },
+    {
+      "s": 4,
+      "error": 16,
+      "accepted": false,
+      "correct": true
+    },
+    {
+      "s": 24,
+      "error": -16777216,
+      "accepted": false,
+      "correct": true
+    },
+    {
+      "s": 24,
+      "error": -16777215,
+      "accepted": true,
+      "correct": true
+    },
+    {
+      "s": 24,
+      "error": 0,
+      "accepted": true,
+      "correct": true
+    },
+    {
+      "s": 24,
+      "error": 16777215,
+      "accepted": true,
+      "correct": true
+    },
+    {
+      "s": 24,
+      "error": 16777216,
+      "accepted": false,
+      "correct": true
+    }
+  ],
+  "passed": true
+}

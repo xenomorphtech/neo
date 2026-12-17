@@ -1,0 +1,90 @@
+[
+  {
+    "id": "many-ambiguous-outputs",
+    "topic": "histograms",
+    "state": "open",
+    "title": "How costly is histogram repair with many ambiguous outputs?",
+    "summary": "For even multiplicity at least four and one minority row at each ambiguous output, determine the largest minimum bit cost. When does pairing the odd vertices attain the bound?",
+    "sources": ["geometric_disentanglement/README.md#open-question","geometric_disentanglement/theorems.md#theorem-4--distance-between-two-ambiguous-outputs"]
+  },
+  {
+    "id": "census-certificates",
+    "topic": "census",
+    "state": "open",
+    "title": "Can Lean check each separating degree in the Fourier census?",
+    "summary": "Verify a short generating set at the upper bound and explicit indistinguishable phases below it for each support.",
+    "sources": ["research/finite-spectrum/README.md#next-formalization-target","research/finite-spectrum/census.csv","research/finite-spectrum/SUPPORT.md"]
+  },
+  {
+    "id": "smooth-design",
+    "topic": "smooth",
+    "state": "open",
+    "title": "Can a finite decomposition improve the Walsh exponent?",
+    "summary": "Test the smooth design bound for decompositions beyond the classes treated in the existing obstruction proofs.",
+    "sources": ["theory/README.md#open-problems-with-falsifiable-targets","theory/WALSH.md","theory/SUFFIX_LIFT.md","theory/GRAPH_COMPOSITION.md"]
+  },
+  {
+    "id": "one-nested-sequence",
+    "topic": "degree",
+    "state": "open",
+    "title": "Can one fixed nested sequence attain the fourth-power margin?",
+    "summary": "At degree d+1, determine whether a single sequence can achieve a margin of order d⁻⁴ for all dimensions.",
+    "sources": ["theory/README.md#open-problems-with-falsifiable-targets","theory/EXTREMAL_BASIS.md","theory/NESTED_DEGREE.md","theory/FINAL_SCORE.md"]
+  },
+  {
+    "id": "fixed-cost-basis",
+    "topic": "degree",
+    "state": "open",
+    "title": "Which basis changes preserve a fixed measurement cost?",
+    "summary": "Characterize the changes that preserve what is observable when a coordinate is missing under a fixed cost model.",
+    "sources": ["theory/README.md#open-problems-with-falsifiable-targets","theory/BASIS.md"]
+  },
+  {
+    "id": "noisy-deletions",
+    "topic": "losses",
+    "state": "open",
+    "title": "When does noise obscure a joint obstruction?",
+    "summary": "Find the threshold for distinguishing a real inconsistency from projection error. Separate adversarial tolerances from random sampling.",
+    "sources": ["theory/README.md#open-problems-with-falsifiable-targets","LOSS_MARGIN.md","JOINT_LOSS.md"]
+  },
+  {
+    "id": "learn-rule",
+    "topic": "learning",
+    "state": "answered",
+    "title": "How many labels reveal an optimal four-bit rule?",
+    "summary": "Ten adaptive or eleven fixed inspections are necessary and sufficient. An optimal two-round strategy averages 69/7 under a uniform prior.",
+    "sources": ["geometry/28-learning.md","geometry/31-stopping.md","Neo/Geometry/Stopping.lean"]
+  },
+  {
+    "id": "erasure-risk",
+    "topic": "erasure",
+    "state": "answered",
+    "title": "How often can four random erasures cause a wrong decision?",
+    "summary": "On four input bits, the optimal error probability is 3/182 under independent uniform choices of the optimal table and the four erased inputs.",
+    "sources": ["geometry/38-erased-records.md","Neo/Geometry/ErasedRecords.lean"]
+  },
+  {
+    "id": "nonuniform-recovery",
+    "topic": "erasure",
+    "state": "proposed",
+    "title": "How does a nonuniform prior change erasure risk?",
+    "summary": "Extend the uniform four-erasure calculation to weighted original tables and unequal probabilities of missing locations.",
+    "sources": ["geometry/38-erased-records.md","geometry/15-capacity.md#151-what-if-the-source-is-biased"]
+  },
+  {
+    "id": "higher-learning",
+    "topic": "learning",
+    "state": "proposed",
+    "title": "Does adaptation still save queries on six input bits?",
+    "summary": "Compare fixed and adaptive label budgets under the same promise of a parity-optimal Boolean summary. The four-bit classification cannot be assumed in this dimension.",
+    "sources": ["geometry/28-learning.md","geometry/27-quadratics.md"]
+  },
+  {
+    "id": "label-distributions",
+    "topic": "detection",
+    "state": "proposed",
+    "title": "How much do the sampling thresholds depend on a uniform edit location?",
+    "summary": "Repeat the comparison of observation models for specified nonuniform distributions on the location of one fixed edit.",
+    "sources": ["geometry/26-comparison.md","geometry/22-discovery.md"]
+  }
+]

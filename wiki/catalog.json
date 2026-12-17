@@ -1,0 +1,132 @@
+{
+  "directions": [
+    {
+      "id": "geometry",
+      "title": "Finite geometry",
+      "summary": "Which features survive a transformation, and how many observations reveal them?",
+      "entry": "information-and-geometry.md",
+      "tags": ["nonlinear transformations", "information theory", "Boolean cube", "compression"],
+      "files": ["geometry/*", "Neo/Geometry/*", "Neo/Geometry.lean", "work/*geometry*.html"],
+      "topics": [
+        {"id":"information", "title":"Information & identifiability", "chapters":[1,5], "entry":"geometry/01-existence.md", "tags":["retention","fibers","discovery","invariants"]},
+        {"id":"coordinates", "title":"Coordinates & query costs", "chapters":[6,12], "entry":"geometry/06-coordinates.md", "tags":["isometry","distortion","conjugacy","decision trees"]},
+        {"id":"storage", "title":"Shared representations", "chapters":[13,17], "entry":"geometry/13-sharing.md", "tags":["lossy encoding","capacity","adaptive reads"]},
+        {"id":"one-bit", "title":"One-bit compression", "chapters":[18,23], "entry":"geometry/18-one-bit.md", "tags":["parity","bent functions","flat spectra","autocorrelation"], "files":["work/one-bit-geometry.html"]},
+        {"id":"detection", "title":"Sampling & detection", "chapters":[24,26], "entry":"geometry/24-probes.md", "tags":["testing","sample complexity","four probes"]},
+        {"id":"learning", "title":"Learning an unknown rule", "chapters":[27,31], "entry":"geometry/27-quadratics.md", "tags":["interpolation","queries","quadratics","stopping"]},
+        {"id":"erasure", "title":"Errors & erasures", "chapters":[32,38], "entry":"geometry/32-errors.md", "tags":["Hamming distance","correction","affine span","missing labels"]},
+        {"id":"verification", "title":"Verification & examples", "entry":"geometry/verification.md", "files":["geometry/*.py","geometry/*.lean","Neo/Geometry.lean","work/nonlinear-geometry.html"]}
+      ]
+    },
+    {
+      "id": "theory",
+      "title": "Divergence & design",
+      "summary": "How much information can a grouping hide across several statistical distances at once?",
+      "entry": "theory/README.md",
+      "tags": ["measurement design","statistical distances","grouping","simultaneous loss"],
+      "files": ["theory/*"],
+      "topics": [
+        {"id":"losses","title":"Joint loss & sufficiency","entry":"LOSS_BOUNDS.md","files":["JOINT_LOSS.md","LOSS_*.md","joint-tv-chi.svg","loss-margin.svg","Neo/Canonical.lean","Neo/Sufficiency.lean","experiments/canonical_tv.py","experiments/joint*.py","experiments/loss*.py","experiments/margin_plot.py","experiments/results/loss_margin.csv"],"tags":["total variation","chi squared","feasibility","margins"]},
+        {"id":"degree","title":"Bases & polynomial degree","entry":"theory/BASIS.md","papers":["BASIS","EXTREMAL_BASIS","NESTED_DEGREE","FINAL_SCORE","DEGREE_SURPLUS","WEIGHTED_BANDS","SHIFTED_GRID","SPARSE_RESIDUAL","TENSOR_BANDS","AXIS_TRANSFER"],"tags":["Chebyshev","convex","deletion"]},
+        {"id":"smooth","title":"Smooth designs & projections","entry":"theory/SMOOTH.md","papers":["SMOOTH","TWO_SCALE","FACTORIZATION","THREE_SCALE","CASCADE","SIGNED_BARRIER","POSITIVE_BARRIER","WALSH"],"files":["experiments/two_scale.py"],"tags":["factorization","bounded curvature"]},
+        {"id":"spectral","title":"Spectral tests & scaling","entry":"theory/TRACE_FILTER.md","tags":["Gram matrices","tensor","eigenvalues"],"topics":[
+          {"id":"trace","title":"Trace filters & signs","entry":"theory/TRACE_FILTER.md","papers":["TRACE_FILTER","FILTER_WINDOW","SPECTRAL_SCALES","WEIGHT_SWEEP","COMMON_TEST","TAIL_ALTERNATION","TRACE_SPACING","BAND_INERTIA"],"files":["theory/TRACE_*.md","theory/WEIGHT_SWEEP*.md"]},
+          {"id":"scaling","title":"Scaling & tensor products","entry":"theory/GRAM_STABILITY.md","papers":["GRAM_STABILITY","ROW_CONCENTRATION","SUFFIX_LIFT","TENSOR_KERNEL","TENSOR_COUPLING"]},
+          {"id":"localization","title":"Sparse row projections","entry":"theory/SPARSE_LOCALIZATION.md","papers":["SPARSE_LOCALIZATION","THREE_ENTRY","FOUR_ENTRY","FIVE_ENTRY","SCALE_GAP","SAMPLED_FILTER"],"files":["theory/*_LOCALIZATION.md","theory/*_ENTRY.md","Neo/*Entry.lean","experiments/*_entry.py"],"tags":["row projections","localization","sparsity"]},
+          {"id":"wide","title":"Wide coefficients & rank","entry":"theory/WIDE_RANK.md","papers":["WIDE_RANK","WIDE_PRODUCT"],"files":["theory/WIDE_*.md"],"tags":["wide coefficients","rank"]},
+          {"id":"prefixes","title":"Prefix spaces & interpolation","entry":"theory/ATOM_MIXING.md","papers":["ATOM_MIXING","PREFIX_MIXING","HAT_REFINEMENT","HAT_PERSISTENCE","GENERIC_HATS"],"files":["theory/HAT_*.md","theory/*_HATS.md","Neo/Hat*.lean","experiments/hat_*.py"],"tags":["interpolation","prefix spaces","hats"]}
+        ]},
+        {"id":"approximation","title":"Sign-vector approximation","entry":"theory/SIGN_RIGIDITY.md","papers":["SIGN_RIGIDITY","FREE_APPROX","APPROX_MASS","FRAME_RIGIDITY","HAMMING_COMPARISON","WIDTH_PRODUCT"],"files":["theory/APPROX_*.md","theory/SIGN_*.md","theory/FRAME_*.md","theory/WIDTH_*.md"],"tags":["rank","sign error","entry mass","sparse representations"]},
+        {"id":"probes","title":"Graph chains & probes","entry":"theory/GRAPH_COMPOSITION.md","tags":["Walsh","mergers","independent scaling"],"topics":[
+          {"id":"composition","title":"Composition & scaling","entry":"theory/GRAPH_COMPOSITION.md","papers":["GRAPH_COMPOSITION","FIBER_CHARGE","PROBE_BALANCE","PROBE_DRIFT"]},
+          {"id":"joint-energy","title":"Joint energy & occupancy","entry":"theory/JOINT_PROBE.md","papers":["JOINT_PROBE","LABEL_SPECTRUM","MASKED_PROBE","PROBE_OCCUPANCY"]},
+          {"id":"probe-space","title":"Surviving probe spaces","entry":"theory/PROBE_REACH.md","papers":["PROBE_REACH","PROBE_LOCAL","PROBE_CONE","PROBE_SLICE"]},
+          {"id":"after-mergers","title":"Agreements & later compressions","entry":"theory/FOUR_AGREEMENT.md","papers":["FOUR_AGREEMENT","RENEWAL","HEAVY_SITES","SECOND_COMPRESSION","PROBE_CONVOLUTION"]}
+        ]},
+        {"id":"collisions","title":"Energy & collision tails","entry":"theory/BLOCK_ENERGY.md","tags":["overlap","agreements","restrictions"],"topics":[
+          {"id":"blocks","title":"Energy on blocks & strips","entry":"theory/BLOCK_ENERGY.md","papers":["BLOCK_ENERGY","STRIP_ENERGY","SCATTERED_ENERGY"]},
+          {"id":"collision-bounds","title":"Collision tails & thresholds","entry":"theory/COLLISION_RUNS.md","papers":["COLLISION_RUNS","FIRST_RESTRICTION","ADAPTIVE_STRIP","STRIP_MOMENTS","CONE_CHAIN","TAIL_WINDOW"]},
+          {"id":"successive","title":"Successive restrictions","entry":"theory/VARIABLE_CAPS.md","papers":["VARIABLE_CAPS","RETAINED_CAPS","FIRST_TOUCHES","RANKED_ROWS"]},
+          {"id":"tail-rates","title":"Exponents & exceptional counts","entry":"theory/TAIL_SUPREMUM.md","papers":["TAIL_SUPREMUM","TAIL_ENDPOINT","TAIL_LOSS","ALL_COUNTS"]},
+          {"id":"overlap","title":"Overlap & agreement bounds","entry":"theory/RECIPROCAL_RUNS.md","papers":["RECIPROCAL_RUNS","SQUARED_RESTRICTION","FIXED_AGREEMENT","SPECTRAL_RESTRICTION"]}
+        ]},
+        {"id":"lists","title":"Transfer & prediction","entry":"theory/ACTIVE_TRANSFER.md","papers":["ACTIVE_TRANSFER","TRANSFER_FRONTIER","SURVIVING_INPUTS","CONDITIONAL_LISTS","ACTIVE_LISTS","LIST_SPECTRUM","TWO_QUERIES","GRAM_QUERIES","FLAT_SPECTRUM","WALSH_PREFIX","COARSE_TAIL","COARSE_TRANSFER"],"tags":["list predictions","active sets","spectral tail","queries"]}
+      ]
+    },
+    {
+      "id": "fourier",
+      "title": "Fourier reconstruction",
+      "summary": "When do measured correlations determine a finite signal up to translation?",
+      "entry": "research/finite-spectrum/README.md",
+      "files": ["research/finite-spectrum/*","Neo/Fourier*.lean","Neo/FiniteSpectrum.lean"],
+      "tags": ["finite spectrum","translation","signal recovery","bispectrum"],
+      "topics": [
+        {"id":"bands","title":"Translation & frequency bands","entry":"FINITE_SPECTRUM.md","files":["Neo/FourierBand.lean","Neo/FiniteSpectrum.lean"]},
+        {"id":"support","title":"Support & ambiguity","entry":"research/finite-spectrum/SUPPORT.md","files":["research/finite-spectrum/AMBIGUITY.md","Neo/Fourier*.lean"]},
+        {"id":"census","title":"Census & certificates","entry":"research/finite-spectrum/census.csv","files":["research/finite-spectrum/*.py"]}
+      ]
+    },
+    {
+      "id": "features",
+      "title": "Disentanglement",
+      "summary": "When does a pattern identify one feature, and how costly is a repair that preserves its histogram?",
+      "entry": "geometric_disentanglement/README.md",
+      "tags": ["invariants","feature recovery","geometry","matching","Boolean cube"],
+      "files":["geometric_disentanglement/*"],
+      "topics": [
+        {"id":"invariants","title":"Feature invariance","entry":"geometric_disentanglement/foundations.md"},
+        {"id":"histograms","title":"Histogram-preserving repair","entry":"geometric_disentanglement/theorems.md","files":["geometric_disentanglement/verify.py","geometric_disentanglement/checks.txt"]}
+      ]
+    },
+    {
+      "id": "studies",
+      "title": "Protocol studies",
+      "summary": "Research reports, proposed directions, source modules and experiment records, organized by their original locations.",
+      "entry":"REPORT.md",
+      "tags":["BIP-340","BIP-327","protocols"],
+      "catalogOnly":true,
+      "topics":[
+        {"id":"plans","title":"Research directions","entry":"DIRECTIONS.md","files":["direction*.md","desc.md"]},
+        {"id":"musig","title":"MuSig2 records","entry":"musig/REPORT.md","files":["musig/*","Neo/MuSig*.lean","experiments/e1/*"]},
+        {"id":"applied","title":"Formal sources","entry":"Neo.lean","files":["Main.lean","experiments/*.lean","Neo/Adversarial.lean","Neo/Bias.lean","Neo/Composition.lean","Neo/Continuity.lean","Neo/D4*.lean","Neo/DomainSep.lean","Neo/FoldRotate.lean","Neo/GenericLens.lean","Neo/GroupRecover.lean","Neo/KLaw.lean","Neo/LastWord.lean","Neo/Nonce.lean","Neo/ParityDivergence.lean","Neo/ParityLaw.lean","Neo/Probability.lean","Neo/Reduction.lean","Neo/Rom.lean"]},
+        {"id":"reports","title":"Experiment reports","files":["experiments/*.md"]},
+        {"id":"runs","title":"Experiment outputs","files":["experiments/results/*"]},
+        {"id":"methods","title":"Experiment sources","files":["experiments/*","enumerate_compositions.py"]}
+      ]
+    },
+    {
+      "id":"archive",
+      "title":"Session archive",
+      "summary":"Earlier reports, corrections, briefs and preserved session artifacts. Each session keeps its original directory.",
+      "entry":"archive/ARCHIVE.md",
+      "files":["archive/*"],
+      "catalogOnly":true,
+      "collections":"archive/session-repos"
+    },
+    {
+      "id":"inbox",
+      "title":"Unassigned research",
+      "summary":"New sources that have no direction yet. Assign a topic in the catalog or in the source header."
+    }
+  ],
+  "guides":["README.md","information-and-geometry.md","geometry/verification.md"],
+  "anchors": {
+    "theory/THREE_ENTRY.md#how-widely-must-a-sparse-column-spread":"4-how-widely-must-a-sparse-column-spread",
+    "theory/BASIS.md#upper-estimate":"original-upper-estimate",
+    "theory/WEIGHT_SWEEP.md#the-width-split":"3-the-width-split",
+    "theory/JOINT_PROBE.md#energy-along-an-alternating-prefix":"4-energy-along-an-alternating-prefix"
+  },
+  "related":[
+    ["geometry/02-retention.md","geometric_disentanglement/foundations.md","Both ask whether a feature is constant on every observation fiber."],
+    ["geometry/09-approximation.md","LOSS_BOUNDS.md","Prediction loss and divergence loss under grouping."],
+    ["geometry/14-allocation.md","geometric_disentanglement/theorems.md","Assignment constraints with fixed output counts."],
+    ["geometry/15-capacity.md","theory/PROBE_LOCAL.md","Two uses of a restricted parity basis with different observation rules."],
+    ["geometry/19-translations.md","FINITE_SPECTRUM.md","Translation, autocorrelation and spectra on different finite groups."],
+    ["geometry/24-probes.md","research/finite-spectrum/SUPPORT.md","What can be recovered from low-order correlations?"],
+    ["geometry/30-fixed-accuracy.md","theory/TWO_QUERIES.md","Fixed and adaptive observations in different prediction models."],
+    ["geometry/38-erased-records.md","geometry/03-identifiability.md","Two candidate rules can agree on every visible observation."],
+    ["geometry/19-translations.md","work/one-bit-geometry.html","Interactive example of a four-bit rule."],
+    ["geometry/38-erased-records.md","work/one-bit-geometry.html","Four-bit table with hidden labels."],
+    ["geometry/12-queries.md","work/nonlinear-geometry.html","Interactive example of mixed-feature prediction."]
+  ]
+}

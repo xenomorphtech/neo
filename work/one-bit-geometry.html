@@ -1,0 +1,233 @@
+<section id="one-bit-geometry" aria-label="Four-bit rules and missing labels">
+  <style>
+    #one-bit-geometry { display: grid; gap: 1em; container-type: inline-size; }
+    #one-bit-geometry .ob-view { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.8em; align-items: center; }
+    #one-bit-geometry .ob-board { display: grid; grid-template-columns: 2.2em repeat(4, minmax(0, 1fr)); gap: .42em; }
+    #one-bit-geometry .ob-axis { display: grid; place-items: center; }
+    #one-bit-geometry .ob-section { display: grid; gap: .6em; min-width: 0; }
+    @container (max-width: 565px) {
+      #one-bit-geometry .ob-view { grid-template-columns: minmax(0, 1fr); gap: 1.2em; }
+    }
+  </style>
+  <h2>Four input bits, one stored bit</h2>
+  <div class="viz-controls">
+    <label class="form-label">Example
+      <select class="form-select" id="ob-example">
+        <optgroup label="Missing observations">
+          <option value="row">Four hidden in one row</option>
+          <option value="square">Four hidden in a square</option>
+          <option value="apart">Four scattered points</option>
+          <option value="fixed">Eleven fixed labels</option>
+          <option value="adaptive">Ten adaptive labels</option>
+          <option value="mistake">One error, one missing</option>
+          <option value="none">All labels hidden</option>
+        </optgroup>
+        <optgroup label="Compression rules">
+          <option value="paired">Paired products</option>
+          <option value="single">One flipped label</option>
+          <option value="swap">Two labels exchanged</option>
+          <option value="raw">One raw input bit</option>
+        </optgroup>
+        <option value="custom" disabled>Custom</option>
+      </select>
+    </label>
+    <label class="form-label">Cell action
+      <select class="form-select" id="ob-mode">
+        <option value="hide">Hide or reveal</option>
+        <option value="flip">Flip stored bit</option>
+      </select>
+    </label>
+  </div>
+  <div class="ob-view">
+    <div class="ob-section">
+      <div id="ob-board" class="ob-board tabular-nums" role="group" aria-label="Stored bits by four-bit input"></div>
+      <div class="text-small text-muted text-center">Rows · first pair &nbsp; Columns · last pair</div>
+    </div>
+    <div class="ob-section" aria-live="polite" aria-atomic="true">
+      <h3 id="ob-title"></h3>
+      <table class="table table-sm" aria-labelledby="ob-title">
+        <tbody id="ob-measures"></tbody>
+      </table>
+      <div id="ob-key" class="text-small text-muted"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById("one-bit-geometry")
+      const el = name => root.querySelector("#ob-" + name)
+      const board = el("board")
+      const example = el("example")
+      const mode = el("mode")
+      const ids = Array.from({length: 16}, (_, i) => i)
+      const bits = (x, n) => x.toString(2).padStart(n, "0")
+      const mask = xs => xs.reduce((v, x) => v | (1 << x), 0)
+      const count = x => {
+        let n = 0
+        for (let y = x & 65535; y; y &= y - 1) n++
+        return n
+      }
+      const paired = mask(ids.filter(x => count(x & (x >> 2) & 3) % 2))
+      const fixedOmissions = ids.filter(x => count(x) > 2)
+      const examples = {
+        row: ["hide", paired, mask([0, 1, 2, 3])],
+        square: ["hide", paired, mask([0, 1, 4, 5])],
+        apart: ["hide", paired, mask([0, 1, 2, 4])],
+        fixed: ["hide", paired, mask(fixedOmissions)],
+        adaptive: ["hide", paired, mask([...fixedOmissions, 10])],
+        mistake: ["hide", paired ^ (1 << 5), 1],
+        none: ["hide", paired, 65535],
+        paired: ["flip", paired, 0],
+        single: ["flip", paired ^ 1, 0],
+        swap: ["flip", paired ^ mask([0, 5]), 0],
+        raw: ["flip", mask(ids.filter(x => x & 1)), 0]
+      }
+      const targets = ids.map(s => mask(ids.filter(x => count(s & x) % 2)))
+      const optima = []
+      for (let t = 0; t < 65536; t++) {
+        if (targets.every(q => Math.abs(count(q ^ t) - 8) === 2)) optima.push(t)
+      }
+      function spanSize(hidden) {
+        const points = ids.filter(x => (hidden >> x) & 1)
+        if (!points.length) return "—"
+        const span = new Set([points[0]])
+        for (const x of points) {
+          const a = x ^ points[0]
+          for (const y of Array.from(span)) span.add(y ^ a)
+        }
+        return span.size + (span.size === 1 ? " point" : " points")
+      }
+      const percent = x => Number((100 * x).toFixed(2)) + "%"
+      const cells = []
+      let action, table, erased
+      function axis(value) {
+        const label = document.createElement("span")
+        label.className = "ob-axis text-small text-muted"
+        label.textContent = value
+        label.setAttribute("aria-hidden", "true")
+        board.append(label)
+      }
+      axis("")
+      for (let i = 0; i < 4; i++) axis(bits(i, 2))
+      for (const x of ids) {
+        if (x % 4 === 0) axis(bits(x >> 2, 2))
+        const cell = document.createElement("button")
+        cell.type = "button"
+        cell.className = "btn btn-block"
+        cell.addEventListener("click", () => {
+          if (action === "flip") table ^= 1 << x
+          else erased ^= 1 << x
+          update()
+        })
+        cells.push(cell)
+        board.append(cell)
+      }
+      function display(rows) {
+        const body = el("measures")
+        body.replaceChildren()
+        for (const [label, value] of rows) {
+          const row = body.insertRow()
+          const key = document.createElement("th")
+          key.scope = "row"
+          key.textContent = label
+          row.append(key)
+          const number = row.insertCell()
+          number.className = "text-end text-nowrap"
+          number.textContent = value
+        }
+      }
+      function render() {
+        const hiding = action === "hide"
+        mode.value = action
+        example.value = Object.keys(examples).find(id => {
+          const [a, t, e] = examples[id]
+          return a === action && t === table && (!hiding || e === erased)
+        }) || "custom"
+        for (const i of ids) {
+          const bit = (table >> i) & 1
+          const hidden = hiding && Boolean((erased >> i) & 1)
+          const cell = cells[i]
+          cell.textContent = hidden ? "?" : String(bit)
+          cell.setAttribute("aria-pressed", String(hiding ? hidden : Boolean(bit)))
+          const directive = hiding ? (hidden ? "Reveal" : "Hide") : "Flip"
+          cell.setAttribute("aria-label", directive + " input " + bits(i, 4) + (hidden ? ", hidden" : ", value " + bit))
+        }
+        if (hiding) {
+          const visible = 65535 ^ erased
+          const exact = []
+          const close = []
+          const distinct = new Set()
+          for (const t of optima) {
+            distinct.add(t & visible)
+            const d = count((t ^ table) & visible)
+            if (d === 0) exact.push(t)
+            if (d <= 1) close.push(t)
+          }
+          el("title").textContent = "Recovery from visible labels"
+          display([
+            ["Visible labels", count(visible) + " / 16"],
+            ["Span of hidden inputs", spanSize(erased)],
+            ["Distinct visible records", distinct.size + " / 896"],
+            ["Exact matches", exact.length],
+            ["Matches with ≤1 error", close.length]
+          ])
+          const missing = ids.filter(i => erased & (1 << i))
+          const fill = t => missing.map(i => (t >> i) & 1).join("")
+          let detail = "? = hidden label · 896 optimal rules"
+          if (!missing.length) detail = "All 16 labels visible · 896 optimal rules"
+          if (missing.length && exact.length > 0 && exact.length <= 2) {
+            detail = "Hidden bits in row order · " + exact.map(fill).sort().join(" or ")
+          }
+          if (!exact.length && close.length === 1) {
+            const wrong = ids.find(i => ((table ^ close[0]) & visible) & (1 << i))
+            detail = "Error at " + bits(wrong, 4) + (missing.length ? " · Hidden bits in row order " + fill(close[0]) : "")
+          }
+          el("key").textContent = detail
+        } else {
+          const scores = targets.slice(1).map(q => Math.max(count(table ^ q), 16 - count(table ^ q)))
+          const half = ids.slice(1).filter(a => ids.filter(x => ((table >> x) ^ (table >> (x ^ a))) & 1).length === 8)
+          el("title").textContent = "Prediction across 15 parities"
+          display([
+            ["Zeros / ones", (16 - count(table)) + " / " + count(table)],
+            ["Worst accuracy", percent(Math.min(...scores) / 16)],
+            ["Mean accuracy", percent(scores.reduce((a, b) => a + b, 0) / 240)],
+            ["Parities at chance", scores.filter(n => n === 8).length + " / 15"],
+            ["Shifts changing half", half.length + " / 15"]
+          ])
+          el("key").textContent = "Uniform inputs · Best decoder for each parity"
+        }
+      }
+      function restore(snapshot) {
+        const data = snapshot?.modelContent
+        const valid = n => Number.isInteger(n) && n >= 0 && n <= 65535
+        if (data?.kind === "one-bit-geometry-v1" && ["hide", "flip"].includes(data.action) &&
+            valid(data.labels) && valid(data.hidden)) {
+          action = data.action
+          table = data.labels
+          erased = data.hidden
+        } else {
+          [action, table, erased] = examples.row
+        }
+        render()
+      }
+      function update() {
+        render()
+        const modelContent = {kind: "one-bit-geometry-v1", action, labels: table, hidden: erased}
+        window.openai?.setWidgetState?.({modelContent, privateContent: null})?.catch(() => {})
+      }
+      example.addEventListener("change", () => {
+        if (!Object.hasOwn(examples, example.value)) return
+        ;[action, table, erased] = examples[example.value]
+        update()
+      })
+      mode.addEventListener("change", () => {
+        action = mode.value
+        update()
+      })
+      window.addEventListener("openai:set_globals", event => {
+        const globals = event.detail?.globals
+        if (globals && Object.hasOwn(globals, "widgetState")) restore(globals.widgetState)
+      })
+      restore(window.openai?.widgetState)
+    })()
+  </script>
+</section>

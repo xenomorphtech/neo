@@ -1,0 +1,14 @@
+{
+  "selftest_stdout": "arx.py not present: skipping u=32 parity (checked by coordinator)\nOK\n",
+  "scalar_compression_parity": true,
+  "measured_configuration_rounds_checked": 315,
+  "numpy_version": "2.5.5",
+  "source_sha256": {
+    "arxw.py": "64d9be603bf92be7fde882a4f2162927c1a0326a57ac981d96be2d8df0a895b9",
+    "WIDTH.md": "2904b507b41e07bbe68e5a5d3fb140de40b1a64d27817cee3329fb1ef26b36ad",
+    "rx.py": "49bc3cff259dd97fed572d2824c67b3cee131ca730ea7d6bd75db5043c1d9cc7",
+    "run.py": "91343401fe0e7bde3ac5c8314f52dc7ebe474db439266caa095f6ea2076376ee"
+  },
+  "bit_bias_convention": "P(defect bit = 0) - 0.5; negate for set-bit bias",
+  "bit_z_convention": "2 sqrt(N) times bit_bias; negate for set-bit z"
+}
