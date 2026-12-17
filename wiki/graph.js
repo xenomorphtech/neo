@@ -10,7 +10,12 @@
     // Reserve space for the fit/zoom toolbar even when a branch fills the canvas.
     const top=w<490?28:11;
     const usable=Math.max(85,h-top-50);
-    if (overview && groups.length===5) {
+    if (overview && groups.length===6) {
+      // Keep the three larger collections apart and give PRISM its own cluster.
+      coords = w<490
+        ? [[.26,.16,.16],[.72,.49,.18],[.74,.12,.08],[.24,.49,.08],[.27,.82,.16],[.75,.81,.068]]
+        : [[.24,.26,.22],[.74,.26,.23],[.12,.74,.10],[.33,.74,.09],[.81,.76,.19],[.53,.74,.068]];
+    } else if (overview && groups.length===5) {
       // The two smaller programmes share ties with geometry. Give them room below it.
       coords = w<490
         ? [[.26,.20,.176],[.70,.485,.204],[.73,.125,.081],[.245,.561,.076],[.42,.813,.17]]
