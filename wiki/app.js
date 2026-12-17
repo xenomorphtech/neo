@@ -55,7 +55,7 @@
   const kindIcon=n=>icon(({lean:'proof',script:'code',topic:'folder',question:'question',guide:'books',
     data:'data',figure:'chart',reference:'books',record:'list'})[n.kind]||'doc');
   const colors={'@geometry':'teal','@theory':'blue','@fourier':'orange','@features':'violet','@studies':'red',
-    '@archive':'gray','@inbox':'gold'};
+    '@prism':'cyan','@archive':'gray','@inbox':'gold'};
   const palette=['teal','blue','orange','violet','red','gold','cyan','indigo','gray'];
   const tone=(id,i)=>'var(--'+(typeof i==='number' ? palette[i%palette.length] :
     colors[get(id)?.branch]||colors[id]||'gray')+')';

@@ -1,6 +1,6 @@
 {
   "issues": [],
-  "revision": "2bd25a4fd9a04a30",
+  "revision": "97d6ac5345378f46",
   "topics": {
     "@after-mergers": {
       "both": 5,
@@ -375,11 +375,12 @@
         "?noisy-deletions": "open",
         "?nonuniform-recovery": "proposed",
         "?one-nested-sequence": "open",
+        "?prism-shared-input": "open",
         "?smooth-design": "open"
       },
       "questions": {
         "answered": 2,
-        "open": 6,
+        "open": 7,
         "proposed": 3
       },
       "scriptLinked": 126,
@@ -1232,40 +1233,23 @@
     },
     "@inbox": {
       "both": 0,
-      "byKind": {
-        "guide": 1,
-        "lean": 1,
-        "note": 2,
-        "script": 1
-      },
-      "documents": 3,
-      "files": 5,
+      "byKind": {},
+      "documents": 0,
+      "files": 0,
       "leanLinked": 0,
       "missing": {
-        "lean": [
-          "research/prism/LITERATURE.md",
-          "research/prism/PROTOCOL.md"
-        ],
-        "script": [
-          "research/prism/LITERATURE.md",
-          "research/prism/PROTOCOL.md"
-        ],
-        "symbol": [
-          "research/prism/LITERATURE.md",
-          "research/prism/PROTOCOL.md"
-        ]
+        "lean": [],
+        "script": [],
+        "symbol": []
       },
       "needsTopic": [],
-      "noteIds": [
-        "research/prism/LITERATURE.md",
-        "research/prism/PROTOCOL.md"
-      ],
-      "notes": 2,
+      "noteIds": [],
+      "notes": 0,
       "questionStates": {},
       "questions": {},
       "scriptLinked": 0,
       "symbolLinked": 0,
-      "theorems": 3,
+      "theorems": 0,
       "unreferenced": []
     },
     "@information": {
@@ -1749,6 +1733,111 @@
       "scriptLinked": 6,
       "symbolLinked": 0,
       "theorems": 18,
+      "unreferenced": []
+    },
+    "@prism": {
+      "both": 0,
+      "byKind": {
+        "guide": 1,
+        "lean": 1,
+        "note": 2,
+        "script": 1
+      },
+      "documents": 3,
+      "files": 5,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [
+          "research/prism/LITERATURE.md",
+          "research/prism/PROTOCOL.md"
+        ],
+        "script": [
+          "research/prism/LITERATURE.md",
+          "research/prism/PROTOCOL.md"
+        ],
+        "symbol": [
+          "research/prism/LITERATURE.md",
+          "research/prism/PROTOCOL.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "research/prism/LITERATURE.md",
+        "research/prism/PROTOCOL.md"
+      ],
+      "notes": 2,
+      "questionStates": {
+        "?prism-shared-input": "open"
+      },
+      "questions": {
+        "open": 1
+      },
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 3,
+      "unreferenced": []
+    },
+    "@prism-proof": {
+      "both": 0,
+      "byKind": {
+        "lean": 1,
+        "script": 1
+      },
+      "documents": 0,
+      "files": 2,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [],
+        "script": [],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [],
+      "notes": 0,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 3,
+      "unreferenced": []
+    },
+    "@prism-study": {
+      "both": 0,
+      "byKind": {
+        "note": 2
+      },
+      "documents": 2,
+      "files": 2,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [
+          "research/prism/LITERATURE.md",
+          "research/prism/PROTOCOL.md"
+        ],
+        "script": [
+          "research/prism/LITERATURE.md",
+          "research/prism/PROTOCOL.md"
+        ],
+        "symbol": [
+          "research/prism/LITERATURE.md",
+          "research/prism/PROTOCOL.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "research/prism/LITERATURE.md",
+        "research/prism/PROTOCOL.md"
+      ],
+      "notes": 2,
+      "questionStates": {
+        "?prism-shared-input": "open"
+      },
+      "questions": {
+        "open": 1
+      },
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
       "unreferenced": []
     },
     "@probe-space": {

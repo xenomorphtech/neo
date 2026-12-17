@@ -1,5 +1,13 @@
 [
   {
+    "id": "prism-shared-input",
+    "topic": "prism-study",
+    "state": "open",
+    "title": "Do complementary hints help when both models see the same input?",
+    "summary": "Compare joint success with each hint type alone and with unaided reasoning at the same budget. Track direct disclosure separately.",
+    "sources": ["research/prism/PROTOCOL.md","research/prism/README.md","research/prism/pilot.py"]
+  },
+  {
     "id": "many-ambiguous-outputs",
     "topic": "histograms",
     "state": "open",

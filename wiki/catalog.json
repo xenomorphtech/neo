@@ -95,6 +95,18 @@
       ]
     },
     {
+      "id":"prism",
+      "title":"PRISM",
+      "summary":"Can a weaker model solve a task by combining permitted hints from an assistant that refuses to give the answer?",
+      "entry":"research/prism/README.md",
+      "tags":["AI alignment","cumulative assistance","refusal","capability uplift","beam","fan"],
+      "files":["research/prism/*"],
+      "topics":[
+        {"id":"prism-proof","title":"Finite model and proof","entry":"research/prism/Witness.lean","files":["research/prism/pilot.py"]},
+        {"id":"prism-study","title":"Experiments and literature","entry":"research/prism/PROTOCOL.md","files":["research/prism/LITERATURE.md"]}
+      ]
+    },
+    {
       "id":"archive",
       "title":"Session archive",
       "summary":"Earlier reports, corrections, briefs and preserved session artifacts. Each session keeps its original directory.",
