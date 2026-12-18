@@ -1,5 +1,7 @@
 # Tagged digests through round 24
 
+[What can an observation tell us?](INFORMATION.md) connects the neo2, neo3 and neo4 results on support overlap, finite maps and repeated observations.
+
 The [original study](README.md) asks whether a classifier can identify a tag from a complete SHA-256 digest. The follow-up work in `neo3` and `neo4` also studies intermediate states. **Round 24 is a milestone in the structural analysis.** The available reports do not establish above-chance tag classification at that round with standard word width and a uniform 32-byte suffix.
 
 ## What the evidence covers
@@ -31,7 +33,7 @@ Source records in neo3 are the report and qualifications files under `r3/run_r3_
 
 ## Lean proof index
 
-The [import module](../../Neo/Foundations.lean) collects 33 theorems on finite probability and algebra. These results apply under their stated hypotheses. None certifies the numerical observations above.
+The [import module](../../Neo/Foundations.lean) includes the following 33 theorems on finite probability and algebra. These results apply under their stated hypotheses. None certifies the numerical observations above.
 
 | Stream | Checked result | Source in neo3 |
 | --- | --- | --- |

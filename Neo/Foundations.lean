@@ -6,3 +6,8 @@ import Neo.Foundations.Kernels
 import Neo.Foundations.Invariance
 import Neo.Foundations.Mixtures
 import Neo.Foundations.Products
+import Neo.Foundations.Overlap
+import Neo.Foundations.RandomMaps
+import Neo.Foundations.FixedMaps
+import Neo.Foundations.TensorLaws
+import Neo.Foundations.BinaryChannels

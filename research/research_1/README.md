@@ -2,6 +2,8 @@
 
 [Follow-up results and Lean proofs](FOUNDATIONS.md) cover the full-digest evaluations and the separate structural analysis through round 24.
 
+[What can an observation tell us?](INFORMATION.md) connects the neo2, neo3 and neo4 results on support overlap, finite maps and repeated observations.
+
 The repository includes the study documents. Replay commands below require the original local archive, which contains the scripts, fitted models and raw data.
 
 Goal (`../../research_1.md`): from 100,000 independently generated digests `SHA256(tag ‖ R)` — the tag

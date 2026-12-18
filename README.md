@@ -12,3 +12,5 @@ The [finite geometry studies](information-and-geometry.md) cover nonlinear coord
 [Research 1](research/research_1/README.md) measures whether a bounded classifier can tell which of two public tags produced `SHA256(tag ‖ R)` from the digest alone: a protocol designed by three astra turns (proposer → ideator → critic), frozen, run once on 100,000 held-out digests — all three classifiers inconclusive — and reviewed by a fourth.
 
 [Follow-up results and Lean proofs](research/research_1/FOUNDATIONS.md) cover the full-digest evaluations and the separate structural analysis through round 24.
+
+[What can an observation tell us?](research/research_1/INFORMATION.md) connects the neo2, neo3 and neo4 results on support overlap, finite maps and repeated observations.
