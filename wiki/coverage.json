@@ -1,6 +1,6 @@
 {
   "issues": [],
-  "revision": "97d6ac5345378f46",
+  "revision": "44b596ce50da320a",
   "topics": {
     "@after-mergers": {
       "both": 5,
@@ -44,24 +44,28 @@
       "byKind": {
         "data": 586,
         "figure": 4,
-        "guide": 10,
-        "lean": 209,
-        "note": 151,
+        "guide": 11,
+        "lean": 219,
+        "note": 156,
         "plan": 66,
         "record": 124,
         "reference": 4,
         "report": 114,
         "script": 362
       },
-      "documents": 341,
-      "files": 1630,
-      "leanLinked": 144,
+      "documents": 347,
+      "files": 1646,
+      "leanLinked": 145,
       "missing": {
         "lean": [
           "geometric_disentanglement/foundations.md",
           "geometric_disentanglement/theorems.md",
           "research/prism/LITERATURE.md",
           "research/prism/PROTOCOL.md",
+          "research/research_1/QUALIFICATIONS.md",
+          "research/research_1/protocol.md",
+          "research/research_1/results/report.md",
+          "research_1.md",
           "theory/GENERIC_HATS.md",
           "theory/GRAM_QUERIES.md",
           "theory/TWO_SCALE.md"
@@ -91,7 +95,12 @@
           "geometry/28-learning.md",
           "research/finite-spectrum/SUPPORT.md",
           "research/prism/LITERATURE.md",
-          "research/prism/PROTOCOL.md"
+          "research/prism/PROTOCOL.md",
+          "research/research_1/FOUNDATIONS.md",
+          "research/research_1/QUALIFICATIONS.md",
+          "research/research_1/protocol.md",
+          "research/research_1/results/report.md",
+          "research_1.md"
         ],
         "symbol": [
           "JOINT_LOSS.md",
@@ -106,6 +115,10 @@
           "geometry/04-discoverability.md",
           "research/prism/LITERATURE.md",
           "research/prism/PROTOCOL.md",
+          "research/research_1/QUALIFICATIONS.md",
+          "research/research_1/protocol.md",
+          "research/research_1/results/report.md",
+          "research_1.md",
           "theory/ACTIVE_LISTS.md",
           "theory/ACTIVE_TRANSFER.md",
           "theory/ADAPTIVE_STRIP.md",
@@ -261,6 +274,11 @@
         "research/finite-spectrum/SUPPORT.md",
         "research/prism/LITERATURE.md",
         "research/prism/PROTOCOL.md",
+        "research/research_1/FOUNDATIONS.md",
+        "research/research_1/QUALIFICATIONS.md",
+        "research/research_1/protocol.md",
+        "research/research_1/results/report.md",
+        "research_1.md",
         "theory/ACTIVE_LISTS.md",
         "theory/ACTIVE_TRANSFER.md",
         "theory/ADAPTIVE_STRIP.md",
@@ -363,7 +381,7 @@
         "theory/WIDE_RANK.md",
         "theory/WIDTH_PRODUCT.md"
       ],
-      "notes": 151,
+      "notes": 156,
       "questionStates": {
         "?census-certificates": "open",
         "?erasure-risk": "answered",
@@ -384,8 +402,8 @@
         "proposed": 3
       },
       "scriptLinked": 126,
-      "symbolLinked": 38,
-      "theorems": 1506,
+      "symbolLinked": 39,
+      "theorems": 1548,
       "unreferenced": [
         "Main.lean",
         "Neo.lean",
@@ -971,6 +989,34 @@
       "scriptLinked": 2,
       "symbolLinked": 3,
       "theorems": 70,
+      "unreferenced": []
+    },
+    "@digest-foundations": {
+      "both": 0,
+      "byKind": {
+        "lean": 10,
+        "note": 1
+      },
+      "documents": 1,
+      "files": 11,
+      "leanLinked": 1,
+      "missing": {
+        "lean": [],
+        "script": [
+          "research/research_1/FOUNDATIONS.md"
+        ],
+        "symbol": []
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "research/research_1/FOUNDATIONS.md"
+      ],
+      "notes": 1,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 1,
+      "theorems": 42,
       "unreferenced": []
     },
     "@erasure": {
@@ -1934,6 +1980,76 @@
       "scriptLinked": 17,
       "symbolLinked": 0,
       "theorems": 65,
+      "unreferenced": []
+    },
+    "@protocol": {
+      "both": 0,
+      "byKind": {
+        "note": 2
+      },
+      "documents": 2,
+      "files": 2,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [
+          "research/research_1/protocol.md",
+          "research_1.md"
+        ],
+        "script": [
+          "research/research_1/protocol.md",
+          "research_1.md"
+        ],
+        "symbol": [
+          "research/research_1/protocol.md",
+          "research_1.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "research/research_1/protocol.md",
+        "research_1.md"
+      ],
+      "notes": 2,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
+      "unreferenced": []
+    },
+    "@report": {
+      "both": 0,
+      "byKind": {
+        "note": 2
+      },
+      "documents": 2,
+      "files": 2,
+      "leanLinked": 0,
+      "missing": {
+        "lean": [
+          "research/research_1/QUALIFICATIONS.md",
+          "research/research_1/results/report.md"
+        ],
+        "script": [
+          "research/research_1/QUALIFICATIONS.md",
+          "research/research_1/results/report.md"
+        ],
+        "symbol": [
+          "research/research_1/QUALIFICATIONS.md",
+          "research/research_1/results/report.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "research/research_1/QUALIFICATIONS.md",
+        "research/research_1/results/report.md"
+      ],
+      "notes": 2,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 0,
+      "theorems": 0,
       "unreferenced": []
     },
     "@reports": {
@@ -3540,6 +3656,53 @@
       "scriptLinked": 1,
       "symbolLinked": 2,
       "theorems": 70,
+      "unreferenced": []
+    },
+    "@tagged-digests": {
+      "both": 0,
+      "byKind": {
+        "guide": 1,
+        "lean": 10,
+        "note": 5
+      },
+      "documents": 6,
+      "files": 16,
+      "leanLinked": 1,
+      "missing": {
+        "lean": [
+          "research/research_1/QUALIFICATIONS.md",
+          "research/research_1/protocol.md",
+          "research/research_1/results/report.md",
+          "research_1.md"
+        ],
+        "script": [
+          "research/research_1/FOUNDATIONS.md",
+          "research/research_1/QUALIFICATIONS.md",
+          "research/research_1/protocol.md",
+          "research/research_1/results/report.md",
+          "research_1.md"
+        ],
+        "symbol": [
+          "research/research_1/QUALIFICATIONS.md",
+          "research/research_1/protocol.md",
+          "research/research_1/results/report.md",
+          "research_1.md"
+        ]
+      },
+      "needsTopic": [],
+      "noteIds": [
+        "research/research_1/FOUNDATIONS.md",
+        "research/research_1/QUALIFICATIONS.md",
+        "research/research_1/protocol.md",
+        "research/research_1/results/report.md",
+        "research_1.md"
+      ],
+      "notes": 5,
+      "questionStates": {},
+      "questions": {},
+      "scriptLinked": 0,
+      "symbolLinked": 1,
+      "theorems": 42,
       "unreferenced": []
     },
     "@tail-rates": {

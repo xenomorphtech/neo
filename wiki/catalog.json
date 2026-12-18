@@ -67,6 +67,19 @@
       ]
     },
     {
+      "id": "tagged-digests",
+      "title": "Tagged-digest classification",
+      "summary": "Can a bounded classifier tell which of two public tags produced a 256-bit digest of tag ‖ random suffix? A pre-registered measurement with three frozen classifiers on 100,000 held-out digests.",
+      "entry": "research/research_1/README.md",
+      "files": ["research/research_1/*.md","research/research_1/*.py","research/research_1/results/*.md","research/research_1/results/*.json","research_1.md","Neo/Foundations.lean","Neo/Foundations/*.lean","Neo/FiniteDifference.lean"],
+      "tags": ["measurement design","preregistration","binomial intervals","multiple comparisons","held-out evaluation"],
+      "topics": [
+        {"id":"digest-foundations","title":"Round 24 and mathematical foundations","entry":"research/research_1/FOUNDATIONS.md","tags":["neo3","neo4","round 24","finite probability"],"files":["research/research_1/FOUNDATIONS.md","Neo/Foundations.lean","Neo/Foundations/*.lean","Neo/FiniteDifference.lean"]},
+        {"id":"protocol","title":"Frozen protocol","entry":"research/research_1/protocol.md","files":["research_1.md","research/research_1/protocol.md","research/research_1/run.py","research/research_1/verify_replay.py"]},
+        {"id":"report","title":"Held-out report","entry":"research/research_1/results/report.md","files":["research/research_1/QUALIFICATIONS.md","research/research_1/results/report.md","research/research_1/results/manifest.json","research/research_1/results/summary.json","research/research_1/results/fits.npz","research/research_1/run.log","research/research_1/replay.log"]}
+      ]
+    },
+    {
       "id": "features",
       "title": "Disentanglement",
       "summary": "When does a pattern identify one feature, and how costly is a repair that preserves its histogram?",

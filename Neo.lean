@@ -112,5 +112,7 @@ import Neo.Reduction
 import Neo.MuSigDelta
 import Neo.MuSigReduction
 import Neo.FoldRotate
+import Neo.FiniteDifference
+import Neo.Foundations
 
 /-! Root of the `Neo` library: formal analysis of the BIP-340 nonce construction. -/
